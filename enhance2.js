@@ -369,3 +369,5 @@
   after('template-store', 'sending-lifecycle'); after('cost-reference', 'template-store'); after('positioning', 'cost-reference'); after('competition', 'positioning'); after('compare-all', 'competition'); after('compare-all-2', 'compare-all'); after('compare-all-3', 'compare-all-2'); after('market', 'compare-all-3');
   if (window.__mfRenderPrices) window.__mfRenderPrices();
 })();
+/* brand-kit colours strip removed from the public page (admin Colors tab keeps the platform defaults) */
+(() => { const rm = () => document.querySelectorAll('.brand-kit').forEach(e => e.remove()); rm(); [300, 1200, 3000].forEach(t => setTimeout(rm, t)); })();
