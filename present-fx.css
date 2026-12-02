@@ -12,18 +12,20 @@
 .pfx-orbit{position:absolute;inset:5%;border:1px dashed rgba(120,165,255,.25);border-radius:50%;animation:pfxSpin 8s linear infinite}
 .pfx-orbit.o2{inset:17%;border-color:rgba(0,166,244,.2);animation-duration:13s;animation-direction:reverse}
 @keyframes pfxSpin{to{transform:rotate(360deg)}}
-.pfx-env{position:relative;width:min(52vw,210px);aspect-ratio:200/134;transform-style:preserve-3d;animation:pfxEnvIn .55s cubic-bezier(.2,.8,.25,1.12) both,pfxEnvFly .75s cubic-bezier(.55,.05,.85,.45) 1.72s both}
-@keyframes pfxEnvIn{0%{opacity:0;transform:translateY(70px) rotateX(48deg) scale(.55)}100%{opacity:1;transform:translateY(0) rotateX(14deg) scale(1)}}
+.pfx-env{position:relative;width:min(52vw,210px);aspect-ratio:200/134;transform-style:preserve-3d;animation:pfxFlight 2.4s cubic-bezier(.45,.1,.25,1) both,pfxEnvFly .8s cubic-bezier(.55,.05,.85,.45) 2.4s forwards}
+.pfx-echo{position:absolute;width:min(52vw,210px);aspect-ratio:200/134;border-radius:12px;background:linear-gradient(135deg,rgba(69,126,247,.55),rgba(0,166,244,.35));filter:blur(16px);pointer-events:none;animation:pfxFlight 2.4s .1s cubic-bezier(.45,.1,.25,1) both,pfxEnvFly .8s 2.5s cubic-bezier(.55,.05,.85,.45) forwards;opacity:.45}
+.pfx-echo.e2{animation-delay:.2s,2.6s;opacity:.22}
+@keyframes pfxFlight{0%{opacity:0;transform:translate(-58vw,32vh) rotateZ(-16deg) rotateY(28deg) rotateX(10deg) scale(.55)}8%{opacity:1}30%{transform:translate(-10vw,-10vh) rotateZ(9deg) rotateY(-12deg) rotateX(6deg) scale(.85)}52%{transform:translate(42vw,-14vh) rotateZ(12deg) rotateY(0deg) rotateX(4deg) scale(.92)}72%{transform:translate(24vw,10vh) rotateZ(-8deg) rotateY(8deg) rotateX(10deg) scale(.96)}100%{opacity:1;transform:translate(0,0) rotateZ(0deg) rotateY(0deg) rotateX(14deg) scale(1)}}
 @keyframes pfxEnvFly{0%{opacity:1;transform:translateZ(0) rotateX(14deg) scale(1)}100%{opacity:0;transform:translateZ(780px) rotateX(-6deg) scale(2)}}
 .pfx-env-body{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,#2f6fe0,#1d4ed8 55%,#173a8f);box-shadow:0 24px 60px rgba(8,18,44,.65),inset 0 1px 0 rgba(255,255,255,.25)}
 .pfx-env-body:before{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(to left bottom,transparent 49.4%,rgba(255,255,255,.16) 50%),linear-gradient(to right bottom,transparent 49.4%,rgba(255,255,255,.16) 50%)}
-.pfx-env-flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top center;background:linear-gradient(180deg,#4b84f5,#2563eb);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;animation:pfxFlap 1.9s ease-in-out .32s both}
+.pfx-env-flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top center;background:linear-gradient(180deg,#4b84f5,#2563eb);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;animation:pfxFlap 1.7s ease-in-out .9s both}
 @keyframes pfxFlap{0%,16%{transform:rotateX(0)}40%,58%{transform:rotateX(-172deg)}80%,100%{transform:rotateX(0)}}
-.pfx-letter{position:absolute;left:9%;right:9%;top:12%;bottom:16%;background:linear-gradient(180deg,#f8fafc,#dbe6f7);border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.35);animation:pfxLetter 1.9s cubic-bezier(.45,.05,.2,1) .32s both}
+.pfx-letter{position:absolute;left:9%;right:9%;top:12%;bottom:16%;background:linear-gradient(180deg,#f8fafc,#dbe6f7);border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.35);animation:pfxLetter 1.7s cubic-bezier(.45,.05,.2,1) .9s both}
 .pfx-letter:before{content:"";position:absolute;top:24%;left:16%;right:16%;height:6px;border-radius:3px;background:#c3d4ef}
 .pfx-letter:after{content:"";position:absolute;top:46%;left:16%;right:36%;height:6px;border-radius:3px;background:#d5e1f5}
 .pfx-stamp{position:absolute;top:9%;inset-inline-end:9%;width:15%;aspect-ratio:1;border-radius:22%;background:linear-gradient(135deg,#00a6f4,#2563eb);display:grid;place-items:center;color:#fff;font-size:clamp(9px,2.6vw,13px)}
-.pfx-letter i{position:absolute;bottom:7%;left:50%;width:16%;aspect-ratio:1;border-radius:50%;background:#00bc7d;color:#fff;display:grid;place-items:center;font-style:normal;font-size:clamp(9px,2.6vw,14px);animation:pfxCheck .38s cubic-bezier(.3,1.4,.5,1) 1.18s both}
+.pfx-letter i{position:absolute;bottom:7%;left:50%;width:16%;aspect-ratio:1;border-radius:50%;background:#00bc7d;color:#fff;display:grid;place-items:center;font-style:normal;font-size:clamp(9px,2.6vw,14px);animation:pfxCheck .38s cubic-bezier(.3,1.4,.5,1) 1.75s both}
 @keyframes pfxLetter{0%,20%{transform:translateY(6%)}42%,60%{transform:translateY(-70%)}82%,100%{transform:translateY(6%)}}
 @keyframes pfxCheck{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%) scale(1)}}
 .pfx-cap{position:absolute;bottom:12%;font-size:15px;font-weight:600;color:#c9d8f5;letter-spacing:.02em;animation:pfxOvIn .5s .3s ease both}
@@ -50,10 +52,36 @@ body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,
 [dir="rtl"] .pres-bar .pres-count{order:-1}
 
 /* reduced-motion intro: same moment, fades only - no zoom, spin or travel */
-.pfx-overlay.pfx-rm .pfx-orbit{display:none}
+.pfx-overlay.pfx-rm .pfx-orbit,.pfx-overlay.pfx-rm .pfx-echo{display:none}
 .pfx-overlay.pfx-rm .pfx-glow{animation:pfxOvIn .6s ease both}
 .pfx-overlay.pfx-rm .pfx-env{animation:pfxRmEnv .6s ease both}
 .pfx-overlay.pfx-rm .pfx-env-flap{animation:none;transform:rotateX(-172deg)}
 .pfx-overlay.pfx-rm .pfx-letter{animation:none;transform:translateY(-58%)}
 .pfx-overlay.pfx-rm .pfx-letter i{animation:pfxCheck .3s ease .5s both}
 @keyframes pfxRmEnv{from{opacity:0;transform:rotateX(14deg)}to{opacity:1;transform:rotateX(14deg)}}
+
+/* ---------- interactive pet envelope + delivery goal ---------- */
+.pfx-pet{position:fixed;left:0;top:0;z-index:9000;width:84px;aspect-ratio:200/134;cursor:grab;will-change:transform;filter:drop-shadow(0 14px 24px rgba(8,18,44,.55));touch-action:none}
+.pfx-pet:active{cursor:grabbing}
+.pfx-pet .pp-body{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#2f6fe0,#1d4ed8 55%,#173a8f);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.pfx-pet .pp-body:before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to left bottom,transparent 49.4%,rgba(255,255,255,.16) 50%),linear-gradient(to right bottom,transparent 49.4%,rgba(255,255,255,.16) 50%)}
+.pfx-pet .pp-flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top center;background:linear-gradient(180deg,#4b84f5,#2563eb);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;transition:transform .45s cubic-bezier(.2,.8,.3,1);z-index:2}
+.pfx-pet .pp-letter{position:absolute;left:9%;right:9%;top:12%;bottom:16%;background:linear-gradient(180deg,#f8fafc,#dbe6f7);border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.3);display:grid;place-items:center;padding:2px 5px;text-align:center;transition:transform .45s cubic-bezier(.2,.8,.3,1);z-index:1}
+.pfx-pet .pp-letter b{font-size:10.5px;line-height:1.4;color:#1e2a45;font-weight:700}
+.pfx-pet .pp-stamp{position:absolute;top:8%;inset-inline-end:8%;width:15%;aspect-ratio:1;border-radius:22%;background:linear-gradient(135deg,#00a6f4,#2563eb);z-index:3}
+.pfx-pet.open .pp-flap{transform:rotateX(-165deg)}
+.pfx-pet.open .pp-letter{transform:translateY(-74%)}
+.pfx-pet-echo{position:fixed;left:0;top:0;z-index:8999;width:84px;aspect-ratio:200/134;border-radius:10px;background:linear-gradient(135deg,rgba(69,126,247,.5),rgba(0,166,244,.3));filter:blur(10px);pointer-events:none;will-change:transform,opacity}
+.pfx-tray{position:fixed;bottom:96px;right:22px;z-index:8998;width:92px;height:64px;pointer-events:none}
+.pfx-tray .pt-glow{position:absolute;inset:-16px;border-radius:26px;background:radial-gradient(circle,rgba(0,188,125,.4),transparent 65%);opacity:0;transition:opacity .3s}
+.pfx-tray .pt-slot{position:absolute;left:10px;right:10px;top:24px;height:10px;border-radius:6px;background:#0a0f1e;border:1px solid rgba(98,160,255,.25)}
+.pfx-tray .pt-box{position:absolute;left:6px;right:6px;top:30px;bottom:0;background:linear-gradient(180deg,#1f293a,#141c2e);border:1px solid rgba(98,160,255,.35);border-radius:4px 4px 10px 10px;box-shadow:0 14px 30px rgba(8,18,44,.5)}
+.pfx-tray.hot .pt-glow{opacity:1}
+.pfx-tray.hot{animation:pfxTrayInvite 1s ease-in-out infinite}
+@keyframes pfxTrayInvite{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pfx-tray.shake{animation:pfxTrayShake .5s ease}
+@keyframes pfxTrayShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-2deg)}40%{transform:translateX(5px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.pfx-tray .pt-count{position:absolute;top:-6px;left:-8px;min-width:22px;height:22px;border-radius:999px;background:#00bc7d;color:#04220f;font:700 12px/22px var(--latin,monospace);text-align:center;padding:0 5px;opacity:0;transform:scale(.5);transition:opacity .3s,transform .3s;z-index:2}
+.pfx-tray.counted .pt-count{opacity:1;transform:scale(1)}
+.pfx-toast{position:fixed;z-index:9010;bottom:172px;right:16px;background:linear-gradient(135deg,#00bc7d,#0a8f62);color:#04220f;font:700 13px/1.2 var(--font);padding:8px 14px;border-radius:999px;box-shadow:0 10px 26px rgba(0,188,125,.35);pointer-events:none;opacity:0;transition:opacity .25s}
+.pfx-ring{position:fixed;z-index:120;width:14px;height:14px;border:3px solid rgba(0,188,125,.8);border-radius:50%;pointer-events:none}
