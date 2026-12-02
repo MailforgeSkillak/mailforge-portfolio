@@ -220,3 +220,34 @@ body.presenting .gem{padding:10px!important}
  body.presenting #cost-reference .calc-in{grid-template-columns:1fr}
  body.presenting #cost-reference .calc-table{grid-template-columns:1fr 1fr!important}
 }
+
+/* presentation bar v2: slim single row, draggable, dockable, hideable via floating lock button */
+.pres-bar{gap:6px!important;padding:6px 10px!important;flex-wrap:nowrap!important}
+.pres-grip{cursor:grab;color:#9db8fb;font-size:14px;padding:0 4px;user-select:none;touch-action:none;align-self:center}
+.pres-bar.pres-drag{opacity:.85}
+.pres-expand{display:none!important}
+.pres-bar.pres-mini .pres-expand{display:inline-block!important}
+.pres-bar.pres-mini>*:not(.pres-expand):not(.pres-count){display:none!important}
+.pres-bar.pres-mini{padding:4px 8px!important}
+body.pres-bar-hidden .pres-bar,body.pres-bar-hidden .pres-panel{display:none!important}
+body.pres-dock-top .pres-bar{top:10px;bottom:auto}
+.pres-tools{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);display:flex;gap:14px;background:rgba(13,21,40,.97);border:1px solid rgba(98,160,255,.4);border-radius:14px;padding:10px 12px;backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.45);max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center;z-index:140}
+.pres-tools[hidden]{display:none}
+body.pres-dock-top .pres-tools{top:calc(100% + 8px);bottom:auto}
+.pt-group{display:flex;align-items:center;gap:6px}
+.pt-group b{font:600 10px var(--font);color:#7faef0;margin-inline-end:2px;white-space:nowrap}
+.pres-tools button{border:0;background:rgba(255,255,255,.07);color:#fff;border-radius:999px;min-width:34px;height:34px;padding:0 10px;cursor:pointer;font:600 12px var(--font)}
+.pres-tools button:hover{background:#2563eb}
+.pres-tools button.on{background:#2563eb}
+.pres-tools select{height:34px;border:1px solid rgba(98,160,255,.35);background:#0d1528;color:#fff;border-radius:999px;font:600 12px var(--font);padding:0 8px}
+body.pres-dock-top .pres-panel{top:64px;bottom:auto}
+.pres-fab{position:fixed;left:18px;bottom:16px;z-index:135;display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(98,160,255,.45);background:rgba(13,21,40,.94);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(10px);align-items:center;justify-content:center}
+body.presenting .pres-fab{display:flex}
+.pres-fab:hover{background:#2563eb}
+/* slides: full screen, readable, thin side scrollbar when long, centered when short */
+body.presenting main>section.pres-cur{scrollbar-width:thin;scrollbar-color:rgba(120,168,255,.45) transparent}
+body.presenting main>section.pres-cur::-webkit-scrollbar{width:8px;height:8px}
+body.presenting main>section.pres-cur::-webkit-scrollbar-thumb{background:rgba(120,168,255,.35);border-radius:8px}
+body.presenting main>section.pres-cur::-webkit-scrollbar-track{background:transparent}
+body.presenting main>section.pres-cur.pres-center:not(.hero){justify-content:center}
+@media(max-width:600px){.pres-fab{left:12px;bottom:12px;width:40px;height:40px;font-size:16px}.pres-bar .pres-jump{width:44px}}
