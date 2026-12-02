@@ -17,16 +17,15 @@
     const w = s, h = s * .74;
     ctx.fillStyle = '#f4f6fb';
     rr(ctx, -w / 2, -h / 2, w, h, s * .1); ctx.fill();
-    ctx.strokeStyle = '#EA4335'; ctx.lineWidth = s * .075; ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(-w / 2 + s * .07, -h / 2 + s * .12);
-    ctx.lineTo(0, h * .12);
-    ctx.lineTo(w / 2 - s * .07, -h / 2 + s * .12);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(-w / 2 + s * .07, -h / 2 + s * .1); ctx.lineTo(-w / 2 + s * .07, h / 2 - s * .1);
-    ctx.moveTo(w / 2 - s * .07, -h / 2 + s * .1); ctx.lineTo(w / 2 - s * .07, h / 2 - s * .1);
-    ctx.stroke();
+    ctx.lineWidth = s * .075; ctx.lineCap = 'round';
+    const lx = -w / 2 + s * .07, rx = w / 2 - s * .07, ty = -h / 2 + s * .12, by = h / 2 - s * .1, my = h * .12;
+    const seg = (x1, y1, x2, y2, col) => { ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+    seg(lx, ty + s * .02, lx, by, '#EA4335');
+    seg(lx, ty, lerp(lx, 0, .62), lerp(ty, my, .62), '#EA4335');
+    seg(lerp(lx, 0, .62), lerp(ty, my, .62), 0, my, '#34A853');
+    seg(lerp(rx, 0, .62), lerp(ty, my, .62), 0, my, '#FBBC05');
+    seg(rx, ty, lerp(rx, 0, .62), lerp(ty, my, .62), '#4285F4');
+    seg(rx, ty + s * .02, rx, by, '#4285F4');
     ctx.restore();
   }
   function drawOutlook(ctx, x, y, s, alpha) {
