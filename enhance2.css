@@ -150,3 +150,73 @@ body.presenting[data-pfont="Cairo"]{--font:'Cairo',sans-serif}
 body.presenting[data-pfont="Tajawal"]{--font:'Tajawal',sans-serif}
 body.presenting[data-pfont="Changa"]{--font:'Changa',sans-serif}
 @media(max-width:600px){.pres-bar{bottom:8px;padding:6px 8px;gap:6px;border-radius:18px}.pres-bar button{min-width:34px;height:34px;padding:0 9px}.pres-bar input.pres-jump{height:34px;width:46px}.pres-bar select{height:34px}}
+/* presentation: scaled-down slides keep content centered horizontally */
+body.presenting main>section.pres-cur:not(.hero)>*{margin-inline:auto}
+
+/* presentation reflow: fill the width so scale-to-fit stays readable (no splitting) */
+body.presenting #platform .cap-screenshot{max-height:92px!important}
+body.presenting #platform .cap-visual,body.presenting #platform .mini-chart{display:none!important}
+body.presenting #platform .cap-card{padding:12px!important;min-height:0!important}
+body.presenting #platform .cap-card p{font-size:11px!important}
+body.presenting #cost-reference .calc-shell{padding:12px!important;gap:12px!important}
+body.presenting #cost-reference .calc-table{display:block!important;columns:2;column-gap:8px}
+body.presenting #cost-reference .calc-table>div{break-inside:avoid;margin:0 0 6px}
+body.presenting #cost-reference .onepager{padding:8px 14px!important}
+body.presenting #faq .faq-list{max-width:none!important;grid-template-columns:1fr 1fr!important;gap:6px 12px!important;align-content:start}
+body.presenting #faq .faq-list summary{padding:9px 12px!important}
+body.presenting #faq .faq-list details p{padding:0 12px 9px!important}
+body.presenting #product-tour .gallery-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:118px!important;gap:8px!important}
+body.presenting #product-tour .gallery-main{grid-column:span 1!important;grid-row:span 1!important}
+body.presenting #product-tour .gallery-latest-head{margin-top:10px!important}
+body.presenting #templates .mf-intro-band{padding:10px 14px!important}
+body.presenting #templates .mf-template-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+body.presenting #template-store .mf-store-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+body.presenting #template-store .mf-card{padding:12px!important}
+body.presenting #gmail-arrival .gm-stage{gap:10px!important;margin-bottom:10px!important}
+/* compact pro bar on phones */
+@media(max-width:600px){
+ body.presenting .pres-bar{gap:4px!important;padding:5px 6px!important}
+ body.presenting .pres-bar button{min-width:30px!important;height:30px!important;padding:0 7px!important;font-size:11px!important}
+ body.presenting .pres-bar select{height:30px!important;font-size:11px!important;padding:0 5px!important}
+ body.presenting .pres-bar input.pres-jump{height:30px!important;width:40px!important}
+ body.presenting .pres-bar .pres-count{min-width:44px!important;font-size:11px!important}
+ body.presenting #platform .platform-grid{grid-template-columns:1fr 1fr!important}
+ body.presenting #faq .faq-list{grid-template-columns:1fr 1fr!important}
+ body.presenting #product-tour .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:80px!important}
+ body.presenting #templates .mf-template-grid{grid-template-columns:1fr 1fr!important}
+ body.presenting #template-store .mf-store-grid{grid-template-columns:1fr 1fr!important}
+ body.presenting #gmail-arrival .gm-facts{grid-template-columns:1fr 1fr!important}
+}
+
+/* presentation reflow round 2: compact heads + deterministic grids */
+body.presenting .section-head{margin-bottom:12px!important}
+body.presenting .section-head h2{font-size:26px!important;line-height:1.3!important}
+body.presenting .section-head p{font-size:12px!important;margin-top:6px!important}
+body.presenting #cost-reference .calc-shell{grid-template-columns:minmax(0,280px) minmax(0,1fr)!important}
+body.presenting #cost-reference .calc-table{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
+body.presenting #cost-reference .calc-table>div{margin:0!important}
+body.presenting #cost-reference .calc-table b{white-space:normal}
+body.presenting #cost-reference .calc-in small{line-height:1.5}
+body.presenting #platform .cap-top{margin-bottom:8px!important}
+body.presenting #platform .cap-icon{width:32px!important;height:32px!important;font-size:16px!important;border-radius:9px}
+body.presenting #platform .cap-screenshot{max-height:64px!important}
+body.presenting #platform .cap-large{grid-column:span 1!important}
+body.presenting #template-store .gem-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:600px){
+ body.presenting #template-store .gem-grid{grid-template-columns:1fr 1fr!important}
+ body.presenting #cost-reference .calc-shell{grid-template-columns:1fr!important}
+ body.presenting #cost-reference .calc-table{grid-template-columns:1fr 1fr!important}
+ body.presenting .section-head h2{font-size:20px!important}
+}
+
+/* presentation reflow round 3: cost panel horizontal + 3-col table, compact gem cards */
+body.presenting #cost-reference .calc-shell{display:flex!important;flex-direction:column;gap:10px!important;width:100%}
+body.presenting #cost-reference .calc-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 16px}
+body.presenting #cost-reference .calc-in small{grid-column:1/-1;line-height:1.4}
+body.presenting #cost-reference .calc-table{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;width:100%}
+body.presenting #cost-reference .calc-table>div{padding:6px 10px!important;font-size:11px!important}
+body.presenting .gem{padding:10px!important}
+@media(max-width:600px){
+ body.presenting #cost-reference .calc-in{grid-template-columns:1fr}
+ body.presenting #cost-reference .calc-table{grid-template-columns:1fr 1fr!important}
+}
