@@ -142,26 +142,32 @@
   const jio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('a', jb).forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on && jb.scrollWidth > jb.clientWidth) a.scrollIntoView({ inline: 'center', block: 'nearest' }); }); }), { rootMargin: '-35% 0px -55% 0px' });
   jumps.forEach(j => { const s = $('#' + j[0]); s && jio.observe(s); });
 
-  // ---------- English toggle ----------
-  const H2 = { story: 'The story began with an everyday problem.', solution: 'From scattered tools to one system.', 'problem-deep': 'The problem is not sending one email; it is running the whole system.', audience: 'One product, different workflows.', 'use-cases': 'Same features, a different journey for each sector.', platform: 'Each layer has a role in the campaign journey.', templates: 'A template library that speaks each business’s language.', blueprints: 'Start a campaign flow in one click.', 'smart-followups': 'Smarter follow-ups, fewer annoying emails.', catalog: 'What is inside MailForge? Section by section.', ai: 'AI does not live in a separate window; it works inside the workflow.', 'ai-details': 'Twelve AI tools, each where it is needed.', journey: 'The user journey from start to improvement.', 'product-tour': 'From the product interface, the idea is clear.', technology: 'A good experience starts with an operable admin.', pwa: 'A phone experience close to an app, from the first tap.', 'sending-lifecycle': 'From connecting an account to tracking results: how a message moves through the system.', positioning: 'We do not need to copy every platform; we serve a different context.', competition: 'Who competes with MailForge, and what space can it take?', market: 'A wide market, but the start must be specific.', moat: 'The hard-to-copy advantage is built with use.', business: 'Ongoing value, matched by an ongoing subscription.', 'template-store': 'The template store inside MailForge, no outside platforms.', roadmap: 'Where do we stand today, and where are we heading?', expansion: 'What can be added once the base is proven? A disciplined expansion map.', faq: 'Key questions about MailForge and what it actually offers.', closing: 'We make email communication simpler, smarter and better organized.' };
-  const NAV = { '#story': 'Story', '#problem-deep': 'Problem & solution', '#catalog': 'Platform details', '#templates': 'Templates', '#blueprints': 'Automation', '#ai': 'AI', '#template-store': 'Store', '#competition': 'Competitors', '#roadmap': 'Future' };
-  const MAP = [['[data-editable="heroTitleMain"]', 'Every message has a journey.'], ['[data-editable="heroTitleAccent"]', 'Every journey deserves a system.'], ['[data-editable="heroLead"]', 'From scattered tools to one bilingual workspace that helps stores, companies, service teams and agencies design email campaigns, organize audiences, automate follow-ups and read results.'],
-    ['.hero-actions .btn-primary', 'Start the journey ↓'], ['.hero-actions .btn-ghost', 'Visit the live platform ↗'], ['.header-cta', 'Explore the platform ↗'], ['.mf-float-cta', 'Try MailForge now ↗'], ['.scroll-hint', 'Scroll to explore'], ['.present-btn', '▶ Presentation mode'], ['.back-to-top', '↑'],
-    ['.mf-metric:nth-child(1) span', 'bilingual email templates'], ['.mf-metric:nth-child(2) span', 'AI helper tools'], ['.mf-metric:nth-child(3) span', 'ready automation scenarios'], ['.mf-metric:nth-child(4) span', 'supported email providers'],
-    ['.mf-metric:nth-child(1) small', 'Arabic / English · six design styles'], ['.mf-metric:nth-child(2) small', 'from planning to analysis and improvement'], ['.mf-metric:nth-child(3) small', 'added as drafts for review'], ['.mf-metric:nth-child(4) small', 'Gmail and Outlook via OAuth 2.0'],
-    ['.hero-lead + .hero-actions', null]];
-  const orig = new Map(); const textTargets = () => { const out = [];
-    MAP.forEach(([sel, en]) => { const el = $(sel); if (el && en) out.push([el, en]); });
-    $$('#mainNav a').forEach(a => NAV[a.getAttribute('href')] && out.push([a, NAV[a.getAttribute('href')]]));
-    Object.entries(H2).forEach(([id, en]) => { const h = $('#' + id + ' h2'); if (h) out.push([h, en]); });
-    $$('[data-en]').forEach(el => out.push([el, el.dataset.en]));
-    return out; };
-  const banner = document.createElement('div'); banner.className = 'lang-banner'; banner.hidden = true; banner.textContent = 'English summary view: headings, key facts and the new sections are translated. Detailed body text stays in Arabic.';
-  document.body.append(banner);
+  // ---------- English toggle (full dictionary translation) ----------
+  let DICT = null; fetch('en-dict.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { DICT = j || {}; if (document.body.classList.contains('is-en')) applyLang(true); }).catch(() => { DICT = {}; });
+  const origT = new Map(), origA = new Map();
+  const ATTRS = ['alt', 'aria-label', 'placeholder', 'title'];
+  const applyLang = en => {
+    if (!DICT) return;
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = []; let n; while ((n = tw.nextNode())) nodes.push(n);
+    nodes.forEach(nd => {
+      const v = nd.nodeValue; if (!v) return;
+      const t = v.replace(/\s+/g, ' ').trim(); if (!t) return;
+      if (en) { const tr = DICT[t]; if (tr && tr !== t) { if (!origT.has(nd)) origT.set(nd, v); nd.nodeValue = v.replace(t, tr); } }
+      else if (origT.has(nd)) { nd.nodeValue = origT.get(nd); origT.delete(nd); }
+    });
+    $$('*').forEach(el => { if (el.closest('.pres-tools')) return; ATTRS.forEach(a => { const v = el.getAttribute && el.getAttribute(a); if (!v) return; const t = v.trim();
+      if (en) { const tr = DICT[t]; if (tr && tr !== t) { const k = el.tagName + '#' + (el.id || '') + '.' + a + '|' + t; if (!origA.has(el)) origA.set(el, {}); const o = origA.get(el); if (!(a in o)) o[a] = v; el.setAttribute(a, tr); } }
+      else if (origA.has(el) && a in origA.get(el)) { el.setAttribute(a, origA.get(el)[a]); delete origA.get(el)[a]; } }); });
+    const tt = $('title'); if (tt) { const t = tt.textContent.trim(); if (en) { const tr = DICT[t]; if (tr) { if (!origA.has(tt)) origA.set(tt, {}); origA.get(tt).text = tt.textContent; tt.textContent = tr; } } else if (origA.has(tt) && origA.get(tt).text) { tt.textContent = origA.get(tt).text; delete origA.get(tt).text; } }
+  };
+  window.__mfRetranslate = () => { if (document.body.classList.contains('is-en')) applyLang(true); };
+  window.__mfArabicLeft = () => { const out = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { const t = (n.nodeValue || '').replace(/\s+/g, ' ').trim(); if (/[\u0600-\u06FF]/.test(t)) out.push(t.slice(0, 90)); } return out; };
   const tgl = document.createElement('button'); tgl.type = 'button'; tgl.className = 'lang-toggle'; tgl.textContent = 'EN'; tgl.setAttribute('aria-label', 'Switch language'); (hdr || document.body).append(tgl);
   function setLang(en) { const html = document.documentElement;
-    textTargets().forEach(([el, t]) => { if (!orig.has(el)) orig.set(el, el.innerHTML); el.innerHTML = en ? t : orig.get(el); });
-    html.lang = en ? 'en' : 'ar'; html.dir = en ? 'ltr' : 'rtl'; document.body.classList.toggle('is-en', en); banner.hidden = !en; tgl.textContent = en ? 'AR' : 'EN';
+    if (en) applyLang(true); else applyLang(false);
+    html.lang = en ? 'en' : 'ar'; html.dir = en ? 'ltr' : 'rtl'; document.body.classList.toggle('is-en', en); tgl.textContent = en ? 'AR' : 'EN';
+    if (en) { const tt = $('title'); if (tt && !origA.get(tt)?.text) { if (!origA.has(tt)) origA.set(tt, {}); origA.get(tt).text = tt.textContent; } document.title = 'MailForge by Skillak — Email Campaigns & Smart Automation Platform'; }
     try { localStorage.setItem('mfLang', en ? 'en' : 'ar'); } catch (_) {} }
   tgl.addEventListener('click', () => setLang(!document.body.classList.contains('is-en')));
   window.__mfSetLang = setLang;
@@ -184,31 +190,24 @@
   };
   addKit(); setTimeout(addKit, 800);
 
-  // presentation: scale each slide so the WHOLE section fits one screen (no sub-slides, no scrolling)
+  // presentation: each slide fills the screen at full size; long slides scroll inside themselves (no scaling, no sub-slides)
   let cur = null;
   const bar = () => $('.pres-bar');
-  const reset = () => { if (cur) [...cur.children].forEach(k => k.style.zoom = ''); cur = null; };
-  const fit = sec => {
+  const reset = () => { if (cur) { [...cur.children].forEach(k => k.style.zoom = ''); cur.classList.remove('pres-center'); cur.removeAttribute('data-scroll'); } cur = null; };
+  const layout = sec => {
     cur = sec; if (!sec) return;
-    const head = $('.section-head', sec);
-    const kids = [...sec.children]; kids.forEach(k => k.style.zoom = '');
-    const bh = (bar() && bar().offsetHeight) || 90;
-    const padBot = bh + 16;
-    sec.style.setProperty('padding-bottom', padBot + 'px', 'important');
-    sec.style.overflowY = 'hidden';
-    const padTop = parseFloat(getComputedStyle(sec).paddingTop) || 0;
-    const avail = () => Math.max(120, sec.clientHeight - padTop - padBot);
-    const headH = head ? head.getBoundingClientRect().height : 0;
-    const bodyH = Math.max(1, sec.scrollHeight - padTop - padBot - headH);
-    let z = Math.min(1, (avail() - headH) / bodyH);
-    if (z < .18) z = .18;
-    z = Math.round(z * 100) / 100;
-    kids.forEach(k => { if (k !== head) k.style.zoom = z; });
-    let g = 0;
-    while (sec.scrollHeight - padTop - padBot > avail() && z > .18 && g++ < 18) { z = Math.round((z - .02) * 100) / 100; kids.forEach(k => { if (k !== head) k.style.zoom = z; }); }
-    sec.dataset.fit = z;
+    [...sec.children].forEach(k => k.style.zoom = '');
+    sec.style.overflowY = 'auto';
+    const hidden = document.body.classList.contains('pres-bar-hidden');
+    const b = bar(); const bh = hidden ? 0 : ((b && b.offsetHeight) || 56);
+    const top = document.body.classList.contains('pres-dock-top');
+    sec.style.removeProperty('padding-top'); sec.style.removeProperty('padding-bottom');
+    if (bh) { if (top) sec.style.setProperty('padding-top', (bh + 14) + 'px', 'important'); else sec.style.setProperty('padding-bottom', (bh + 14) + 'px', 'important'); }
+    const fits = sec.scrollHeight <= sec.clientHeight + 2;
+    sec.classList.toggle('pres-center', fits);
+    sec.dataset.scroll = fits ? '0' : '1';
   };
-  const run = () => { if (document.body.classList.contains('presenting')) requestAnimationFrame(() => setTimeout(() => fit($('main > section.pres-cur')), 700)); else reset(); };
+  const run = () => { if (document.body.classList.contains('presenting')) requestAnimationFrame(() => setTimeout(() => layout($('main > section.pres-cur')), 400)); else reset(); };
   new MutationObserver(m => { if (m.some(x => x.target.classList?.contains('pres-cur') || x.target === document.body || x.target.tagName === 'SECTION')) run(); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
   addEventListener('resize', run); addEventListener('orientationchange', () => setTimeout(run, 300));
   let tx = null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { capture: true, passive: true });
