@@ -183,44 +183,35 @@
   };
   addKit(); setTimeout(addKit, 800);
 
-  // presentation: fit each slide to the viewport (scale, then split dense slides into sub-slides)
-  let pages = null, pg = 0, cur = null, units = [];
+  // presentation: scale each slide so the WHOLE section fits one screen (no sub-slides, no scrolling)
+  let cur = null;
   const bar = () => $('.pres-bar');
-  const subEl = () => { let e = $('.pres-sub'); if (!e && bar()) { e = document.createElement('span'); e.className = 'pres-sub'; $('.pres-count', bar())?.after(e); } return e; };
-  const over = sec => sec.scrollHeight > sec.clientHeight + 2;
-  const setPage = p => { pg = Math.max(0, Math.min(pages.length - 1, p)); units.forEach(u => u.style.display = pages[pg].includes(u) ? '' : 'none'); cur.scrollTop = 0; const e = subEl(); if (e) e.textContent = pages.length > 1 ? `${pg + 1}/${pages.length}` : ''; };
-  const reset = () => { units.forEach(u => u.style.display = ''); units = []; pages = null; const e = $('.pres-sub'); if (e) e.textContent = ''; };
+  const reset = () => { if (cur) [...cur.children].forEach(k => k.style.zoom = ''); cur = null; };
   const fit = sec => {
-    reset(); cur = sec; if (!sec) return;
+    cur = sec; if (!sec) return;
+    const head = $('.section-head', sec);
     const kids = [...sec.children]; kids.forEach(k => k.style.zoom = '');
-    sec.style.overflowY = 'auto';
-    const floor = .78; let z = 1;
-    while (over(sec) && z > floor) { z = Math.round((z - .03) * 100) / 100; kids.forEach(k => k.style.zoom = z); }
+    const bh = (bar() && bar().offsetHeight) || 90;
+    const padBot = bh + 16;
+    sec.style.setProperty('padding-bottom', padBot + 'px', 'important');
+    sec.style.overflowY = 'hidden';
+    const padTop = parseFloat(getComputedStyle(sec).paddingTop) || 0;
+    const avail = () => Math.max(120, sec.clientHeight - padTop - padBot);
+    const headH = head ? head.getBoundingClientRect().height : 0;
+    const bodyH = Math.max(1, sec.scrollHeight - padTop - padBot - headH);
+    let z = Math.min(1, (avail() - headH) / bodyH);
+    if (z < .18) z = .18;
+    z = Math.round(z * 100) / 100;
+    kids.forEach(k => { if (k !== head) k.style.zoom = z; });
+    let g = 0;
+    while (sec.scrollHeight - padTop - padBot > avail() && z > .18 && g++ < 18) { z = Math.round((z - .02) * 100) / 100; kids.forEach(k => { if (k !== head) k.style.zoom = z; }); }
     sec.dataset.fit = z;
-    if (over(sec)) {
-      const head = $('.section-head', sec); let list = kids.filter(k => k !== head && k.getBoundingClientRect().height > 0);
-      const all = () => list.forEach(u => u.style.display = 'none');
-      // expand units that do not fit alone
-      for (let pass = 0; pass < 3; pass++) {
-        const next = []; let changed = false;
-        list.forEach(u => { all(); u.style.display = ''; const ch = [...u.children].filter(c => c.getBoundingClientRect().height > 0 || c.children.length); if (over(sec) && ch.length >= 2) { next.push(...ch); changed = true; } else next.push(u); });
-        list.forEach(u => u.style.display = ''); list = next; if (!changed) break;
-      }
-      units = list; all(); const out = []; let cu = [];
-      list.forEach(u => { u.style.display = ''; if (over(sec) && cu.length) { u.style.display = 'none'; out.push(cu); cu = []; u.style.display = ''; } cu.push(u); });
-      if (cu.length) out.push(cu); pages = out; setPage(0);
-    }
-    sec.style.overflowY = over(sec) ? 'auto' : 'hidden';
   };
   const run = () => { if (document.body.classList.contains('presenting')) requestAnimationFrame(() => setTimeout(() => fit($('main > section.pres-cur')), 700)); else reset(); };
   new MutationObserver(m => { if (m.some(x => x.target.classList?.contains('pres-cur') || x.target === document.body || x.target.tagName === 'SECTION')) run(); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
   addEventListener('resize', run); addEventListener('orientationchange', () => setTimeout(run, 300));
-  const step = d => { if (pages && pages.length > 1 && pg + d >= 0 && pg + d < pages.length) { setPage(pg + d); return true; } return false; };
-  const NEXT = ['ArrowLeft', 'PageDown', ' '], PREV = ['ArrowRight', 'PageUp'];
-  addEventListener('keydown', e => { if (!document.body.classList.contains('presenting') || e.ctrlKey || e.metaKey) return; const d = NEXT.includes(e.key) ? 1 : PREV.includes(e.key) ? -1 : 0; if (d && step(d)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-  document.addEventListener('click', e => { const b = e.target.closest('.pres-bar button'); const a = b?.dataset.a; if ((a === 'next' && step(1)) || (a === 'prev' && step(-1))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   let tx = null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { capture: true, passive: true });
-  addEventListener('touchend', e => { if (tx === null || !document.body.classList.contains('presenting')) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 70 && step(d < 0 ? 1 : -1)) { e.stopImmediatePropagation(); tx = null; } }, true);
+  addEventListener('touchend', e => { tx = null; }, true);
 })();
 
 /* layer 4: platform pages coverage (Components etc.), verified read-only on the live platform */
