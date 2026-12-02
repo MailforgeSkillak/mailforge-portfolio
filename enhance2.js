@@ -69,9 +69,8 @@
       { id: 'bv1', prov: 'Brevo', plan: 'Starter · from 5,000 emails', inc: 5000, price: 9, cur: 'USD' },
       { id: 'bv2', prov: 'Brevo', plan: 'Standard', inc: 20000, price: 18, cur: 'USD', est: 1 },
       { id: 'bv3', prov: 'Brevo', plan: 'Professional · from 150,000 emails', inc: 150000, price: 499, cur: 'USD' },
-      { id: 'mf1', prov: 'MailForge', plan: 'Starter', inc: 6000, price: 249, cur: 'EGP', mf: 1 },
-      { id: 'mf2', prov: 'MailForge', plan: 'Pro', inc: 12000, price: 599, cur: 'EGP', mf: 1 },
-      { id: 'mf3', prov: 'MailForge', plan: 'Team (3 mailboxes)', inc: 36000, price: 1299, cur: 'EGP', mf: 1 }],
+      { id: 'mf1', prov: 'MailForge', plan: 'Monthly subscription', inc: 12000, price: 50, cur: 'EGP', mf: 1, ver: 1 },
+      { id: 'mf2', prov: 'MailForge', plan: '2-month plan (80 EGP per 2 months)', inc: 12000, price: 40, cur: 'EGP', mf: 1, ver: 1 }],
     packs: [{ ar: 'الأساسية · 10 تصميمات', en: 'Basic · 10 designs', price: 199 }, { ar: 'الاحترافية · 25 تصميمًا', en: 'Professional · 25 designs', price: 399 }, { ar: 'الشاملة · 60 تصميمًا مع سلاسل متابعة', en: 'Complete · 60 designs with follow-up series', price: 699 }] };
   window.__mfDefaultPricing = DEF_PRICING;
   let ctl = {}; const rdCtl = () => { try { return JSON.parse(localStorage.getItem(CK) || 'null') || {}; } catch (_) { return {}; } };
@@ -85,11 +84,11 @@
     const egp = r => r.cur === 'USD' ? r.price * rate : +r.price;
     const provs = [...new Set(p.plans.map(r => r.prov))];
     const pick = pr => { const rows = p.plans.filter(r => r.prov === pr).sort((a, b) => a.inc - b.inc); let r = rows.find(x => x.inc >= v), units = 1; if (!r) { r = rows[rows.length - 1]; units = Math.ceil(v / r.inc); } return { r, units, total: egp(r) * units }; };
-    const T = { h1: en ? 'Service / plan' : 'الخدمة / الخطة', h2: en ? 'Monthly price (EGP)' : 'السعر الشهري (جنيه)', h3: en ? 'Included emails' : 'الرسائل المشمولة', tot: en ? 'Approximate total' : 'الإجمالي التقريبي', mo: en ? 'per month' : 'شهريًا', yr: en ? 'per year' : 'سنويًا', ap: en ? 'Approximate' : 'أسعار تقريبية', est: en ? 'estimate' : 'تقدير', pk: en ? 'MailForge template packs (one-time, EGP)' : 'حزم قوالب MailForge (دفعة واحدة، جنيه)', vol: en ? 'for' : 'لحجم', em: en ? 'emails/month' : 'رسالة شهريًا' };
+    const T = { h1: en ? 'Service / plan' : 'الخدمة / الخطة', h2: en ? 'Monthly price (EGP)' : 'السعر الشهري (جنيه)', h3: en ? 'Included emails' : 'الرسائل المشمولة', tot: en ? 'Approximate total' : 'الإجمالي التقريبي', mo: en ? 'per month' : 'شهريًا', yr: en ? 'per year' : 'سنويًا', ap: en ? 'Approximate' : 'أسعار تقريبية', vf: en ? 'From the platform billing page, Dec 2, 2026' : 'من صفحة الاشتراك في المنصة، 2 ديسمبر 2026', est: en ? 'estimate' : 'تقدير', pk: en ? 'MailForge template packs (one-time, EGP)' : 'حزم قوالب MailForge (دفعة واحدة، جنيه)', vol: en ? 'for' : 'لحجم', em: en ? 'emails/month' : 'رسالة شهريًا' };
     const totals = provs.map(pr => ({ pr, ...pick(pr) }));
     const best = Math.min(...totals.map(t => t.total));
     let h = `<div class="ct-h"><span>${T.h1}</span><span>${T.h2}</span></div>`;
-    h += p.plans.map(r => { const sel = totals.find(t => t.r.id === r.id); return `<div class="${r.mf ? 'ct-mf' : ''}${sel ? ' ct-sel' : ''}"><span>${r.prov} · ${r.plan}${r.est ? ' <em>(' + T.est + ')</em>' : ''}<small>${fmt(r.inc)} ${en ? 'emails' : 'رسالة'}</small></span><b>${fmt(egp(r))} EGP${r.cur === 'USD' ? `<small>$${r.price}</small>` : ''}${r.mf ? `<small class="ap">${T.ap}</small>` : ''}</b></div>`; }).join('');
+    h += p.plans.map(r => { const sel = totals.find(t => t.r.id === r.id); return `<div class="${r.mf ? 'ct-mf' : ''}${sel ? ' ct-sel' : ''}"><span>${r.prov} · ${r.plan}${r.est ? ' <em>(' + T.est + ')</em>' : ''}<small>${fmt(r.inc)} ${en ? 'emails' : 'رسالة'}</small></span><b>${fmt(egp(r))} EGP${r.cur === 'USD' ? `<small>$${r.price}</small>` : ''}${r.ver ? `<small class="vf">${T.vf}</small>` : r.mf ? `<small class="ap">${T.ap}</small>` : ''}</b></div>`; }).join('');
     h += `<div class="ct-total"><div class="ct-th"><b>${T.tot}</b><span>${T.vol} ${fmt(v)} ${T.em}</span></div>` + totals.map(t => `<div class="${t.r.mf ? 'ct-mf ' : ''}${t.total === best ? 'ct-best' : ''}"><span>${t.pr}${t.units > 1 ? ' × ' + t.units : ''}<small>${t.r.plan}</small></span><b>${fmt(t.total)} EGP <small>${T.mo}</small><small>${fmt(t.total * 12)} EGP ${T.yr}</small></b></div>`).join('') + `</div>`;
     h += `<div class="ct-packs"><b>${T.pk}</b>` + p.packs.map(k => `<div><span>${en ? (k.en || k.ar) : k.ar}</span><b>${fmt(k.price)} EGP</b></div>`).join('') + `</div>`;
     h += `<p class="ct-fx">${en ? 'Exchange rate' : 'سعر الصرف'}: 1 USD = ${(+p.fx.rate).toFixed(2)} EGP · ${p.fx.date} · <a href="${p.fx.url}" target="_blank" rel="noopener">${p.fx.source}</a> (${T.est}). ${en ? p.note.en : p.note.ar}</p>`;
