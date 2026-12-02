@@ -348,9 +348,12 @@
     const from = pr => { const r = p.plans.filter(x => x.prov === pr && x.price > 0).sort((a, b) => (a.cur === 'USD' ? a.price * rate : a.price) - (b.cur === 'USD' ? b.price * rate : b.price))[0]; return r ? `${en ? 'from ' : 'من '}${usd(r.price, r.cur)}${r.once ? (en ? ' once' : ' مرة واحدة') : (en ? '/month' : '/شهر')}<small>${r.date ? (en ? 'read ' : 'قُرئ ') + r.date : ''}</small>` : null; };
     const free = { MailForge: ['مجاني حاليًا (صفحة الاشتراك)', 'Free for now (Billing page)'], Mailchimp: ['مجاني حتى 250 جهة اتصال', 'Free up to 250 contacts'], MailerLite: ['مجاني: 250 مشتركًا', 'Free: 250 subscribers'], YAMM: ['مجاني: 20 مستلمًا يوميًا', 'Free: 20 recipients/day'], 'Sheets + Apps Script': ['مجاني', 'Free'], Mailmeteor: ['توجد خطة مجانية', 'A free plan exists'] };
     const priceRow = cols.map(c => { const f = from(c); const fr = free[c]; return `<td>${f || (c === 'ActiveCampaign' ? (en ? 'price not read automatically, see official page' : 'السعر غير مقروء تلقائيًا، راجع الصفحة الرسمية') : (fr ? '' : NV[t]))}${fr ? `<small>${fr[t]}</small>` : ''}</td>`; });
-    const head = `<tr><th>${en ? 'Feature' : 'الميزة'}</th>${cols.map((c, i) => `<th class="${i ? '' : 'cmp-mf'}">${c}</th>`).join('')}</tr>`;
-    const body = `<tr><th>${en ? 'Price (USD ≈ EGP)' : 'السعر (دولار ≈ جنيه)'}</th>${priceRow.join('')}</tr>` + rows.map(r => `<tr><th>${r[0][t]}</th>${r[1].map((c, i) => `<td class="${c === NV ? 'nv' : ''}${i ? '' : ' cmp-mf'}">${c[t]}</td>`).join('')}</tr>`).join('');
-    const box = document.querySelector('#cmpTable'); if (box) box.innerHTML = `<table class="cmp-t"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+    const groups = [[0, 1, 2, 3], [0, 4, 5, 6], [0, 7, 8, 9]];
+    groups.forEach((g, gi) => {
+      const head = `<tr><th>${en ? 'Feature' : 'الميزة'}</th>${g.map(i => `<th class="${i ? '' : 'cmp-mf'}">${cols[i]}</th>`).join('')}</tr>`;
+      const body = `<tr><th>${en ? 'Price (USD ≈ EGP)' : 'السعر (دولار ≈ جنيه)'}</th>${g.map(i => priceRow[i]).join('')}</tr>` + rows.map(r => `<tr><th>${r[0][t]}</th>${g.map(i => { const c = r[1][i]; return `<td class="${c === NV ? 'nv' : ''}${i ? '' : ' cmp-mf'}">${c[t]}</td>`; }).join('')}</tr>`).join('');
+      const box = document.querySelector('#cmpTable' + (gi ? gi + 1 : '')); if (box) box.innerHTML = `<table class="cmp-t"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+    });
     const fx = document.querySelector('#cmpFx'); if (fx) fx.textContent = `${en ? 'Rate' : 'سعر الصرف'}: 1 USD = ${rate.toFixed(2)} EGP · ${p.fx.date}`;
   };
   const D = (ar, en) => `data-en="${en.replace(/"/g, '&quot;')}">${ar}`;
@@ -359,5 +362,10 @@
     <p class="mf-note reveal" id="cmpFx"></p>
     <p class="mf-note reveal" data-note="x08" ${D('أسعار المنافسين تُقرأ تلقائيًا من صفحاتهم العامة وقد تتغير؛ «غير موثّق» تعني أننا لم نتحقق، لا أن الميزة غير موجودة. الأسعار الشهرية للدولار تقريبية بسعر الصرف المؤرَّخ أعلاه.', 'Competitor prices are read automatically from their public pages and can change. “Not verified” means we did not check, not that the feature is missing. USD prices are converted at the dated rate above.')}</p>
     <p class="mf-note reveal" ${D('المصادر: ' + Object.values(src).join(' · '), 'Sources: ' + Object.values(src).join(' · '))}</p>`;
+  [2, 3].forEach(n => { const x = document.createElement('section'); x.className = 'section deep-section'; x.id = 'compare-all-' + n; x.dataset.presentTitle = 'مقارنة كاملة ' + n; x.innerHTML = `<div class="section-head reveal"><div class="eyebrow">Full comparison ${n} / 3</div><h2 ${D('المقارنة الكاملة (' + n + ' من 3)', 'Full comparison (' + n + ' of 3)')}</h2></div><div class="cmp-wrap reveal"><div id="cmpTable${n}"></div></div><p class="mf-note reveal" ${D('«غير موثّق» تعني أننا لم نتحقق. الأسعار تُقرأ تلقائيًا من الصفحات الرسمية وتُحوَّل بسعر صرف مؤرَّخ.', '“Not verified” means we did not check. Prices are read automatically from official pages and converted at a dated rate.')}</p>`; (n === 2 ? sec : document.querySelector('#compare-all-2')).after(x); });
+  sec.querySelector('h2').setAttribute('data-en', 'Full comparison (1 of 3)'); sec.querySelector('h2').innerHTML = 'المقارنة الكاملة (1 من 3): المنصة والمنافسون والبدائل';
+  // story order for page and presentation
+  const after = (id, ref) => { const a = document.getElementById(id), r = document.getElementById(ref); if (a && r) r.after(a); };
+  after('template-store', 'sending-lifecycle'); after('cost-reference', 'template-store'); after('positioning', 'cost-reference'); after('competition', 'positioning'); after('compare-all', 'competition'); after('compare-all-2', 'compare-all'); after('compare-all-3', 'compare-all-2'); after('market', 'compare-all-3');
   if (window.__mfRenderPrices) window.__mfRenderPrices();
 })();
