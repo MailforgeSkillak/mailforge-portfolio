@@ -100,3 +100,5 @@ body.presenting main>section.pres-cur[data-fit]{scrollbar-width:thin}
 .pages-section{border-top:1px solid var(--line)}.pg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .pg-card{position:relative;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}.pg-card h3{margin:0 0 6px;font-size:15px;color:#fff}.pg-card p{margin:0;font-size:12px;line-height:1.9;color:#cdd8ea}.pg-n{position:absolute;top:14px;inset-inline-end:16px;font:700 11px Inter,sans-serif;color:var(--blue-2);opacity:.8}
 @media(max-width:1000px){.pg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.pg-grid{grid-template-columns:1fr}}
+
+.calc-table .ct-u,.calc-table .ct-e{font-size:inherit;font-weight:800;color:#fff;font-family:var(--latin)}.calc-table b i{font-style:normal;color:var(--muted);margin:0 6px}.calc-table b{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end}.calc-table b small{flex-basis:100%;text-align:end}
