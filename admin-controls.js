@@ -3,6 +3,7 @@
   const KEY = 'mailforgePortfolioControls';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const NOTE_SEL = '.ai-honesty,.business-caveat,.catalog-footnote,.console-note,.focus-note,.mf-note,.position-footnote,.sending-caveat,.sending-note';
+  const CORE_DEFAULT = ['experience', 'story', 'solution', 'how-to-use', 'platform', 'gmail-arrival', 'templates', 'template-store', 'cost-reference', 'product-tour', 'roadmap', 'faq', 'closing'];
   const css = document.createElement('style');
   css.textContent = `
 #view-controls{max-width:980px}
@@ -54,7 +55,7 @@
       <div class="ctl-line"><div><b>إخفاء جميع الملاحظات</b><small>يخفي كل الملاحظات دفعة واحدة، بغض النظر عن إعدادات كل ملاحظة.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlHideAll"><span></span></label></div>
       <div class="ctl-tools"><input type="search" id="ctlSearch" placeholder="ابحث في الملاحظات…"><button type="button" class="ctl-btn" id="ctlHideEvery">إخفاء الكل على حدة</button><button type="button" class="ctl-btn" id="ctlShowEvery">إظهار الكل</button></div>
       <div id="ctlNotes"></div></div></section>
-  <section class="ctl-card"><div class="ctl-head"><div><h3>الأقسام</h3><small>إخفاء قسم يزيله من الصفحة ومن وضع العرض</small></div><span class="ctl-badge" id="ctlSecCount"></span></div><div class="ctl-body" id="ctlSections"></div></section>
+  <section class="ctl-card"><div class="ctl-head"><div><h3>الأقسام</h3><small>إخفاء قسم يزيله من الصفحة ومن وضع العرض. «تفصيلي» يضع القسم داخل زر «تفاصيل أعمق» حتى تبقى القصة الأساسية قصيرة. «بلا عرض» يخرج القسم من شرائح العرض فقط ويبقى في الصفحة.</small></div><span class="ctl-badge" id="ctlSecCount"></span></div><div class="ctl-body" id="ctlSections"></div></section>
   <section class="ctl-card"><div class="ctl-head"><div><h3>المظهر والتفاعل</h3><small>الحركة والأزرار العائمة</small></div></div><div class="ctl-body">
     <div class="ctl-line"><div><b>الحركة والتأثيرات</b><small>شريط التقدم، الحركة عند التمرير، وتأثيرات البطاقات.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlAnim"><span></span></label></div>
     <div class="ctl-line"><div><b>زر «جرّب MailForge الآن»</b><small>الزر العائم أسفل الصفحة.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlCta"><span></span></label></div>
@@ -73,9 +74,9 @@
 
   const mark = () => { const d = $('#ctlDirty'); if (d) { d.textContent = 'توجد تغييرات غير محفوظة'; d.classList.add('on'); } counts(); };
   const counts = () => {
-    const nh = $$('#ctlNotes input:not(:checked)').length, sh = $$('#ctlSections input:not(:checked)').length;
+    const nh = $$('#ctlNotes input:not(:checked)').length, sh = $$('#ctlSections input.ctl-vis:not(:checked)').length, dn = $$('#ctlSections input.ctl-det:checked').length;
     $('#ctlNoteCount').textContent = $('#ctlHideAll').checked ? 'الكل مخفي' : `${notes.length - nh} ظاهرة · ${nh} مخفية`;
-    $('#ctlSecCount').textContent = `${sections.length - sh} ظاهر · ${sh} مخفي`;
+    $('#ctlSecCount').textContent = `${sections.length - sh} ظاهر · ${sh} مخفي · ${dn} تفصيلي`;
   };
   const row = (id, title, sub, hidden, long) => {
     const l = document.createElement('div'); l.className = 'ctl-item' + (hidden ? ' off' : ''); l.dataset.q = (title + ' ' + sub).toLowerCase();
@@ -85,7 +86,7 @@
     const st = document.createElement('div'); st.className = 'ctl-state'; st.textContent = hidden ? 'مخفية' : 'ظاهرة';
     if (long) { const m = document.createElement('button'); m.type = 'button'; m.className = 'ctl-more'; m.textContent = 'عرض النص كاملًا'; m.addEventListener('click', () => { const o = l.classList.toggle('open'); m.textContent = o ? 'طيّ' : 'عرض النص كاملًا'; }); t.append(m); }
     t.append(st);
-    const sw = document.createElement('label'); sw.className = 'ctl-switch'; const i = document.createElement('input'); i.type = 'checkbox'; i.dataset.id = id; i.checked = !hidden;
+    const sw = document.createElement('label'); sw.className = 'ctl-switch'; const i = document.createElement('input'); i.type = 'checkbox'; i.className = 'ctl-vis'; i.dataset.id = id; i.checked = !hidden;
     i.addEventListener('change', () => { l.classList.toggle('off', !i.checked); st.textContent = i.checked ? (long !== undefined ? 'ظاهرة' : 'ظاهر') : (long !== undefined ? 'مخفية' : 'مخفي'); mark(); });
     sw.append(i, document.createElement('span')); l.append(t, sw); return l;
   };
@@ -95,7 +96,17 @@
     const frag = Object.entries(groups).map(([g, list]) => { const w = document.createElement('div'); w.className = 'ctl-group'; const h = document.createElement('h4'); h.textContent = g; w.append(h, ...list.map(n => row(n.id, n.text, '', (ctl.hiddenNotes || []).includes(n.id), n.text.length > 90))); return w; });
     $('#ctlNotes').replaceChildren(...frag);
     if (!notes.length) $('#ctlNotes').textContent = 'تعذر تحميل قائمة الملاحظات. افتح اللوحة عبر الموقع وليس file://.';
-    $('#ctlSections').replaceChildren(...sections.map(n => { const r = row(n.id, n.title, '#' + n.id, (ctl.hiddenSections || []).includes(n.id), undefined); r.style.marginTop = '8px'; return r; }));
+    const detList = Array.isArray(ctl.detailsSections) ? ctl.detailsSections : sections.filter(x => !CORE_DEFAULT.includes(x.id)).map(x => x.id);
+    $('#ctlSections').replaceChildren(...sections.map(n => { const r = row(n.id, n.title, '#' + n.id, (ctl.hiddenSections || []).includes(n.id), undefined); r.style.marginTop = '8px';
+      const di = document.createElement('input'); di.type = 'checkbox'; di.className = 'ctl-det'; di.dataset.id = n.id; di.checked = detList.includes(n.id); di.addEventListener('change', mark);
+      const dl = document.createElement('label'); dl.className = 'ctl-switch'; dl.title = 'قسم تفصيلي: يظهر داخل زر «تفاصيل أعمق» بين أقسام القصة'; dl.append(di, document.createElement('span'));
+      const dt = document.createElement('small'); dt.textContent = 'تفصيلي'; dt.style.cssText = 'font-size:10px;color:#64748b';
+      const dw = document.createElement('div'); dw.style.cssText = 'display:grid;gap:3px;justify-items:center;flex:none'; dw.append(dl, dt);
+      const si = document.createElement('input'); si.type = 'checkbox'; si.className = 'ctl-skip'; si.dataset.id = n.id; si.checked = (ctl.skipSlides || []).includes(n.id); si.addEventListener('change', mark);
+      const sl = document.createElement('label'); sl.className = 'ctl-switch'; sl.title = 'بلا عرض: يُستبعد من شرائح وضع العرض ويبقى ظاهرًا في الصفحة'; sl.append(si, document.createElement('span'));
+      const st2 = document.createElement('small'); st2.textContent = 'بلا عرض'; st2.style.cssText = 'font-size:10px;color:#64748b';
+      const sw2 = document.createElement('div'); sw2.style.cssText = 'display:grid;gap:3px;justify-items:center;flex:none'; sw2.append(sl, st2);
+      r.insertBefore(sw2, r.lastElementChild); r.insertBefore(dw, sw2); return r; }));
     counts();
   };
 
@@ -135,7 +146,7 @@
     const rc = document.createElement('button'); rc.type = 'button'; rc.className = 'ctl-btn'; rc.textContent = 'إعادة ألوان المنصة الافتراضية'; rc.addEventListener('click', () => { ctl.colors = null; buildExtra(); mark(); }); cr.append(cg, prev, rc); pv();
   };
   setTimeout(() => { if (!ext.pricing) buildExtra(); }, 1200);
-  const get = () => ({ pricing: ext.pricing && JSON.stringify(ext.pricing) !== JSON.stringify(DEFP) ? ext.pricing : null, colors: ext.colors && JSON.stringify(ext.colors) !== JSON.stringify(DEFC) ? ext.colors : null, hideAllNotes: $('#ctlHideAll').checked, hiddenNotes: $$('#ctlNotes input:not(:checked)').map(i => i.dataset.id), hiddenSections: $$('#ctlSections input:not(:checked)').map(i => i.dataset.id), animations: $('#ctlAnim').checked, floatingCta: $('#ctlCta').checked, presentButton: $('#ctlPres').checked });
+  const get = () => ({ pricing: ext.pricing && JSON.stringify(ext.pricing) !== JSON.stringify(DEFP) ? ext.pricing : null, colors: ext.colors && JSON.stringify(ext.colors) !== JSON.stringify(DEFC) ? ext.colors : null, hideAllNotes: $('#ctlHideAll').checked, hiddenNotes: $$('#ctlNotes input:not(:checked)').map(i => i.dataset.id), hiddenSections: $$('#ctlSections input.ctl-vis:not(:checked)').map(i => i.dataset.id), detailsSections: $$('#ctlSections input.ctl-det:checked').map(i => i.dataset.id), skipSlides: $$('#ctlSections input.ctl-skip:checked').map(i => i.dataset.id), animations: $('#ctlAnim').checked, floatingCta: $('#ctlCta').checked, presentButton: $('#ctlPres').checked });
   window.__mfGetControls = () => (notes.length ? get() : { ...ctl });
   $('#saveControls').addEventListener('click', () => { ctl = get(); localStorage.setItem(KEY, JSON.stringify(ctl)); toast('تم حفظ المسودة. افتح الموقع للمعاينة، ثم انشر من تبويب النشر.'); const d = $('#ctlDirty'); d.textContent = 'تم حفظ المسودة في هذا المتصفح (لم تُنشر بعد)'; d.classList.remove('on'); });
   $('#ctlHideEvery').addEventListener('click', () => $$('#ctlNotes input').forEach(i => { i.checked = false; i.dispatchEvent(new Event('change')); }));
@@ -156,7 +167,7 @@
       }
     } catch (_) {}
     notes.push({ id: 'x09', text: 'مصدر خطوات طريقة الاستخدام: دليل المنصة، وتتبع الفتح تقديري.', sec: 'طريقة الاستخدام' }, { id: 'x08', text: 'ملاحظة المقارنة الكاملة: الأسعار تُقرأ تلقائيًا و«غير موثّق» لا تعني غياب الميزة.', sec: 'مقارنة كاملة' }, { id: 'x07', text: 'مصدر معلومات متجر القوالب: دليل المنصة، ولم يظهر قسم المتجر في صفحة الاشتراك بهذه المساحة.', sec: 'متجر القوالب' }, { id: 'x06', text: 'معلومات قائمة صفحات المنصة قُرئت من المنصة ودليلها بتاريخ 2 ديسمبر 2026 وقد تتغير لاحقًا.', sec: 'كل صفحات المنصة' }, { id: 'x04', text: 'عروض Gmail توضيحية بمحتوى تجريبي. مكان الوصول الفعلي يقرره Gmail وقد يختلف.', sec: 'كيف تصل الرسالة في Gmail' }, { id: 'x05', text: 'شكل الحقل في عرض المتغيرات توضيحي، والأسماء تجريبية.', sec: 'التخصيص والمتغيرات' }, { id: 'x03', text: 'لقطة المكوّنات من المنصة الحقيقية بدون بيانات شخصية. أرقام المكوّنات (34 مكوّنًا و11 فئة) قُرئت من الصفحة بتاريخ 2 ديسمبر 2026.', sec: 'المكوّنات وصفحات المنصة' }, { id: 'x01', text: 'بطاقات «من مواصفات المنتج» تعني معلومة من صاحب المنتج لم تُراجع داخل الواجهة.', sec: 'ما قد لا تعرفه عن MailForge' }, { id: 'x02', text: 'تقدير فقط. أسعار المنافسين من صفحاتهم العامة بتاريخ القراءة وقد تتغير.', sec: 'حاسبة السعة ومرجع الأسعار' });
-    ['highlights', 'components', 'gmail-arrival', 'variables-demo', 'platform-pages', 'how-to-use', 'compare-all', 'demos', 'cost-reference'].forEach(id => { if (!sections.some(s => s.id === id)) sections.push({ id, title: { 'how-to-use': 'طريقة الاستخدام', 'compare-all': 'مقارنة كاملة', highlights: 'ما قد لا تعرفه عن MailForge', components: 'المكوّنات وصفحات المنصة', 'gmail-arrival': 'كيف تصل الرسالة في Gmail', 'variables-demo': 'التخصيص والمتغيرات', 'platform-pages': 'كل صفحات المنصة', demos: 'عروض توضيحية متحركة', 'cost-reference': 'حاسبة السعة ومرجع الأسعار' }[id] }); });
+    ['highlights', 'components', 'gmail-arrival', 'variables-demo', 'platform-pages', 'how-to-use', 'compare-all', 'compare-all-2', 'compare-all-3', 'demos', 'cost-reference'].forEach(id => { if (!sections.some(s => s.id === id)) sections.push({ id, title: { 'how-to-use': 'طريقة الاستخدام', 'compare-all': 'مقارنة كاملة', 'compare-all-2': 'المقارنة الكاملة (2 من 3)', 'compare-all-3': 'المقارنة الكاملة (3 من 3)', highlights: 'ما قد لا تعرفه عن MailForge', components: 'المكوّنات وصفحات المنصة', 'gmail-arrival': 'كيف تصل الرسالة في Gmail', 'variables-demo': 'التخصيص والمتغيرات', 'platform-pages': 'كل صفحات المنصة', demos: 'عروض توضيحية متحركة', 'cost-reference': 'حاسبة السعة ومرجع الأسعار' }[id] }); });
     ctl = { ...ctl, ...pub, ...read() }; render(); buildExtra();
   })();
 })();
