@@ -409,3 +409,75 @@
   const st = document.createElement('style'); st.textContent = '.how-use{max-width:1000px;margin:20px auto 0}.hu-rail{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.hu-dot{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;transition:.25s}.hu-dot b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:11px}.hu-dot.on{color:#fff;border-color:var(--blue);background:rgba(37,99,235,.2)}.hu-dot.on b{background:var(--blue)}.hu-card{display:flex;gap:22px;align-items:center;margin-top:18px;padding:28px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(0,166,244,.06));min-height:170px}.hu-card.hu-in{animation:huIn .5s ease}.hu-ico{flex:0 0 84px;height:84px;border-radius:22px;display:grid;place-items:center;font-size:38px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 14px 40px rgba(37,99,235,.35)}.hu-txt h3{margin:4px 0 8px;font-size:clamp(20px,2.6vw,28px)}.hu-txt p{margin:0;color:#c5d2e8;line-height:1.9}.hu-txt small{color:var(--cyan)}.hu-tag{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:rgba(0,188,125,.14);color:#6ee7b7;font-size:12px}.hu-bar{height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:14px;overflow:hidden}.hu-bar i{display:block;height:100%;width:0;background:var(--cyan)}@keyframes huIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(max-width:600px){.hu-card{flex-direction:column;text-align:center;padding:20px}.hu-dot span{display:none}.hu-dot{padding:6px}}';
   document.head.appendChild(st);
 })();
+
+/* layer 10: core story vs deeper details - collapsible "learn more" groups, admin-switchable (2 Dec 2026) */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const main = $('main'); if (!main) return;
+  const CORE_DEFAULT = ['experience', 'story', 'solution', 'how-to-use', 'platform', 'gmail-arrival', 'templates', 'template-store', 'cost-reference', 'product-tour', 'roadmap', 'faq', 'closing'];
+  const CTRL_KEY = 'mailforgePortfolioControls';
+  const openGroups = new Set(); window.__mfLmOpen = openGroups;
+  let groups = [];
+  const detailsSet = () => {
+    const ctl = window.__mfControlsCurrent || {};
+    if (Array.isArray(ctl.detailsSections)) return new Set(ctl.detailsSections);
+    try { const l = JSON.parse(localStorage.getItem(CTRL_KEY) || 'null'); if (l && Array.isArray(l.detailsSections)) return new Set(l.detailsSections); } catch (_) {}
+    return new Set($$('main > section[id]').map(s => s.id).filter(id => !CORE_DEFAULT.includes(id)));
+  };
+  const keyOf = secs => secs.map(s => s.id).join(',');
+  const setGroup = (g, state) => {
+    g.secs.forEach(s => { s.classList.toggle('lm-hidden', !state); if (state) { s.classList.add('lm-just-opened'); s.querySelectorAll('.reveal').forEach(r => r.classList.add('visible')); setTimeout(() => s.classList.remove('lm-just-opened'), 700); } });
+    g.div.classList.toggle('lm-open', state);
+    g.div.querySelector('.lm-btn').setAttribute('aria-expanded', String(state));
+    if (state) openGroups.add(g.key); else openGroups.delete(g.key);
+    window.__mfBuildDots && window.__mfBuildDots();
+  };
+  const chipText = h => {
+    const en = document.body.classList.contains('is-en');
+    const t = (en && h.dataset.en) ? h.dataset.en : h.textContent;
+    return t.replace(/\s+/g, ' ').trim().slice(0, 44);
+  };
+  const syncChips = () => groups.forEach(g => g.chipSecs.forEach((s, i) => { const h = s.querySelector('h1,h2'); if (h && g.chips[i]) g.chips[i].textContent = chipText(h); }));
+  const build = () => {
+    $$('.lm-divider').forEach(d => d.remove());
+    $$('main > section.lm-hidden').forEach(s => s.classList.remove('lm-hidden'));
+    groups = [];
+    const det = detailsSet();
+    let run = [];
+    const flush = () => {
+      if (!run.length) return;
+      const secs = run; run = [];
+      const div = document.createElement('div'); div.className = 'lm-divider';
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lm-btn'; btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 15.5 4.5 8l1.4-1.4L12 12.7l6.1-6.1L19.5 8z"/></svg><span data-en="Deeper details">تفاصيل أعمق</span><b>' + secs.length + '</b>';
+      const chips = document.createElement('div'); chips.className = 'lm-chips';
+      const chipSecs = [], chipEls = [];
+      secs.forEach(s => { const h = s.querySelector('h1,h2'); if (!h) return; const c = document.createElement('span'); if (h.dataset.en) c.dataset.en = h.dataset.en; c.textContent = chipText(h); chips.append(c); chipSecs.push(s); chipEls.push(c); });
+      div.append(btn, chips);
+      secs[0].before(div);
+      const g = { key: keyOf(secs), div, secs, chipSecs, chips: chipEls };
+      btn.addEventListener('click', () => setGroup(g, !div.classList.contains('lm-open')));
+      groups.push(g);
+      setGroup(g, openGroups.has(g.key));
+    };
+    $$('main > section[id]').forEach(s => { if (det.has(s.id)) run.push(s); else flush(); });
+    flush();
+    window.__mfBuildDots && window.__mfBuildDots();
+  };
+  window.__mfRebuildLM = build;
+  window.__mfLmAll = state => groups.forEach(g => setGroup(g, state));
+  window.__mfLmSnapshot = () => new Set(openGroups);
+  window.__mfLmRestore = snap => { openGroups.clear(); [...snap].forEach(k => openGroups.add(k)); groups.forEach(g => setGroup(g, openGroups.has(g.key))); };
+  // in-page links (nav, jump bar, CTAs) auto-open a collapsed group before jumping to a details section
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href').slice(1); const t = id && document.getElementById(id);
+    if (!t || !t.classList || !t.classList.contains('lm-hidden')) return;
+    const g = groups.find(g => g.secs.includes(t)); if (!g) return;
+    e.preventDefault(); setGroup(g, true);
+    setTimeout(() => { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); try { history.replaceState(null, '', '#' + id); } catch (_) {} }, 60);
+  });
+  // keep chip labels in sync with the language toggle
+  let langT; new MutationObserver(() => { clearTimeout(langT); langT = setTimeout(syncChips, 120); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+  build();
+})();
