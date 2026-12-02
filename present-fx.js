@@ -21,45 +21,49 @@
     }
   } catch (_) {}
 
-  let coverEl = null, coverKey = null;
+  let coverEl = null, coverKey = null, cineStop = null;
   const playCover = () => {
     if (coverEl) return;
     const rm = reduced();
     const en = document.documentElement.lang === 'en';
     coverEl = document.createElement('div');
-    coverEl.className = 'pfx-cover' + (rm ? ' pfx-rm' : '');
+    coverEl.className = 'pfx-cover' + (rm ? ' pfx-rm fin' : '');
     coverEl.innerHTML =
-      '<div class="pfx-cv-stage">' +
-        '<div class="pfx-glow"></div><div class="pfx-orbit"></div><div class="pfx-orbit o2"></div>' +
-        '<div class="pfx-echo"></div><div class="pfx-echo e2"></div>' +
-        '<div class="pfx-env">' +
-          '<div class="pfx-env-body"></div>' +
-          '<div class="pfx-letter"><span class="pfx-stamp">✉</span><i>✓</i></div>' +
-          '<div class="pfx-env-flap"></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="pfx-cv-body">' +
-        '<div class="pfx-cv-eyebrow">MailForge 2.0 · Product Story</div>' +
-        '<h1 class="pfx-cv-title">' + (en ? 'Every message deserves a journey' : 'كل رسالة لها رحلة…') + '</h1>' +
-        '<p class="pfx-cv-sub">' + (en ? 'The full product story, slide by slide, with a playful envelope along for the ride.' : 'قصة المنتج كاملة شريحة بشريحة، ومعك مغلف مرح يرافقك في الطريق.') + '</p>' +
+      '<canvas class="pfx-cine"></canvas>' +
+      '<div class="pfx-cv-final">' +
+        '<img class="pfx-cv-logo" src="assets/mailforge-logo.png" alt="MailForge">' +
+        '<div class="pfx-cv-brand">MAILFORGE</div>' +
+        '<div class="pfx-cv-by">by SKILLAK</div>' +
+        '<div class="pfx-cv-verbs">Create. Manage. Automate. Analyze.</div>' +
+        '<div class="pfx-cv-ar">منصة ذكية متكاملة للتسويق عبر البريد الإلكتروني</div>' +
+        '<div class="pfx-cv-finalmsg">One Platform. Every Email. Smarter Marketing.</div>' +
         '<button type="button" class="pfx-cv-start">' + (en ? 'Start the show ▶' : 'ابدأ العرض ▶') + '</button>' +
         '<div class="pfx-cv-hint">' + (en ? 'During the show: chase the envelope ✉️ and throw it into the tray to deliver it' : 'خلال العرض: طارد المغلف ✉️ وارمه نحو الصندوق لتوصيله') + '</div>' +
       '</div>' +
+      '<button type="button" class="pfx-cv-skip">' + (en ? 'Skip intro ⏭' : 'تخطي المقدمة ⏭') + '</button>' +
       '<button type="button" class="pfx-cv-exit" aria-label="exit">✕</button>' +
       '<div class="pfx-cv-build">build ' + BUILD + '</div>';
     document.body.append(coverEl);
     coverEl.querySelector('.pfx-cv-start').addEventListener('click', startShow);
     const exitPres = () => { const b = document.querySelector('.pres-bar [data-a="exit"]'); b && b.click(); };
     coverEl.querySelector('.pfx-cv-exit').addEventListener('click', exitPres);
-    coverKey = e => { e.stopPropagation(); if (e.key === 'Escape') exitPres(); if (e.key === 'Enter' || e.key === ' ') startShow(); };
+    const finNow = () => {
+      if (cineStop) { cineStop(); cineStop = null; }
+      if (coverEl) coverEl.classList.add('fin');
+      setTimeout(maybePet, 500);
+    };
+    coverEl.querySelector('.pfx-cv-skip').addEventListener('click', finNow);
+    coverKey = e => { e.stopPropagation(); if (e.key === 'Escape') exitPres(); if (e.key === 'Enter' || e.key === ' ') { if (coverEl && coverEl.classList.contains('fin')) startShow(); else finNow(); } };
     addEventListener('keydown', coverKey, true);
-    setTimeout(maybePet, 600);
+    if (rm || !window.__mfCine) { finNow(); return; }
+    cineStop = window.__mfCine.play(coverEl.querySelector('.pfx-cine'), finNow, null);
   };
   const startShow = () => {
     if (!coverEl) return;
     const el = coverEl;
     if (coverKey) removeEventListener('keydown', coverKey, true);
     coverKey = null;
+    if (cineStop) { cineStop(); cineStop = null; }
     el.classList.add('go');
     setTimeout(() => el.classList.add('pfx-out'), reduced() ? 0 : 420);
     setTimeout(() => { if (coverEl === el) coverEl = null; el.remove(); }, reduced() ? 400 : 950);
@@ -68,6 +72,7 @@
     if (!coverEl) return;
     if (coverKey) removeEventListener('keydown', coverKey, true);
     coverKey = null;
+    if (cineStop) { cineStop(); cineStop = null; }
     coverEl.remove();
     coverEl = null;
   };
