@@ -85,3 +85,36 @@ body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,
 .pfx-tray.counted .pt-count{opacity:1;transform:scale(1)}
 .pfx-toast{position:fixed;z-index:9010;bottom:172px;right:16px;background:linear-gradient(135deg,#00bc7d,#0a8f62);color:#04220f;font:700 13px/1.2 var(--font);padding:8px 14px;border-radius:999px;box-shadow:0 10px 26px rgba(0,188,125,.35);pointer-events:none;opacity:0;transition:opacity .25s}
 .pfx-ring{position:fixed;z-index:120;width:14px;height:14px;border:3px solid rgba(0,188,125,.8);border-radius:50%;pointer-events:none}
+
+/* ---------- presentation cover (dedicated opening page) ---------- */
+.pfx-cover{position:fixed;inset:0;z-index:8990;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 18%,#18264a 0%,#0d1321 58%,#080d18 100%);animation:pfxOvIn .35s ease both}
+.pfx-cover.pfx-out{animation:pfxOvOut .45s ease both;pointer-events:none}
+.pfx-cv-stage{position:absolute;inset:0;perspective:950px;pointer-events:none}
+.pfx-cv-stage .pfx-env{position:absolute;left:0;top:0;width:min(40vw,190px);animation:pfxCvFlight 4.4s cubic-bezier(.45,.1,.25,1) infinite}
+.pfx-cv-stage .pfx-echo{position:absolute;left:0;top:0;width:min(40vw,190px);animation:pfxCvFlight 4.4s .13s cubic-bezier(.45,.1,.25,1) infinite;opacity:.4}
+.pfx-cv-stage .pfx-echo.e2{animation-delay:.26s;opacity:.2}
+.pfx-cv-stage .pfx-env-flap{animation:pfxCvFlap 4.4s ease-in-out infinite}
+.pfx-cv-stage .pfx-letter{animation:pfxCvLetter 4.4s cubic-bezier(.45,.05,.2,1) infinite}
+.pfx-cv-stage .pfx-letter i{animation:pfxCvCheck 4.4s linear infinite}
+.pfx-cv-stage .pfx-glow{left:14%;top:6%}
+.pfx-cover.go .pfx-cv-stage .pfx-env,.pfx-cover.go .pfx-cv-stage .pfx-echo{animation:pfxCvZoom .6s cubic-bezier(.55,.05,.85,.45) forwards}
+.pfx-cover.go .pfx-cv-stage .pfx-echo{animation-delay:.05s}
+.pfx-cover.go .pfx-cv-body{animation:pfxOvOut .3s ease both}
+@keyframes pfxCvFlight{0%{opacity:0;transform:translate(-16vw,62vh) rotateZ(-14deg) rotateY(24deg) scale(.7)}7%{opacity:1;transform:translate(4vw,55vh) rotateZ(-10deg) rotateY(18deg) scale(.8)}22%{transform:translate(28vw,24vh) rotateZ(11deg) rotateY(-10deg) scale(.92)}40%{transform:translate(72vw,10vh) rotateZ(-8deg) rotateY(0deg) scale(1)}54%{transform:translate(85vw,34vh) rotateZ(7deg) rotateY(10deg) scale(.95)}68%{transform:translate(46vw,46vh) rotateZ(-5deg) rotateY(-6deg) scale(1.05)}80%{transform:translate(52vw,40vh) rotateZ(3deg) scale(1.02)}89%{opacity:1;transform:translate(97vw,16vh) rotateZ(9deg) scale(.9)}95%{opacity:0;transform:translate(112vw,12vh) rotateZ(12deg) scale(.85)}100%{opacity:0;transform:translate(-16vw,62vh) rotateZ(-14deg) rotateY(24deg) scale(.7)}}
+@keyframes pfxCvFlap{0%,32%{transform:rotateX(0)}44%,58%{transform:rotateX(-172deg)}72%,100%{transform:rotateX(0)}}
+@keyframes pfxCvLetter{0%,34%{transform:translateY(6%)}46%,60%{transform:translateY(-70%)}74%,100%{transform:translateY(6%)}}
+@keyframes pfxCvCheck{0%,47%{opacity:0;transform:translateX(-50%) scale(.3)}52%,60%{opacity:1;transform:translateX(-50%) scale(1)}66%,100%{opacity:0;transform:translateX(-50%) scale(.3)}}
+@keyframes pfxCvZoom{0%{opacity:1;transform:translate(46vw,44vh) scale(1.05)}100%{opacity:0;transform:translate(46vw,44vh) scale(2.7) rotateZ(2deg)}}
+.pfx-cv-body{position:relative;z-index:2;display:grid;justify-items:center;gap:13px;text-align:center;padding:0 20px;pointer-events:none}
+.pfx-cv-eyebrow{font-size:12px;letter-spacing:.22em;color:#7fb4ff;font-weight:700}
+.pfx-cv-title{font-size:clamp(30px,6vw,58px);font-weight:800;color:#f8fafc;margin:0;text-shadow:0 8px 40px rgba(69,126,247,.35)}
+.pfx-cv-sub{font-size:15px;color:#99a6b8;max-width:540px;margin:0;line-height:1.8}
+.pfx-cv-start{pointer-events:auto;margin-top:8px;font-family:var(--font);font-size:18px;font-weight:700;color:#fff;background:linear-gradient(135deg,#2563eb,#00a6f4);border:0;border-radius:999px;padding:16px 46px;cursor:pointer;box-shadow:0 12px 34px rgba(37,99,235,.45);transition:transform .2s,box-shadow .2s}
+.pfx-cv-start:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 18px 44px rgba(37,99,235,.6)}
+.pfx-cv-hint{font-size:12.5px;color:#7d8db0}
+.pfx-cv-build{position:absolute;bottom:12px;inset-inline-start:14px;font:600 11px var(--latin,monospace);color:#5b6a8a;direction:ltr}
+.pfx-cv-exit{position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(152,180,255,.3);background:rgba(20,30,55,.6);color:#c9d8f5;font-size:15px;cursor:pointer}
+.pfx-cover.pfx-rm .pfx-cv-stage .pfx-echo,.pfx-cover.pfx-rm .pfx-cv-stage .pfx-orbit{display:none}
+.pfx-cover.pfx-rm .pfx-cv-stage .pfx-env{animation:none;left:50%;transform:translate(-50%,12vh);opacity:.92}
+.pfx-cover.pfx-rm .pfx-cv-stage .pfx-env-flap,.pfx-cover.pfx-rm .pfx-cv-stage .pfx-letter,.pfx-cover.pfx-rm .pfx-cv-stage .pfx-letter i{animation:none}
+.pfx-cover.pfx-rm .pfx-cv-stage .pfx-glow{animation:none;opacity:.85}
