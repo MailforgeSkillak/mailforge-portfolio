@@ -110,7 +110,7 @@
     for (const m of ms) {
       const t = m.target;
       if (!t.matches || !t.matches('main > section') || !t.classList.contains('pres-cur') || t === curSlide) continue;
-      const fwd = t.style.getPropertyValue('--dir').trim() !== '40px';
+      const fwd = t.style.getPropertyValue('--dir').trim() === '40px';
       const had = !!curSlide;
       curSlide = t;
       if (had && !introEl) flyEnv(fwd);
