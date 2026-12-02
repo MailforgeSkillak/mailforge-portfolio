@@ -425,7 +425,7 @@ async function publishGithub(){
   isPublishing=true;$('#publishGithub').disabled=true;$('#publishGithub').textContent='جارٍ تجهيز Commit…';showPublishStatus('يتم ضغط الصور ورفع ملفات الصور وملف المحتوى إلى GitHub…');
   const repoBase=`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
   try{
-    const config={format:'mailforge-portfolio-content',version:2,updatedAt:new Date().toISOString(),content:getTextValues(),images:{...(published.images||{})},customGallery:[]};
+    const config={format:'mailforge-portfolio-content',version:2,updatedAt:new Date().toISOString(),content:getTextValues(),images:{...(published.images||{})},customGallery:[],controls:(window.__mfGetControls?window.__mfGetControls():(published.controls||{}))};
     for(const key of removedImageSlots)delete config.images[key];
     const treeItems=[];let imageCount=0;
     for(const slot of MEDIA){
@@ -498,7 +498,7 @@ $('#testGithub').addEventListener('click',testGithubConnection);
 
 function loadGitHubSettings(){
   const settings=readJSON(GH_SETTINGS_KEY,{});
-  $('#ghOwner').value=settings.owner||'MailforgeSkillak';$('#ghRepo').value=settings.repo||'MailForge_Portfolio';$('#ghBranch').value=settings.branch||'main';$('#ghPath').value=settings.path||'portfolio-content.json';
+  $('#ghOwner').value=settings.owner||'MailforgeSkillak';$('#ghRepo').value=settings.repo||'mailforge-portfolio';$('#ghBranch').value=settings.branch||'main';$('#ghPath').value=settings.path||'portfolio-content.json';
 }
 
 async function init(){
