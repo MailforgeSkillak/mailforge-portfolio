@@ -108,3 +108,45 @@ body.presenting main>section.pres-cur[data-fit]{scrollbar-width:thin}
 .cmp-t{min-width:560px}
 
 .brand-kit{display:none!important}
+
+/* layer 10: core story vs deeper details (learn-more) */
+.lm-hidden{display:none!important}
+body.presenting .lm-divider{display:none!important}
+.lm-divider{max-width:880px;margin:46px auto;padding:0 20px;text-align:center;position:relative}
+.lm-divider:before{content:"";position:absolute;top:23px;right:0;left:0;border-top:1px dashed rgba(153,166,184,.3)}
+.lm-btn{position:relative;display:inline-flex;align-items:center;gap:10px;background:#181F2F;border:1px dashed rgba(153,166,184,.5);color:#99A6B8;border-radius:999px;padding:11px 22px;font:600 14.5px inherit;font-family:inherit;cursor:pointer;transition:.25s}
+.lm-btn:hover{border-color:#457EF7;color:#F8FAFC;box-shadow:0 6px 22px rgba(37,99,235,.18)}
+.lm-btn svg{color:#457EF7;transition:transform .3s}
+.lm-divider.lm-open .lm-btn svg{transform:rotate(180deg)}
+.lm-btn b{background:#2563EB;color:#fff;border-radius:999px;font-size:12px;padding:2px 10px;font-weight:700}
+.lm-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;position:relative}
+.lm-chips span{font-size:11.5px;color:#99A6B8;background:rgba(31,41,58,.75);border:1px solid rgba(153,166,184,.2);border-radius:999px;padding:4px 12px}
+section.lm-just-opened{animation:lmIn .55s ease both}
+@keyframes lmIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pres-bar [data-a="details"][aria-pressed="true"]{background:#2563EB!important;color:#fff!important}
+
+/* layer 11: professional presentation controls */
+.pres-bar{flex-wrap:wrap;row-gap:6px;justify-content:center}
+.pres-bar input.pres-jump{width:54px;height:38px;border:1px solid rgba(98,160,255,.35);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;text-align:center;font:600 13px var(--latin)}
+.pres-bar select{height:38px;border:1px solid rgba(98,160,255,.35);background:#0d1528;color:#fff;border-radius:999px;font:600 12px var(--font);padding:0 8px}
+.pres-bar button.on{background:#2563eb}
+.pres-panel{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:129;width:min(560px,calc(100vw - 24px));max-height:52vh;overflow-y:auto;background:rgba(13,21,40,.97);border:1px solid rgba(98,160,255,.4);border-radius:18px;padding:10px;backdrop-filter:blur(12px)}
+.pres-row{display:flex;align-items:center;gap:10px;padding:4px 8px;border-radius:10px}
+.pres-row.on{background:rgba(37,99,235,.18)}
+.pres-n{font:700 12px var(--latin);color:#9db8fb;min-width:26px;text-align:center;flex:none}
+.pres-t{flex:1;min-width:0;text-align:start;border:0;background:none;color:#e8f0ff;font:600 13px var(--font);cursor:pointer;padding:6px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pres-t:hover{background:rgba(255,255,255,.07)}
+.pres-skiprow{border:1px solid rgba(255,255,255,.15);background:none;color:#9db8fb;border-radius:999px;font:600 11px var(--font);padding:4px 10px;cursor:pointer;flex:none}
+.pres-skiprow:hover{background:#b3261e;color:#fff;border-color:#b3261e}
+.pres-laser{position:fixed;top:0;left:0;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#ff5b5b 0 35%,rgba(255,91,91,.3) 65%,transparent 75%);z-index:200;pointer-events:none;box-shadow:0 0 14px rgba(255,91,91,.9)}
+body.presenting.laser-on,body.presenting.laser-on main>section.pres-cur{cursor:none}
+body.presenting.laser-on .pres-bar,body.presenting.laser-on .pres-bar *,body.presenting.laser-on .pres-panel,body.presenting.laser-on .pres-panel *{cursor:auto}
+.pres-combo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.pres-combo-tag{display:inline-block;font:600 11px var(--font);color:#9db8fb;background:rgba(37,99,235,.14);border:1px solid rgba(98,160,255,.3);border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.pres-combo-col{min-width:0}
+.pres-combo-col .section-head{margin-bottom:14px}
+@media(max-width:900px){.pres-combo-grid{grid-template-columns:1fr}}
+body.presenting[data-pfont="Cairo"]{--font:'Cairo',sans-serif}
+body.presenting[data-pfont="Tajawal"]{--font:'Tajawal',sans-serif}
+body.presenting[data-pfont="Changa"]{--font:'Changa',sans-serif}
+@media(max-width:600px){.pres-bar{bottom:8px;padding:6px 8px;gap:6px;border-radius:18px}.pres-bar button{min-width:34px;height:34px;padding:0 9px}.pres-bar input.pres-jump{height:34px;width:46px}.pres-bar select{height:34px}}
