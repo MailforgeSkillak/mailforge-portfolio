@@ -7,7 +7,7 @@
 
   /* ---------- 1. cinematic intro when presentation opens ---------- */
   let introEl = null, introTimer = null, onIntroKey = null;
-  const INTRO_MS = 2900;
+  const INTRO_MS = 3400;
   const endIntro = () => {
     if (!introEl) return;
     clearTimeout(introTimer);
@@ -15,6 +15,7 @@
     if (onIntroKey) removeEventListener('keydown', onIntroKey, true);
     el.classList.add('pfx-out');
     setTimeout(() => el.remove(), 450);
+    setTimeout(maybePet, 500);
   };
   const playIntro = () => {
     if (introEl) return;
@@ -26,6 +27,7 @@
     introEl.innerHTML =
       '<div class="pfx-stage">' +
         '<div class="pfx-glow"></div><div class="pfx-orbit"></div><div class="pfx-orbit o2"></div>' +
+        '<div class="pfx-echo"></div><div class="pfx-echo e2"></div>' +
         '<div class="pfx-env">' +
           '<div class="pfx-env-body"></div>' +
           '<div class="pfx-letter"><span class="pfx-stamp">✉</span><i>✓</i></div>' +
@@ -94,7 +96,7 @@
   };
   addEventListener('pointerdown', e => {
     if (!document.body.classList.contains('presenting') || introEl) return;
-    if (e.target.closest('.pres-bar,.pres-panel,.pres-tools,a,button,input,select,textarea,summary,label,[role="button"]')) return;
+    if (e.target.closest('.pres-bar,.pres-panel,.pres-tools,.pfx-pet,a,button,input,select,textarea,summary,label,[role="button"]')) return;
     burst(e.clientX, e.clientY);
   }, { passive: true });
 
@@ -103,7 +105,7 @@
   new MutationObserver(() => {
     const on = document.body.classList.contains('presenting');
     if (on && !wasOn) { curSlide = null; playIntro(); }
-    if (!on && wasOn) { endIntro(); curSlide = null; }
+    if (!on && wasOn) { endIntro(); curSlide = null; killPet(); }
     wasOn = on;
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -117,6 +119,213 @@
       if (had && !introEl) flyEnv(fwd);
     }
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+
+
+  /* ---------- 6. interactive pet envelope + delivery goal ---------- */
+  const PET_STATS = [
+    ['+146 \u0642\u0627\u0644\u0628\u064b\u0627 \u0628\u0631\u064a\u062f\u064a\u064b\u0627 \u062b\u0646\u0627\u0626\u064a \u0627\u0644\u0644\u063a\u0629', '146+ bilingual email templates'],
+    ['34 \u0645\u0643\u0648\u0651\u0646\u064b\u0627 \u062c\u0627\u0647\u0632\u064b\u0627 \u0641\u064a 11 \u0641\u0626\u0629', '34 components in 11 categories'],
+    ['12 \u0623\u062f\u0627\u0629 \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a', '12 AI tools'],
+    ['4 \u0633\u064a\u0646\u0627\u0631\u064a\u0648\u0647\u0627\u062a \u062c\u0627\u0647\u0632\u0629 \u0644\u0644\u062a\u062c\u0631\u0628\u0629', '4 ready demo scenarios'],
+    ['20 \u0635\u0641\u062d\u0629 \u0641\u064a \u0627\u0644\u0645\u0646\u0635\u0629', '20 pages in the platform']
+  ];
+  const isCoarse = matchMedia('(pointer: coarse)').matches;
+  const petDefaultOn = () => !reduced() && !isCoarse && innerWidth >= 900;
+  let pet = null, petWant = null;
+
+  const petStat = i => PET_STATS[i % PET_STATS.length][document.documentElement.lang === 'en' ? 1 : 0];
+
+  function spawnPet() {
+    if (pet || reduced() || !document.body.classList.contains('presenting')) return;
+    const el = document.createElement('div');
+    el.className = 'pfx-pet';
+    el.innerHTML = '<div class="pp-body"></div><div class="pp-letter"><b></b></div><div class="pp-flap"></div><div class="pp-stamp"></div>';
+    const echo = document.createElement('div'); echo.className = 'pfx-pet-echo';
+    const tray = document.createElement('div');
+    tray.className = 'pfx-tray';
+    tray.innerHTML = '<div class="pt-glow"></div><div class="pt-slot"></div><div class="pt-box"></div><div class="pt-count">0</div>';
+    const toast = document.createElement('div'); toast.className = 'pfx-toast';
+    document.body.append(echo, el, tray, toast);
+    const st = {
+      el, echo, tray, toast,
+      x: innerWidth * .18, y: innerHeight * .22, ex: innerWidth * .18, ey: innerHeight * .22,
+      vx: 0, vy: 0, mode: 'chase', raf: 0,
+      cx: innerWidth * .5, cy: innerHeight * .4, lastMove: 0,
+      wp: null, wpT: 0, open: false, openT: 0, deliveries: 0,
+      drag: null, trailPts: [], stat: (Math.random() * PET_STATS.length) | 0
+    };
+    pet = st;
+    const W = () => innerWidth - 86, H = () => innerHeight - 70;
+    const WPS = [[.12, .16], [.86, .14], [.88, .68], [.5, .1], [.14, .72], [.6, .82]];
+    let wpIdx = 0;
+    const nextWp = () => { wpIdx = (wpIdx + 1 + ((Math.random() * (WPS.length - 1)) | 0)) % WPS.length; const w = WPS[wpIdx]; st.wp = [w[0] * W(), w[1] * H()]; };
+    nextWp();
+
+    const inTray = (x, y) => {
+      const r = tray.getBoundingClientRect();
+      return x > r.left - 14 && x < r.right + 14 && y > r.top - 14 && y < r.bottom + 14;
+    };
+    const celebrate = () => {
+      const r = tray.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + 8;
+      const ring = document.createElement('div');
+      ring.className = 'pfx-ring'; ring.style.left = x + 'px'; ring.style.top = y + 'px';
+      document.body.append(ring);
+      const ra = ring.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(11)', opacity: 0 }], { duration: 520, easing: 'ease-out' });
+      ra.onfinish = () => ring.remove();
+      for (let i = 0; i < 10; i++) {
+        const m = document.createElement('div');
+        m.className = 'pfx-mini'; m.style.left = x + 'px'; m.style.top = y + 'px';
+        document.body.append(m);
+        const ang = (-160 + Math.random() * 140) * Math.PI / 180, dist = 60 + Math.random() * 120;
+        const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
+        const a = m.animate([
+          { transform: 'translate(-50%,-50%) scale(.5) rotate(0deg)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy - 70}px)) scale(1) rotate(${(Math.random() * 90 - 45) | 0}deg)`, opacity: 1, offset: .55 },
+          { transform: `translate(calc(-50% + ${dx * 1.3}px),calc(-50% + ${dy + 90}px)) scale(.9) rotate(${(Math.random() * 160 - 80) | 0}deg)`, opacity: 0 }
+        ], { duration: 850 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        a.onfinish = () => m.remove();
+      }
+      for (let i = 0; i < 6; i++) {
+        const d = document.createElement('i');
+        d.className = 'pfx-dot'; d.style.left = x + 'px'; d.style.top = y + 'px';
+        d.style.background = COLORS[i % COLORS.length];
+        document.body.append(d);
+        const ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 60;
+        const a = d.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px),calc(-50% + ${Math.sin(ang) * dist}px)) scale(1)`, opacity: 0 }], { duration: 480 + Math.random() * 200, easing: 'ease-out' });
+        a.onfinish = () => d.remove();
+      }
+      toast.textContent = (document.documentElement.lang === 'en' ? 'Delivered! \u00d7' : '\u062a\u0645 \u0627\u0644\u062a\u0648\u0635\u064a\u0644! \u00d7') + st.deliveries;
+      toast.style.opacity = 1;
+      setTimeout(() => { toast.style.opacity = 0; }, 1500);
+    };
+    const deliver = () => {
+      if (st.mode === 'deliver') return;
+      st.mode = 'deliver'; st.deliveries++;
+      tray.classList.add('counted', 'shake');
+      tray.querySelector('.pt-count').textContent = st.deliveries;
+      setTimeout(() => tray.classList.remove('shake'), 550);
+      celebrate();
+      const r = tray.getBoundingClientRect();
+      const a = el.animate([{ transform: el.style.transform + ' scale(1)', opacity: 1 }, { transform: `translate(${r.left + r.width / 2 - 38}px,${r.top - 20}px) scale(.12) rotate(0deg)`, opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+      a.onfinish = () => {
+        el.style.opacity = 0;
+        setTimeout(() => {
+          st.x = r.left + r.width / 2 - 38; st.y = r.top - 30;
+          st.vx = (Math.random() * 6 - 3); st.vy = -7; st.mode = 'fling';
+          el.style.opacity = 1;
+        }, 950);
+      };
+    };
+
+    const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+    let lastT = 0;
+    const loop = t => {
+      if (!pet) return;
+      const dt = Math.min((t - lastT) / 16.7, 3) || 1; lastT = t;
+      if (st.mode === 'chase') {
+        const follow = (t - st.lastMove) < 1600;
+        const tx = follow ? clamp(st.cx - 38, 0, W()) : st.wp[0];
+        const ty = follow ? clamp(st.cy - 24, 0, H()) : st.wp[1];
+        const dx = tx - st.x, dy = ty - st.y, dist = Math.hypot(dx, dy);
+        const k = dist > 200 ? .07 : .045;
+        st.vx = dx * k * dt; st.vy = dy * k * dt + (dist < 40 ? Math.sin(t / 300) * .5 : 0);
+        st.x += st.vx; st.y += st.vy;
+        if (!follow && dist < 14) {
+          if (!st.wpT) { st.wpT = t + 3200 + Math.random() * 2800; burst(st.x + 38, st.y + 22); }
+          if (t > st.wpT) { st.wpT = 0; nextWp(); }
+        }
+      } else if (st.mode === 'fling') {
+        st.vx *= Math.pow(.955, dt); st.vy = st.vy * Math.pow(.955, dt) + .06 * dt;
+        st.x += st.vx * dt; st.y += st.vy * dt;
+        const speed = Math.hypot(st.vx, st.vy);
+        if (st.x < 0) { st.x = 0; st.vx = Math.abs(st.vx) * .55; if (speed > 5) burst(st.x + 6, st.y + 22); }
+        if (st.x > W()) { st.x = W(); st.vx = -Math.abs(st.vx) * .55; if (speed > 5) burst(st.x + 70, st.y + 22); }
+        if (st.y < 0) { st.y = 0; st.vy = Math.abs(st.vy) * .55; if (speed > 5) burst(st.x + 38, st.y + 4); }
+        if (st.y > H()) { st.y = H(); st.vy = -Math.abs(st.vy) * .55; if (speed > 5) burst(st.x + 38, st.y + 40); }
+        if (speed < .5) st.mode = 'chase';
+        if (speed > 1.6 && inTray(st.x + 38, st.y + 22)) deliver();
+      } else if (st.mode === 'drag') {
+        // position set by pointermove
+      }
+      const rz = clamp(st.vx * .9, -26, 26);
+      el.style.transform = `translate3d(${st.x}px,${st.y}px,0) rotate(${rz}deg)`;
+      st.ex += (st.x - st.ex) * .075 * dt; st.ey += (st.y - st.ey) * .075 * dt;
+      const spd = Math.hypot(st.vx, st.vy);
+      echo.style.transform = `translate3d(${st.ex}px,${st.ey}px,0) rotate(${rz * .8}deg) scaleX(${1 + Math.min(spd * .05, .9)})`;
+      echo.style.opacity = st.mode === 'deliver' ? 0 : clamp(.12 + spd * .045, .12, .55);
+      const tr = tray.getBoundingClientRect();
+      tray.classList.toggle('hot', st.mode !== 'deliver' && Math.hypot(st.x + 38 - (tr.left + tr.width / 2), st.y + 22 - (tr.top + tr.height / 2)) < 230);
+      st.raf = requestAnimationFrame(loop);
+    };
+    st.raf = requestAnimationFrame(loop);
+
+    addEventListener('pointermove', e => {
+      st.cx = e.clientX; st.cy = e.clientY; st.lastMove = performance.now();
+      if (st.mode === 'drag' && st.drag) {
+        st.x = clamp(e.clientX - st.drag.dx, 0, W()); st.y = clamp(e.clientY - st.drag.dy, 0, H());
+        st.trailPts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+        if (st.trailPts.length > 6) st.trailPts.shift();
+        st.vx = 0; st.vy = 0;
+      }
+    }, { passive: true });
+    el.addEventListener('pointerdown', e => {
+      if (st.mode === 'deliver') return;
+      e.preventDefault();
+      el.setPointerCapture(e.pointerId);
+      st.drag = { dx: e.clientX - st.x, dy: e.clientY - st.y, x0: e.clientX, y0: e.clientY, t0: performance.now() };
+      st.trailPts = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+      st.mode = 'drag';
+      if (st.open) { st.open = false; el.classList.remove('open'); clearTimeout(st.openT); }
+    });
+    el.addEventListener('pointerup', e => {
+      if (st.mode !== 'drag' || !st.drag) return;
+      const d = st.drag; st.drag = null;
+      const moved = Math.hypot(e.clientX - d.x0, e.clientY - d.y0), dtm = performance.now() - d.t0;
+      if (moved < 8 && dtm < 350) {
+        st.mode = 'chase';
+        st.stat++;
+        el.querySelector('.pp-letter b').textContent = petStat(st.stat);
+        el.classList.add('open'); st.open = true;
+        st.openT = setTimeout(() => { el.classList.remove('open'); st.open = false; }, 2100);
+        return;
+      }
+      const pts = st.trailPts;
+      if (pts.length > 1) {
+        const a = pts[0], b = pts[pts.length - 1], dtp = Math.max(b.t - a.t, 1);
+        st.vx = clamp((b.x - a.x) / dtp * 16, -26, 26);
+        st.vy = clamp((b.y - a.y) / dtp * 16, -26, 26);
+      }
+      if (inTray(st.x + 38, st.y + 22)) { deliver(); return; }
+      st.mode = 'fling';
+    });
+    el.addEventListener('pointercancel', () => { if (st.mode === 'drag') { st.drag = null; st.mode = 'fling'; } });
+    syncPetBar();
+  }
+
+  function killPet() {
+    if (!pet) return;
+    cancelAnimationFrame(pet.raf);
+    clearTimeout(pet.openT);
+    pet.el.remove(); pet.echo.remove(); pet.tray.remove(); pet.toast.remove();
+    pet = null;
+    syncPetBar();
+  }
+  function syncPetBar() {
+    document.querySelectorAll('[data-a="pet"]').forEach(b => b.classList.toggle('on', !!pet));
+  }
+  window.__mfPetToggle = force => {
+    const want = force !== undefined ? !!force : !pet;
+    petWant = want;
+    if (want) spawnPet(); else killPet();
+    syncPetBar();
+    return !!pet;
+  };
+  function maybePet() {
+    if (!document.body.classList.contains('presenting')) return;
+    const want = petWant === null ? petDefaultOn() : petWant;
+    if (want) spawnPet();
+    syncPetBar();
+  }
 
   /* ---------- 5. reveal stagger for sibling groups (site motion polish) ---------- */
   if (!reduced()) {
