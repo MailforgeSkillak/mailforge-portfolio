@@ -106,3 +106,5 @@ body.presenting main>section.pres-cur[data-fit]{scrollbar-width:thin}
 .cmp-wrap{overflow-x:auto;border:1px solid rgba(255,255,255,.1);border-radius:16px;margin-top:16px;-webkit-overflow-scrolling:touch}.cmp-t{border-collapse:collapse;min-width:1500px;width:100%;font-size:12.5px;line-height:1.7}.cmp-t th,.cmp-t td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;text-align:start;min-width:150px}.cmp-t thead th{background:#1f293a;position:sticky;top:0}.cmp-t tbody th{position:sticky;inset-inline-start:0;background:#181f2f;min-width:120px;z-index:1}.cmp-t .cmp-mf{background:rgba(37,99,235,.14)}.cmp-t .nv{color:var(--muted);font-style:italic}.cmp-t small{display:block;color:var(--muted);font-size:11px}.cmp-t b{font-family:var(--latin);white-space:nowrap}
 
 .cmp-t{min-width:560px}
+
+.brand-kit{display:none!important}
