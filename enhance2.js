@@ -143,11 +143,14 @@
   jumps.forEach(j => { const s = $('#' + j[0]); s && jio.observe(s); });
 
   // ---------- English toggle (full dictionary translation) ----------
-  let DICT = null; fetch('en-dict.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { DICT = j || {}; if (document.body.classList.contains('is-en')) applyLang(true); }).catch(() => { DICT = {}; });
+  let DICT = null; fetch('en-dict.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { DICT = j || {}; if (document.body.classList.contains('is-en')) { applyLang(true); window.__mfSyncChips && window.__mfSyncChips(); window.__mfBuildDots && window.__mfBuildDots(); } }).catch(() => { DICT = {}; });
   const origT = new Map(), origA = new Map();
   const ATTRS = ['alt', 'aria-label', 'placeholder', 'title'];
+  const origD = new Map();
+  const applyDataEn = en => { $$('[data-en]').forEach(el => { if (!origD.has(el)) origD.set(el, el.innerHTML); el.innerHTML = en ? el.dataset.en : origD.get(el); }); };
   const applyLang = en => {
     if (!DICT) return;
+    applyDataEn(en);
     const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = []; let n; while ((n = tw.nextNode())) nodes.push(n);
     nodes.forEach(nd => {
@@ -162,13 +165,13 @@
     const tt = $('title'); if (tt) { const t = tt.textContent.trim(); if (en) { const tr = DICT[t]; if (tr) { if (!origA.has(tt)) origA.set(tt, {}); origA.get(tt).text = tt.textContent; tt.textContent = tr; } } else if (origA.has(tt) && origA.get(tt).text) { tt.textContent = origA.get(tt).text; delete origA.get(tt).text; } }
   };
   window.__mfRetranslate = () => { if (document.body.classList.contains('is-en')) applyLang(true); };
-  window.__mfArabicLeft = () => { const out = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { const t = (n.nodeValue || '').replace(/\s+/g, ' ').trim(); if (/[\u0600-\u06FF]/.test(t)) out.push(t.slice(0, 90)); } return out; };
+  window.__mfArabicLeft = () => { const out = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { const p = n.parentElement; if (!p || p.closest('[hidden],.pres-panel,.pres-tools')) continue; if (p.closest('[style]') && /display:\s*none/.test(p.closest('[style]').getAttribute('style') || '')) continue; const t = (n.nodeValue || '').replace(/\s+/g, ' ').trim(); if (/[\u0600-\u06FF]/.test(t)) out.push(t); } return out; };
   const tgl = document.createElement('button'); tgl.type = 'button'; tgl.className = 'lang-toggle'; tgl.textContent = 'EN'; tgl.setAttribute('aria-label', 'Switch language'); (hdr || document.body).append(tgl);
   function setLang(en) { const html = document.documentElement;
     if (en) applyLang(true); else applyLang(false);
     html.lang = en ? 'en' : 'ar'; html.dir = en ? 'ltr' : 'rtl'; document.body.classList.toggle('is-en', en); tgl.textContent = en ? 'AR' : 'EN';
     if (en) { const tt = $('title'); if (tt && !origA.get(tt)?.text) { if (!origA.has(tt)) origA.set(tt, {}); origA.get(tt).text = tt.textContent; } document.title = 'MailForge by Skillak — Email Campaigns & Smart Automation Platform'; }
-    try { localStorage.setItem('mfLang', en ? 'en' : 'ar'); } catch (_) {} }
+    try { localStorage.setItem('mfLang', en ? 'en' : 'ar'); } catch (_) {} window.__mfSyncChips && window.__mfSyncChips(); window.__mfBuildDots && window.__mfBuildDots(); }
   tgl.addEventListener('click', () => setLang(!document.body.classList.contains('is-en')));
   window.__mfSetLang = setLang;
   try { if (localStorage.getItem('mfLang') === 'en') setLang(true); } catch (_) {}
@@ -455,7 +458,7 @@
     flush();
     window.__mfBuildDots && window.__mfBuildDots();
   };
-  window.__mfRebuildLM = build;
+  window.__mfRebuildLM = build; window.__mfSyncChips = syncChips;
   window.__mfLmAll = state => groups.forEach(g => setGroup(g, state));
   window.__mfLmSnapshot = () => new Set(openGroups);
   window.__mfLmRestore = snap => { openGroups.clear(); [...snap].forEach(k => openGroups.add(k)); groups.forEach(g => setGroup(g, openGroups.has(g.key))); };
