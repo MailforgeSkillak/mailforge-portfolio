@@ -41,19 +41,13 @@
   <section class="section calc-section" id="cost-reference" data-present-title="مرجع التكلفة">
     <div class="section-head center reveal"><div class="eyebrow">Cost reference</div>
       <h2 data-en="Sending capacity and market price reference">سعة الإرسال ومرجع أسعار السوق</h2>
-      <p data-en="An estimate, not a savings promise. MailForge sending-plan pricing is not published on this page, so no savings figure is claimed.">تقدير وليس وعدًا بالتوفير. سعر خطة الإرسال في MailForge غير منشور في هذه الصفحة، لذلك لا نذكر رقم توفير.</p></div>
+      <p data-en="Approximate prices in Egyptian pounds, editable. An estimate, not an official quote or a savings promise.">أسعار تقريبية بالجنيه المصري وقابلة للتعديل. تقدير وليس عرض سعر رسميًا ولا وعدًا بالتوفير.</p></div>
     <div class="calc-shell reveal">
       <div class="calc-in"><label for="calcVol"><b data-en="Emails per month">عدد الرسائل شهريًا</b><output id="calcOut">10,000</output></label>
         <input type="range" id="calcVol" min="1000" max="150000" step="1000" value="10000">
         <div class="calc-cap"><span data-en="Sending days needed at the configured daily limit">أيام الإرسال اللازمة وفق الحد اليومي المضبوط</span><strong id="calcBoxes">25</strong></div>
         <small data-en="The daily sending limit is set by the platform admin (the platform guide documents a default of 400 attempts per account per 24 hours; the value is editable in this site's admin). Days = messages / limit. Gmail and Outlook may enforce lower limits.">الحد اليومي للإرسال تضبطه إدارة المنصة (الافتراضي الموثّق في دليل المنصة 400 محاولة لكل حساب خلال 24 ساعة، وقيمته قابلة للتعديل من لوحة الأدمن هنا). الأيام = عدد الرسائل ÷ الحد. وقد تفرض Gmail وOutlook حدودًا أقل.</small></div>
-      <div class="calc-table"><div class="ct-h"><span data-en="Reference prices (USD)">أسعار مرجعية (دولار)</span><span data-en="Starting at">تبدأ من</span></div>
-        <div><span>Mailchimp Standard · 500 contacts</span><b>$20 / mo</b></div>
-        <div><span>Mailchimp Standard · 10,000 contacts</span><b>$350 / mo</b></div>
-        <div><span>Brevo Starter · from 5,000 emails</span><b>$9 / mo</b></div>
-        <div><span>Brevo Standard</span><b>$18 / mo</b></div>
-        <div><span>Brevo Professional · from 150,000 emails</span><b>$499 / mo</b></div>
-        <div class="ct-mf"><span data-en="MailForge template packs (one-time, per this site)">حزم قوالب MailForge (دفعة واحدة، حسب هذا الموقع)</span><b>199 / 399 / 699 EGP</b></div></div>
+      <div class="calc-table" id="priceRoot"></div>
     </div>
     <p class="mf-note reveal" data-note="x02" data-en="Estimate only. Competitor prices were read from the public pages on December 2, 2026 and change often; check the official pages before comparing: mailchimp.com/pricing/marketing and brevo.com/pricing. Contact tiers and taxes differ by plan and region.">تقدير فقط. أسعار المنافسين قُرئت من صفحاتهم العامة بتاريخ 2 ديسمبر 2026 وتتغير كثيرًا؛ راجع الصفحات الرسمية قبل المقارنة: <a href="https://mailchimp.com/pricing/marketing/" target="_blank" rel="noopener">mailchimp.com/pricing/marketing</a> و<a href="https://www.brevo.com/pricing/" target="_blank" rel="noopener">brevo.com/pricing</a>. تختلف الشرائح والضرائب حسب الخطة والمنطقة.</p>
     <div class="onepager reveal"><div><b data-en="One-page summary">ملخص من صفحة واحدة</b><p data-en="Open a print-ready summary and save it as PDF to share.">افتح ملخصًا جاهزًا للطباعة واحفظه كملف PDF للمشاركة.</p></div><a class="btn btn-primary" href="one-pager.html" target="_blank" rel="noopener"><span data-en="Open summary / Save as PDF">فتح الملخص / حفظ PDF</span> ⬇</a></div>
@@ -65,9 +59,50 @@
   const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } }), { threshold: .1 });
   $$('#highlights .reveal,#demos .reveal,#cost-reference .reveal').forEach(el => ro.observe(el));
 
-  // ---------- calculator ----------
-  const vol = $('#calcVol'); const upd = () => { const v = +vol.value; $('#calcOut').textContent = v.toLocaleString('en-US'); $('#calcBoxes').textContent = Math.ceil(v / (+(window.__mfCap && window.__mfCap()) || 400)); };
+  // ---------- calculator + price panel ----------
+  const CK = 'mailforgePortfolioControls';
+  const DEF_PRICING = { cap: 400, fx: { rate: 53.99, date: '2026-12-02', source: 'CBE average client rate (sell)', url: 'https://www.cbe.org.eg/en/' },
+    note: { ar: 'أسعار تقريبية قابلة للتعديل. أسعار المنافسين بالدولار من صفحاتهم الرسمية بتاريخ 2 ديسمبر 2026 وتُحوَّل بسعر صرف مؤرَّخ (تقدير). أسعار MailForge تقريبية.', en: 'Approximate, editable prices. Competitor USD prices come from their official pages on December 2, 2026 and are converted at a dated exchange rate (estimate). MailForge prices are approximate.' },
+    plans: [
+      { id: 'mc1', prov: 'Mailchimp', plan: 'Standard · 500 contacts', inc: 6000, price: 20, cur: 'USD', est: 1 },
+      { id: 'mc2', prov: 'Mailchimp', plan: 'Standard · 10,000 contacts', inc: 120000, price: 350, cur: 'USD', est: 1 },
+      { id: 'bv1', prov: 'Brevo', plan: 'Starter · from 5,000 emails', inc: 5000, price: 9, cur: 'USD' },
+      { id: 'bv2', prov: 'Brevo', plan: 'Standard', inc: 20000, price: 18, cur: 'USD', est: 1 },
+      { id: 'bv3', prov: 'Brevo', plan: 'Professional · from 150,000 emails', inc: 150000, price: 499, cur: 'USD' },
+      { id: 'mf1', prov: 'MailForge', plan: 'Starter', inc: 6000, price: 249, cur: 'EGP', mf: 1 },
+      { id: 'mf2', prov: 'MailForge', plan: 'Pro', inc: 12000, price: 599, cur: 'EGP', mf: 1 },
+      { id: 'mf3', prov: 'MailForge', plan: 'Team (3 mailboxes)', inc: 36000, price: 1299, cur: 'EGP', mf: 1 }],
+    packs: [{ ar: 'الأساسية · 10 تصميمات', en: 'Basic · 10 designs', price: 199 }, { ar: 'الاحترافية · 25 تصميمًا', en: 'Professional · 25 designs', price: 399 }, { ar: 'الشاملة · 60 تصميمًا مع سلاسل متابعة', en: 'Complete · 60 designs with follow-up series', price: 699 }] };
+  window.__mfDefaultPricing = DEF_PRICING;
+  let ctl = {}; const rdCtl = () => { try { return JSON.parse(localStorage.getItem(CK) || 'null') || {}; } catch (_) { return {}; } };
+  const P = () => { const c = ctl.pricing || {}; return { ...DEF_PRICING, ...c, fx: { ...DEF_PRICING.fx, ...(c.fx || {}) }, note: { ...DEF_PRICING.note, ...(c.note || {}) }, plans: c.plans || DEF_PRICING.plans, packs: c.packs || DEF_PRICING.packs }; };
+  window.__mfCap = () => P().cap;
+  const isEn = () => document.documentElement.lang === 'en';
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const vol = $('#calcVol');
+  const render = () => {
+    const root = $('#priceRoot'); if (!root) return; const p = P(), v = +(vol?.value || 10000), en = isEn(), rate = +p.fx.rate || 0;
+    const egp = r => r.cur === 'USD' ? r.price * rate : +r.price;
+    const provs = [...new Set(p.plans.map(r => r.prov))];
+    const pick = pr => { const rows = p.plans.filter(r => r.prov === pr).sort((a, b) => a.inc - b.inc); let r = rows.find(x => x.inc >= v), units = 1; if (!r) { r = rows[rows.length - 1]; units = Math.ceil(v / r.inc); } return { r, units, total: egp(r) * units }; };
+    const T = { h1: en ? 'Service / plan' : 'الخدمة / الخطة', h2: en ? 'Monthly price (EGP)' : 'السعر الشهري (جنيه)', h3: en ? 'Included emails' : 'الرسائل المشمولة', tot: en ? 'Approximate total' : 'الإجمالي التقريبي', mo: en ? 'per month' : 'شهريًا', yr: en ? 'per year' : 'سنويًا', ap: en ? 'Approximate' : 'أسعار تقريبية', est: en ? 'estimate' : 'تقدير', pk: en ? 'MailForge template packs (one-time, EGP)' : 'حزم قوالب MailForge (دفعة واحدة، جنيه)', vol: en ? 'for' : 'لحجم', em: en ? 'emails/month' : 'رسالة شهريًا' };
+    const totals = provs.map(pr => ({ pr, ...pick(pr) }));
+    const best = Math.min(...totals.map(t => t.total));
+    let h = `<div class="ct-h"><span>${T.h1}</span><span>${T.h2}</span></div>`;
+    h += p.plans.map(r => { const sel = totals.find(t => t.r.id === r.id); return `<div class="${r.mf ? 'ct-mf' : ''}${sel ? ' ct-sel' : ''}"><span>${r.prov} · ${r.plan}${r.est ? ' <em>(' + T.est + ')</em>' : ''}<small>${fmt(r.inc)} ${en ? 'emails' : 'رسالة'}</small></span><b>${fmt(egp(r))} EGP${r.cur === 'USD' ? `<small>$${r.price}</small>` : ''}${r.mf ? `<small class="ap">${T.ap}</small>` : ''}</b></div>`; }).join('');
+    h += `<div class="ct-total"><div class="ct-th"><b>${T.tot}</b><span>${T.vol} ${fmt(v)} ${T.em}</span></div>` + totals.map(t => `<div class="${t.r.mf ? 'ct-mf ' : ''}${t.total === best ? 'ct-best' : ''}"><span>${t.pr}${t.units > 1 ? ' × ' + t.units : ''}<small>${t.r.plan}</small></span><b>${fmt(t.total)} EGP <small>${T.mo}</small><small>${fmt(t.total * 12)} EGP ${T.yr}</small></b></div>`).join('') + `</div>`;
+    h += `<div class="ct-packs"><b>${T.pk}</b>` + p.packs.map(k => `<div><span>${en ? (k.en || k.ar) : k.ar}</span><b>${fmt(k.price)} EGP</b></div>`).join('') + `</div>`;
+    h += `<p class="ct-fx">${en ? 'Exchange rate' : 'سعر الصرف'}: 1 USD = ${(+p.fx.rate).toFixed(2)} EGP · ${p.fx.date} · <a href="${p.fx.url}" target="_blank" rel="noopener">${p.fx.source}</a> (${T.est}). ${en ? p.note.en : p.note.ar}</p>`;
+    root.innerHTML = h;
+  };
+  const upd = () => { const v = +vol.value; $('#calcOut').textContent = v.toLocaleString('en-US'); $('#calcBoxes').textContent = Math.ceil(v / (+P().cap || 400)); render(); };
+  window.__mfRenderPrices = () => { ctl = { ...rdCtl() }; upd(); };
+  (async () => { try { const r = await fetch('portfolio-content.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); ctl = { ...(j.controls || {}) }; } } catch (_) {} ctl = { ...ctl, ...rdCtl() }; upd(); window.__mfApplyColors && window.__mfApplyColors(ctl.colors); })();
   vol?.addEventListener('input', upd); upd();
+  new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  // ---------- colors (admin-controlled CSS variables) ----------
+  const CMAP = { primary: ['--blue'], secondary: ['--blue-2', '--violet'], accent: ['--cyan'], success: ['--green'], warning: ['--orange'], bg: ['--bg'], panel: ['--panel'], panel2: ['--panel-2'], text: ['--text'], muted: ['--muted'] };
+  window.__mfApplyColors = c => { const r = document.documentElement.style; Object.entries(CMAP).forEach(([k, vars]) => vars.forEach(v => { if (c && /^#[0-9a-f]{6}$/i.test(c[k] || '')) r.setProperty(v, c[k], 'important'); else r.removeProperty(v); })); if (c && c.secondary && c.accent) r.setProperty('--grad', `linear-gradient(120deg,${c.secondary},${c.accent})`, 'important'); else r.removeProperty('--grad'); };
 
   // ---------- demos ----------
   const sleep = ms => new Promise(r => setTimeout(r, ms));
