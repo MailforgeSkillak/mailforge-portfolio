@@ -17,10 +17,11 @@
     setTimeout(() => el.remove(), 450);
   };
   const playIntro = () => {
-    if (reduced() || introEl) return;
+    if (introEl) return;
+    const rm = reduced();
     const en = document.documentElement.lang === 'en';
     introEl = document.createElement('div');
-    introEl.className = 'pfx-overlay';
+    introEl.className = 'pfx-overlay' + (rm ? ' pfx-rm' : '');
     introEl.setAttribute('role', 'presentation');
     introEl.innerHTML =
       '<div class="pfx-stage">' +
@@ -37,7 +38,7 @@
     introEl.addEventListener('pointerdown', endIntro);
     onIntroKey = e => { if (e.key === 'Escape') { endIntro(); return; } e.stopPropagation(); endIntro(); };
     addEventListener('keydown', onIntroKey, true);
-    introTimer = setTimeout(endIntro, INTRO_MS);
+    introTimer = setTimeout(endIntro, rm ? 2200 : INTRO_MS);
   };
 
   /* ---------- 2. between-slide envelope flight ---------- */
