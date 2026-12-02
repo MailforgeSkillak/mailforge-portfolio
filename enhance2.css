@@ -58,3 +58,4 @@ body.presenting main>section.pres-cur{padding-top:28px!important;padding-bottom:
 body.presenting main>section.pres-cur>*{transform-origin:top center}
 @media(max-width:600px){body.presenting main>section.pres-cur{padding-inline:14px!important}}
 body.presenting main>section.pres-cur[data-fit]{scrollbar-width:thin}
+.bk-swatches button small{direction:ltr;unicode-bidi:isolate}
