@@ -121,3 +121,33 @@
   if (/[?&]lang=en/.test(location.search)) setLang(true);
   window.__mfApplyControls && window.__mfApplyControls({});
 })();
+
+/* layer 3: real platform palette kit + presentation fit-to-screen */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const addKit = () => {
+    const hp = $('.how-present'); if (!hp || $('.brand-kit')) return;
+    const sw = [['Primary', '#2563EB'], ['Secondary', '#1F41AC'], ['Accent', '#00A6F4'], ['Success', '#00BC7D'], ['Warning', '#FE9A00'], ['Dark', '#0D1321']];
+    const d = document.createElement('div'); d.className = 'brand-kit reveal visible'; d.setAttribute('aria-label', 'ألوان واجهة MailForge');
+    d.innerHTML = '<div class="bk-head"><img src="assets/mailforge-logo.png" alt="" loading="lazy"><div><b>ألوان واجهة MailForge</b><small>القيم الفعلية من منصة MailForge. اضغط أي لون لنسخه</small></div></div><div class="bk-swatches">' +
+      sw.map(([n, h]) => `<button type="button" data-hex="${h}" style="--c:${h}"><i></i>${n}<small>${h}</small></button>`).join('') + '</div>';
+    hp.before(d);
+    $$('.bk-swatches button', d).forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(b.dataset.hex).catch(() => {}); const s = $('small', b), o = s.textContent; s.textContent = 'تم النسخ ✓'; setTimeout(() => s.textContent = o, 1200); }));
+  };
+  addKit(); setTimeout(addKit, 800);
+
+  // presentation: scale each slide's content so it fits the viewport without scrolling
+  const fit = sec => {
+    if (!sec) return;
+    const kids = [...sec.children]; kids.forEach(k => k.style.zoom = '');
+    sec.style.overflowY = 'auto';
+    const floor = .62; let z = 1;
+    while (sec.scrollHeight > sec.clientHeight + 2 && z > floor) { z = Math.round((z - .03) * 100) / 100; kids.forEach(k => k.style.zoom = z); }
+    sec.dataset.fit = z;
+    sec.style.overflowY = sec.scrollHeight > sec.clientHeight + 2 ? 'auto' : 'hidden';
+  };
+  const run = () => { if (document.body.classList.contains('presenting')) requestAnimationFrame(() => setTimeout(() => fit($('main > section.pres-cur')), 700)); };
+  new MutationObserver(run).observe(document.querySelector('main') || document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+  addEventListener('resize', run); addEventListener('orientationchange', () => setTimeout(run, 300));
+  new MutationObserver(run).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
