@@ -59,3 +59,11 @@ body.presenting main>section.pres-cur>*{transform-origin:top center}
 @media(max-width:600px){body.presenting main>section.pres-cur{padding-inline:14px!important}}
 body.presenting main>section.pres-cur[data-fit]{scrollbar-width:thin}
 .bk-swatches button small{direction:ltr;unicode-bidi:isolate}
+.pres-sub{font:600 11px var(--latin);color:#9db8fb;direction:ltr}
+.components-section{border-top:1px solid var(--line)}
+.comp-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start;margin-bottom:16px}
+.comp-shot{margin:0;border:1px solid rgba(99,155,255,.2);border-radius:18px;overflow:hidden;background:#0d1321}
+.comp-shot img{display:block;width:100%;height:auto}.comp-shot figcaption{font-size:11px;color:var(--muted);padding:10px 14px}
+.comp-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}.comp-list li{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);font-size:12px;line-height:1.9;color:#cdd8ea}.comp-list b{color:#fff}
+.comp-more{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.comp-wrap{grid-template-columns:1fr}.comp-more{grid-template-columns:1fr 1fr}}@media(max-width:600px){.comp-more{grid-template-columns:1fr}}
