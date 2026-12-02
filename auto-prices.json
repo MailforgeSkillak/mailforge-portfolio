@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-02 19:55 UTC",
+ "updated": "2026-12-02 20:05 UTC",
  "fx": {
-  "rate": 54.08,
+  "rate": 54.078397,
   "date": "2026-12-02",
   "source": "ExchangeRate-API (open access, mid-market)",
   "url": "https://www.exchangerate-api.com"
@@ -10,7 +10,7 @@
   {
    "id": "mc1",
    "prov": "Mailchimp",
-   "plan": "Standard \u00b7 500 contacts",
+   "plan": "Standard · 500 contacts",
    "inc": 6000,
    "price": 20,
    "cur": "USD",
@@ -22,7 +22,7 @@
   {
    "id": "mc2",
    "prov": "Mailchimp",
-   "plan": "Premium \u00b7 10,000 contacts",
+   "plan": "Premium · 10,000 contacts",
    "inc": 120000,
    "price": 350,
    "cur": "USD",
@@ -34,7 +34,7 @@
   {
    "id": "bv1",
    "prov": "Brevo",
-   "plan": "Starter \u00b7 from 5,000 emails",
+   "plan": "Starter · from 5,000 emails",
    "inc": 5000,
    "price": 9,
    "cur": "USD",
@@ -57,7 +57,7 @@
   {
    "id": "bv3",
    "prov": "Brevo",
-   "plan": "Professional \u00b7 from 150,000 emails",
+   "plan": "Professional · from 150,000 emails",
    "inc": 150000,
    "price": 499,
    "cur": "USD",
@@ -68,7 +68,7 @@
   {
    "id": "ml1",
    "prov": "MailerLite",
-   "plan": "Comfort \u00b7 starting price",
+   "plan": "Comfort · starting price",
    "inc": null,
    "price": 12,
    "cur": "USD",
@@ -79,7 +79,7 @@
   {
    "id": "ml2",
    "prov": "MailerLite",
-   "plan": "Power \u00b7 starting price",
+   "plan": "Power · starting price",
    "inc": null,
    "price": 25,
    "cur": "USD",
@@ -90,7 +90,7 @@
   {
    "id": "ac1",
    "prov": "ActiveCampaign",
-   "plan": "Starter \u00b7 1,000 contacts",
+   "plan": "Starter · 1,000 contacts",
    "inc": 10000,
    "price": null,
    "cur": "USD",
@@ -134,7 +134,7 @@
   {
    "id": "mm1",
    "prov": "Mailmeteor",
-   "plan": "Starter \u00b7 per user",
+   "plan": "Starter · per user",
    "inc": 5000,
    "price": 5.99,
    "cur": "USD",
@@ -145,7 +145,7 @@
   {
    "id": "mm2",
    "prov": "Mailmeteor",
-   "plan": "Premium \u00b7 per user",
+   "plan": "Premium · per user",
    "inc": 30000,
    "price": 17.99,
    "cur": "USD",
@@ -156,7 +156,7 @@
   {
    "id": "mm3",
    "prov": "Mailmeteor",
-   "plan": "Professional \u00b7 per user",
+   "plan": "Professional · per user",
    "inc": null,
    "price": 35.99,
    "cur": "USD",
