@@ -97,7 +97,7 @@
   };
   const upd = () => { const v = +vol.value; $('#calcOut').textContent = v.toLocaleString('en-US'); $('#calcBoxes').textContent = Math.ceil(v / (+P().cap || 400)); render(); };
   window.__mfRenderPrices = () => { ctl = { ...rdCtl() }; upd(); };
-  (async () => { try { const a = await fetch('auto-prices.json', { cache: 'no-store' }); if (a.ok) AUTO = await a.json(); } catch (_) {} try { const f = await fetch('https://open.er-api.com/v6/latest/USD'); if (f.ok) { const j = await f.json(); if (j.rates && j.rates.EGP > 0) LIVEFX = { rate: +j.rates.EGP, date: (j.time_last_update_utc || '').replace(/ \+0000$/, ' UTC'), source: 'ExchangeRate-API (open access, mid-market)', url: 'https://www.exchangerate-api.com', live: 1 }; } } catch (_) {} try { const r = await fetch('portfolio-content.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); ctl = { ...(j.controls || {}) }; } } catch (_) {} ctl = { ...ctl, ...rdCtl() }; upd(); try { window.__mfApplyColors && window.__mfApplyColors(ctl.colors); } catch (e) { console.error(e); } })();
+  (async () => { try { const a = await fetch('auto-prices.json', { cache: 'no-store' }); if (a.ok) AUTO = await a.json(); } catch (_) {} try { const f = await fetch('https://open.er-api.com/v6/latest/USD'); if (f.ok) { const j = await f.json(); if (j.rates && j.rates.EGP > 0) LIVEFX = { rate: +j.rates.EGP, date: (j.time_last_update_utc || '').replace(/ \+0000$/, ' UTC'), source: 'ExchangeRate-API (open access, mid-market)', url: 'https://www.exchangerate-api.com', live: 1 }; } } catch (_) {} try { const r = await fetch('portfolio-content.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); ctl = { ...(j.controls || {}) }; } } catch (_) {} ctl = { ...ctl, ...rdCtl() }; upd(); try { window.__mfApplyColors && window.__mfApplyColors(ctl.colors); } catch (e) { console.error(e); } try { if (ctl.defaultLang === 'en' && !localStorage.getItem('mfLang') && !/[?&]lang=/.test(location.search)) window.__mfSetLang && window.__mfSetLang(true); } catch (_) {} })();
   vol?.addEventListener('input', upd); upd();
   new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   // ---------- colors (admin-controlled CSS variables) ----------
@@ -164,6 +164,7 @@
     html.lang = en ? 'en' : 'ar'; html.dir = en ? 'ltr' : 'rtl'; document.body.classList.toggle('is-en', en); banner.hidden = !en; tgl.textContent = en ? 'AR' : 'EN';
     try { localStorage.setItem('mfLang', en ? 'en' : 'ar'); } catch (_) {} }
   tgl.addEventListener('click', () => setLang(!document.body.classList.contains('is-en')));
+  window.__mfSetLang = setLang;
   try { if (localStorage.getItem('mfLang') === 'en') setLang(true); } catch (_) {}
   if (/[?&]lang=en/.test(location.search)) setLang(true);
   window.__mfApplyControls && window.__mfApplyControls({});
