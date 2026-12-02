@@ -118,3 +118,26 @@ body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,
 .pfx-cover.pfx-rm .pfx-cv-stage .pfx-env{animation:none;left:50%;transform:translate(-50%,12vh);opacity:.92}
 .pfx-cover.pfx-rm .pfx-cv-stage .pfx-env-flap,.pfx-cover.pfx-rm .pfx-cv-stage .pfx-letter,.pfx-cover.pfx-rm .pfx-cv-stage .pfx-letter i{animation:none}
 .pfx-cover.pfx-rm .pfx-cv-stage .pfx-glow{animation:none;opacity:.85}
+
+/* ---------- cinematic cover film + brand reveal ---------- */
+.pfx-cine{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.4s ease}
+.pfx-cover.fin .pfx-cine{opacity:0;pointer-events:none}
+.pfx-cv-final{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:0 20px;pointer-events:none;opacity:0;transform:scale(.96);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.7,.3,1)}
+.pfx-cover.fin .pfx-cv-final{opacity:1;transform:none}
+.pfx-cv-logo{width:clamp(88px,14vh,132px);aspect-ratio:1;border-radius:23%;box-shadow:0 0 0 1px rgba(127,180,255,.25),0 18px 60px rgba(37,99,235,.45),0 0 90px rgba(34,211,238,.28);animation:pfxLogoIn 1.2s cubic-bezier(.2,.8,.3,1) both}
+@keyframes pfxLogoIn{from{opacity:0;transform:scale(.6);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.pfx-cover.fin .pfx-cv-logo{animation:pfxLogoIn 1.2s .2s cubic-bezier(.2,.8,.3,1) both}
+.pfx-cv-brand{direction:ltr;font:800 clamp(26px,4.6vw,44px)/1.1 var(--latin,Arial);color:#fff;letter-spacing:.14em;margin-top:14px;text-shadow:0 0 34px rgba(37,99,235,.5)}
+.pfx-cv-by{direction:ltr;font:600 14px/1.3 var(--latin,Arial);color:#7fb4ff;letter-spacing:.34em}
+.pfx-cv-verbs{direction:ltr;font:700 clamp(13px,1.7vw,17px)/1.4 var(--latin,Arial);color:#e6f0ff;letter-spacing:.1em;margin-top:14px}
+.pfx-cv-ar{font-size:15px;color:#9cc0ff;line-height:1.8}
+.pfx-cv-finalmsg{direction:ltr;font:600 12.5px/1.4 var(--latin,Arial);color:#5f7db8;letter-spacing:.18em}
+.pfx-cover .pfx-cv-start{margin-top:18px}
+.pfx-cover:not(.fin) .pfx-cv-final{visibility:hidden}
+.pfx-cv-skip{position:absolute;bottom:16px;inset-inline-end:16px;z-index:3;font:600 12.5px var(--font);color:#9cc0ff;background:rgba(20,30,55,.6);border:1px solid rgba(152,180,255,.3);border-radius:999px;padding:8px 16px;cursor:pointer;transition:opacity .3s}
+.pfx-cv-skip:hover{color:#fff;border-color:rgba(152,180,255,.6)}
+.pfx-cover.fin .pfx-cv-skip{opacity:0;pointer-events:none}
+.pfx-cover.go .pfx-cv-final{animation:pfxOvOut .3s ease both}
+.pfx-cover.pfx-rm .pfx-cine{display:none}
+.pfx-cover:not(.fin) .pfx-cv-start{pointer-events:none}
+.pfx-cover.fin .pfx-cv-final .pfx-cv-start,.pfx-cover.fin .pfx-cv-final .pfx-cv-logo{pointer-events:auto}
