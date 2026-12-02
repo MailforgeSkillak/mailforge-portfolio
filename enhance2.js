@@ -374,9 +374,9 @@
 /* more headline numbers: components, variable field types, store packs */
 (() => {
   const g = document.querySelector('.mf-metric-grid'); if (!g || g.dataset.v2) return; g.dataset.v2 = 1;
-  const M = [['34', 'مكوّنًا جاهزًا في 11 فئة', '34 ready-made components in 11 categories', 'رأس وتذييل وبطاقة وزر وتوقيع ومكوّن مخصص', 'Header, footer, card, button, signature and custom'], ['13', 'نوع حقل للمتغيرات', '13 variable field types', 'قيم تجريبية وبديلة واستيراد/تصدير JSON', 'Sample and fallback values, JSON import and export'], ['3', 'حزم قوالب في المتجر', '3 template packs in the store', '199 / 399 / 699 جنيه، دفعة واحدة', '199 / 399 / 699 EGP, one-time']];
+  const M = [['34', 'مكوّنًا جاهزًا في 11 فئة', '34 ready-made components in 11 categories', 'رأس وتذييل وبطاقة وزر وتوقيع ومكوّن مخصص', 'Header, footer, card, button, signature and custom'], ['13', 'نوع حقل للمتغيرات', '13 variable field types', 'قيم تجريبية وبديلة واستيراد/تصدير JSON', 'Sample and fallback values, JSON import and export'], ['3', 'حزم قوالب في المتجر', '3 template packs in the store', '199 / 399 / 699 جنيه، دفعة واحدة', '199 / 399 / 699 EGP, one-time'], ['20', 'صفحة في المنصة', '20 pages in the platform', 'كل صفحات القائمة الجانبية مغطاة في الموقع', 'Every sidebar page is covered on this site']];
   g.insertAdjacentHTML('beforeend', M.map(m => `<article class="mf-metric"><strong>${m[0]}</strong><span data-en="${m[2]}">${m[1]}</span><small data-en="${m[4]}">${m[3]}</small></article>`).join(''));
   const chips = document.querySelector('.hero-chips, .hero-proof, [class*="hero"] .chips');
   const c1 = [...document.querySelectorAll('span')].find(x => x.textContent.trim() === '146+ Bilingual Templates'); if (c1) c1.insertAdjacentHTML('afterend', '<span>34 Components</span>');
-  const st = document.createElement('style'); st.textContent = '@media(min-width:901px){.mf-metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:900px){.mf-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}'; document.head.appendChild(st);
+  const st = document.createElement('style'); st.textContent = '@media(min-width:901px){.mf-metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}@media(max-width:900px){.mf-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}'; document.head.appendChild(st);
 })();
