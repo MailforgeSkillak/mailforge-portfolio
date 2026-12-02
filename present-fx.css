@@ -48,3 +48,12 @@ body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,
 [dir="rtl"] .pres-bar [data-grip]{order:-3}
 [dir="rtl"] .pres-bar [data-a="next"]{order:-2}
 [dir="rtl"] .pres-bar .pres-count{order:-1}
+
+/* reduced-motion intro: same moment, fades only - no zoom, spin or travel */
+.pfx-overlay.pfx-rm .pfx-orbit{display:none}
+.pfx-overlay.pfx-rm .pfx-glow{animation:pfxOvIn .6s ease both}
+.pfx-overlay.pfx-rm .pfx-env{animation:pfxRmEnv .6s ease both}
+.pfx-overlay.pfx-rm .pfx-env-flap{animation:none;transform:rotateX(-172deg)}
+.pfx-overlay.pfx-rm .pfx-letter{animation:none;transform:translateY(-58%)}
+.pfx-overlay.pfx-rm .pfx-letter i{animation:pfxCheck .3s ease .5s both}
+@keyframes pfxRmEnv{from{opacity:0;transform:rotateX(14deg)}to{opacity:1;transform:rotateX(14deg)}}
