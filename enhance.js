@@ -99,25 +99,65 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
 
   // ---- presentation mode ----
   const bar = document.createElement('div'); bar.className = 'pres-bar';
-  bar.innerHTML = '<button data-a="next" aria-label="التالي">→</button><span class="pres-count"></span><button data-a="prev" aria-label="السابق">←</button><span class="pres-title"></span><button data-a="details" title="تضمين الأقسام التفصيلية في العرض" aria-pressed="false">التفاصيل</button><button data-a="notes" title="إظهار/إخفاء الملاحظات (N)">ملاحظات</button><button data-a="exit" aria-label="خروج">✕</button>';
+  bar.innerHTML = '<button data-a="next" aria-label="التالي">→</button><span class="pres-count"></span><button data-a="prev" aria-label="السابق">←</button><input class="pres-jump" type="number" min="1" value="1" aria-label="اذهب إلى شريحة برقمها" title="اكتب رقم الشريحة ثم Enter"><button data-a="list" title="قائمة الشرائح: انتقال سريع وتخطي">☰</button><span class="pres-title"></span><button data-a="skip" title="تخطي هذه الشريحة في العرض الحالي">تخطي</button><button data-a="details" title="تضمين الأقسام التفصيلية في العرض" aria-pressed="false">التفاصيل</button><button data-a="zoomout" title="تصغير">−</button><button data-a="zoomin" title="تكبير">+</button><select class="pres-font" title="نوع الخط"><option value="">الخط</option><option value="Cairo">Cairo</option><option value="Tajawal">Tajawal</option><option value="Changa">Changa</option></select><button data-a="auto" title="تشغيل تلقائي">⏵</button><select class="pres-auto-s" title="ثواني كل شريحة"><option>8</option><option>5</option><option>12</option><option>20</option><option>30</option></select><button data-a="laser" title="مؤشر ليزر (L)">🔴</button><button data-a="full" title="ملء الشاشة (F)">⛶</button><button data-a="notes" title="إظهار/إخفاء الملاحظات (N)">ملاحظات</button><button data-a="exit" aria-label="خروج">✕</button>';
   const pbar = document.createElement('div'); pbar.className = 'pres-prog'; pbar.innerHTML = '<i></i>';
   const pbtn = document.createElement('button'); pbtn.className = 'present-btn'; pbtn.type = 'button'; pbtn.textContent = '▶ وضع العرض';
   document.body.append(bar, pbar, pbtn);
+  const panel = document.createElement('div'); panel.className = 'pres-panel'; panel.hidden = true;
+  const laser = document.createElement('div'); laser.className = 'pres-laser'; laser.hidden = true;
+  document.body.append(panel, laser);
+  let pz = 1, autoT = null; const skipRun = new Set();
   let idx = 0, list = [];
   const label = s => (s.querySelector('h1,h2')?.textContent || s.dataset.presentTitle || 'MailForge').trim().replace(/\s+/g, ' ');
+  let combo = null;
+  const applyCombos = arr => {
+    const ia = arr.findIndex(s => s.id === 'use-cases'), ib = arr.findIndex(s => s.id === 'catalog');
+    if (ia < 0 || ib < 0) { if (combo) combo.style.display = 'none'; return arr; }
+    if (!combo) { combo = document.createElement('section'); combo.className = 'section pres-combo'; combo.id = 'pres-combo'; combo.style.display = 'none'; document.querySelector('main').append(combo); }
+    const sa = arr[ia], sb = arr[ib];
+    combo.innerHTML = '<div class="section-head center"><div class="eyebrow">Together in one slide</div><h2 data-en="Sector journeys and what is inside MailForge, together">رحلات القطاعات ومحتويات المنصة معًا</h2></div><div class="pres-combo-grid"><div class="pres-combo-col"><span class="pres-combo-tag">' + label(sa).slice(0, 44) + '</span>' + sa.innerHTML + '</div><div class="pres-combo-col"><span class="pres-combo-tag">' + label(sb).slice(0, 44) + '</span>' + sb.innerHTML + '</div></div>';
+    combo.style.display = '';
+    arr = arr.filter(s => s !== sa && s !== sb);
+    arr.splice(Math.min(ia, arr.length), 0, combo);
+    return arr;
+  };
+  const buildList = () => applyCombos(visSecs());
+  const syncJump = () => { const j = $('.pres-jump', bar); if (j) { j.value = idx + 1; j.max = list.length; } };
+  const skipSlide = s => { if (!s) return; if (s === combo) { skipRun.add('use-cases'); skipRun.add('catalog'); } else skipRun.add(s.id); const cur = list[Math.max(0, idx - 1)]; list = buildList(); idx = Math.max(0, list.indexOf(cur)); go(Math.min(idx, list.length - 1)); };
+  const buildPanel = () => { if (panel.hidden) return; panel.replaceChildren(...list.map((s, i) => { const r = document.createElement('div'); r.className = 'pres-row' + (i === idx ? ' on' : '');
+    const n = document.createElement('span'); n.className = 'pres-n'; n.textContent = i + 1;
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'pres-t'; t.textContent = label(s); t.addEventListener('click', () => go(i));
+    const sk = document.createElement('button'); sk.type = 'button'; sk.className = 'pres-skiprow'; sk.textContent = 'تخطي'; sk.addEventListener('click', () => skipSlide(s));
+    r.append(n, t, sk); return r; })); };
+  const setZoom = d => { pz = Math.max(.6, Math.min(1.8, Math.round((pz + d) * 10) / 10)); if (list[idx]) list[idx].style.zoom = pz === 1 ? '' : pz; };
+  const updateAutoBtn = () => { const b = $('[data-a="auto"]', bar); if (b) { b.textContent = autoT ? '⏸' : '⏵'; b.classList.toggle('on', !!autoT); } };
+  const setAuto = on => { clearInterval(autoT); autoT = null; if (on) { const sec = +($('.pres-auto-s', bar)?.value || 8); autoT = setInterval(() => { if (idx >= list.length - 1) { setAuto(false); return; } go(idx + 1, 1); }, sec * 1000); } updateAutoBtn(); };
+  const setLaser = on => { laser.hidden = !on; document.body.classList.toggle('laser-on', on); $('[data-a="laser"]', bar)?.classList.toggle('on', on); };
+  addEventListener('pointermove', e => { if (!laser.hidden) laser.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
+  const fs = () => { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
   const go = (i, dir = 1) => { if (!list.length) return; idx = Math.max(0, Math.min(list.length - 1, i)); list.forEach((s, k) => s.classList.toggle('pres-cur', k === idx));
     list[idx].style.setProperty('--dir', dir > 0 ? '-40px' : '40px'); list[idx].scrollTop = 0;
-    $('.pres-count', bar).textContent = `${idx + 1} / ${list.length}`; $('.pres-title', bar).textContent = label(list[idx]); $('i', pbar).style.width = ((idx + 1) / list.length * 100) + '%'; };
-  let lmSnap = null; const visSecs = () => $$('main > section').filter(s => s.style.display !== 'none' && !s.classList.contains('lm-hidden'));
-  const start = () => { lmSnap = window.__mfLmSnapshot ? window.__mfLmSnapshot() : null; list = visSecs(); document.body.classList.add('presenting');
+    $('.pres-count', bar).textContent = `${idx + 1} / ${list.length}`; $('.pres-title', bar).textContent = label(list[idx]); $('i', pbar).style.width = ((idx + 1) / list.length * 100) + '%';
+    list[idx].style.zoom = pz === 1 ? '' : pz; syncJump(); buildPanel(); };
+  let lmSnap = null; const visSecs = () => $$('main > section').filter(s => s.id !== 'pres-combo' && s.style.display !== 'none' && !s.classList.contains('lm-hidden') && !(controls.skipSlides || []).includes(s.id) && !skipRun.has(s.id));
+  const start = () => { lmSnap = window.__mfLmSnapshot ? window.__mfLmSnapshot() : null; skipRun.clear(); pz = 1; list = buildList(); document.body.classList.add('presenting');
     let at = list.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * .4); go(Math.max(0, at)); document.documentElement.requestFullscreen?.().catch(() => {}); };
-  const stop = () => { document.body.classList.remove('presenting', 'pres-details'); const db = bar.querySelector('[data-a="details"]'); db && db.setAttribute('aria-pressed', 'false'); list.forEach(s => s.classList.remove('pres-cur')); if (lmSnap && window.__mfLmRestore) { window.__mfLmRestore(lmSnap); lmSnap = null; } let back = list[idx]; while (back && (back.tagName !== 'SECTION' || back.classList.contains('lm-hidden') || back.style.display === 'none')) back = back.previousElementSibling; back && back.scrollIntoView(); if (document.fullscreenElement) document.exitFullscreen?.(); };
+  const stop = () => { setAuto(false); setLaser(false); panel.hidden = true; if (combo) combo.style.display = 'none'; document.body.removeAttribute('data-pfont'); document.body.classList.remove('presenting', 'pres-details'); const db = bar.querySelector('[data-a="details"]'); db && db.setAttribute('aria-pressed', 'false'); list.forEach(s => s.classList.remove('pres-cur')); if (lmSnap && window.__mfLmRestore) { window.__mfLmRestore(lmSnap); lmSnap = null; } let back = list[idx]; while (back && (back.tagName !== 'SECTION' || back.classList.contains('lm-hidden') || back.style.display === 'none')) back = back.previousElementSibling; back && back.scrollIntoView(); if (document.fullscreenElement) document.exitFullscreen?.(); };
   const toggleNotes = () => { const on = document.body.classList.toggle('notes-off'); controls.hideAllNotes = on; };
   pbtn.addEventListener('click', start); $$('[data-start-present]').forEach(b => b.addEventListener('click', start));
-  bar.addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (a === 'next') go(idx + 1, 1); if (a === 'prev') go(idx - 1, -1); if (a === 'exit') stop(); if (a === 'notes') toggleNotes(); if (a === 'details') { const on = !document.body.classList.contains('pres-details'); document.body.classList.toggle('pres-details', on); e.target.closest('button').setAttribute('aria-pressed', String(on)); window.__mfLmAll && window.__mfLmAll(on); const cur = list[idx]; list = visSecs(); idx = Math.max(0, list.indexOf(cur)); go(idx); } });
+  $('.pres-jump', bar).addEventListener('change', e => { const v = Math.max(1, Math.min(list.length, +e.target.value || 1)); go(v - 1); });
+  $('.pres-font', bar).addEventListener('change', e => { const f = e.target.value; if (f) document.body.dataset.pfont = f; else document.body.removeAttribute('data-pfont');
+    if (f && !document.getElementById('presFontLink')) { const l = document.createElement('link'); l.id = 'presFontLink'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&family=Changa:wght@400;600;700&display=swap'; document.head.append(l); } });
+  $('.pres-auto-s', bar).addEventListener('change', () => { if (autoT) setAuto(true); });
+  bar.addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (a === 'next') go(idx + 1, 1); if (a === 'prev') go(idx - 1, -1); if (a === 'exit') stop(); if (a === 'notes') toggleNotes();     if (a === 'details') { const on = !document.body.classList.contains('pres-details'); document.body.classList.toggle('pres-details', on); e.target.closest('button').setAttribute('aria-pressed', String(on)); window.__mfLmAll && window.__mfLmAll(on); const cur = list[idx]; list = buildList(); idx = Math.max(0, list.indexOf(cur)); go(idx); }
+    if (a === 'skip') skipSlide(list[idx]);
+    if (a === 'list') { panel.hidden = !panel.hidden; buildPanel(); }
+    if (a === 'zoomin') setZoom(.1); if (a === 'zoomout') setZoom(-.1);
+    if (a === 'auto') setAuto(!autoT); if (a === 'laser') setLaser(laser.hidden); if (a === 'full') fs(); });
   addEventListener('keydown', e => { if (!document.body.classList.contains('presenting')) { if (e.key.toLowerCase() === 'p' && !/input|textarea/i.test(e.target.tagName) && !e.ctrlKey && !e.metaKey) start(); return; }
     if (['ArrowLeft', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(idx + 1, 1); } if (['ArrowRight', 'PageUp'].includes(e.key)) { e.preventDefault(); go(idx - 1, -1); }
-    if (e.key === 'Escape') stop(); if (e.key.toLowerCase() === 'n') toggleNotes(); if (e.key === 'Home') go(0); if (e.key === 'End') go(list.length - 1); });
+    if (e.key === 'Escape') stop(); if (e.key.toLowerCase() === 'n') toggleNotes(); if (e.key === 'Home') go(0); if (e.key === 'End') go(list.length - 1);
+    if (e.key.toLowerCase() === 'f') fs(); if (e.key === '+' || e.key === '=') setZoom(.1); if (e.key === '-') setZoom(-.1); if (e.key.toLowerCase() === 'l') setLaser(laser.hidden); });
   let tx = null; addEventListener('touchstart', e => { if (document.body.classList.contains('presenting')) tx = e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 70) go(idx + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); }, { passive: true });
   addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('presenting')) {/* stay in presenting; exit via button */} });
