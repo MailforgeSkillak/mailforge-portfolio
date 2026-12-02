@@ -1,0 +1,45 @@
+/* MailForge portfolio: cinematic presentation intro + playful email motion.
+   JS (present-fx.js) gates everything on prefers-reduced-motion. */
+
+/* ---------- cinematic intro overlay ---------- */
+.pfx-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 18%,#18264a 0%,#0d1321 58%,#080d18 100%);animation:pfxOvIn .35s ease both;cursor:pointer}
+.pfx-overlay.pfx-out{animation:pfxOvOut .4s ease both;pointer-events:none}
+@keyframes pfxOvIn{from{opacity:0}to{opacity:1}}
+@keyframes pfxOvOut{to{opacity:0;visibility:hidden}}
+.pfx-stage{position:relative;width:min(76vw,430px);aspect-ratio:1;display:grid;place-items:center;perspective:950px}
+.pfx-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(circle,rgba(69,126,247,.38),transparent 65%);filter:blur(30px);animation:pfxGlow 2.5s ease both}
+@keyframes pfxGlow{0%{opacity:0;transform:scale(.55)}35%{opacity:1;transform:scale(1)}100%{opacity:.85;transform:scale(1.18)}}
+.pfx-orbit{position:absolute;inset:5%;border:1px dashed rgba(120,165,255,.25);border-radius:50%;animation:pfxSpin 8s linear infinite}
+.pfx-orbit.o2{inset:17%;border-color:rgba(0,166,244,.2);animation-duration:13s;animation-direction:reverse}
+@keyframes pfxSpin{to{transform:rotate(360deg)}}
+.pfx-env{position:relative;width:min(52vw,210px);aspect-ratio:200/134;transform-style:preserve-3d;animation:pfxEnvIn .55s cubic-bezier(.2,.8,.25,1.12) both,pfxEnvFly .75s cubic-bezier(.55,.05,.85,.45) 1.72s both}
+@keyframes pfxEnvIn{0%{opacity:0;transform:translateY(70px) rotateX(48deg) scale(.55)}100%{opacity:1;transform:translateY(0) rotateX(14deg) scale(1)}}
+@keyframes pfxEnvFly{0%{opacity:1;transform:translateZ(0) rotateX(14deg) scale(1)}100%{opacity:0;transform:translateZ(780px) rotateX(-6deg) scale(2)}}
+.pfx-env-body{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,#2f6fe0,#1d4ed8 55%,#173a8f);box-shadow:0 24px 60px rgba(8,18,44,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+.pfx-env-body:before{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(to left bottom,transparent 49.4%,rgba(255,255,255,.16) 50%),linear-gradient(to right bottom,transparent 49.4%,rgba(255,255,255,.16) 50%)}
+.pfx-env-flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top center;background:linear-gradient(180deg,#4b84f5,#2563eb);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;animation:pfxFlap 1.9s ease-in-out .32s both}
+@keyframes pfxFlap{0%,16%{transform:rotateX(0)}40%,58%{transform:rotateX(-172deg)}80%,100%{transform:rotateX(0)}}
+.pfx-letter{position:absolute;left:9%;right:9%;top:12%;bottom:16%;background:linear-gradient(180deg,#f8fafc,#dbe6f7);border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.35);animation:pfxLetter 1.9s cubic-bezier(.45,.05,.2,1) .32s both}
+.pfx-letter:before{content:"";position:absolute;top:24%;left:16%;right:16%;height:6px;border-radius:3px;background:#c3d4ef}
+.pfx-letter:after{content:"";position:absolute;top:46%;left:16%;right:36%;height:6px;border-radius:3px;background:#d5e1f5}
+.pfx-stamp{position:absolute;top:9%;inset-inline-end:9%;width:15%;aspect-ratio:1;border-radius:22%;background:linear-gradient(135deg,#00a6f4,#2563eb);display:grid;place-items:center;color:#fff;font-size:clamp(9px,2.6vw,13px)}
+.pfx-letter i{position:absolute;bottom:7%;left:50%;width:16%;aspect-ratio:1;border-radius:50%;background:#00bc7d;color:#fff;display:grid;place-items:center;font-style:normal;font-size:clamp(9px,2.6vw,14px);animation:pfxCheck .38s cubic-bezier(.3,1.4,.5,1) 1.18s both}
+@keyframes pfxLetter{0%,20%{transform:translateY(6%)}42%,60%{transform:translateY(-70%)}82%,100%{transform:translateY(6%)}}
+@keyframes pfxCheck{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.pfx-cap{position:absolute;bottom:12%;font-size:15px;font-weight:600;color:#c9d8f5;letter-spacing:.02em;animation:pfxOvIn .5s .3s ease both}
+.pfx-hint{position:absolute;bottom:7%;font-size:11px;color:#7d8db0;animation:pfxOvIn .5s .55s ease both}
+@media(max-width:600px){.pfx-cap{bottom:15%}.pfx-hint{bottom:10%}}
+
+/* ---------- slide transition (direction-aware, replaces slideIn) ---------- */
+body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,.75,.25,1) both}
+@keyframes pfxSlideIn{from{opacity:0;transform:translateX(var(--dir,-40px))}to{opacity:1;transform:none}}
+
+/* ---------- between-slide envelope flight ---------- */
+.pfx-fly{position:fixed;left:0;top:0;z-index:120;width:46px;height:32px;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 18px rgba(8,18,44,.55))}
+.pfx-fly span{display:block;width:100%;height:100%;border-radius:6px;background:linear-gradient(160deg,#3b76e8,#1d4ed8);position:relative}
+.pfx-fly span:before{content:"";position:absolute;left:0;right:0;top:0;height:56%;background:linear-gradient(180deg,#5c8cf0,#2f6fe0);clip-path:polygon(0 0,100% 0,50% 100%)}
+
+/* ---------- click play: mini envelope + dots ---------- */
+.pfx-mini{position:fixed;z-index:120;width:26px;height:18px;pointer-events:none;border-radius:4px;background:linear-gradient(160deg,#457ef7,#1d4ed8);box-shadow:0 6px 16px rgba(8,18,44,.5);will-change:transform}
+.pfx-mini:before{content:"";position:absolute;left:0;right:0;top:0;height:56%;background:linear-gradient(180deg,#6b99f2,#2f6fe0);clip-path:polygon(0 0,100% 0,50% 100%)}
+.pfx-dot{position:fixed;z-index:120;width:7px;height:7px;border-radius:50%;pointer-events:none;will-change:transform}
