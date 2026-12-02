@@ -59,7 +59,8 @@
   <section class="ctl-card"><div class="ctl-head"><div><h3>المظهر والتفاعل</h3><small>الحركة والأزرار العائمة</small></div></div><div class="ctl-body">
     <div class="ctl-line"><div><b>الحركة والتأثيرات</b><small>شريط التقدم، الحركة عند التمرير، وتأثيرات البطاقات.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlAnim"><span></span></label></div>
     <div class="ctl-line"><div><b>زر «جرّب MailForge الآن»</b><small>الزر العائم أسفل الصفحة.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlCta"><span></span></label></div>
-    <div class="ctl-line"><div><b>زر «وضع العرض»</b><small>يفتح الأقسام كشرائح بملء الشاشة.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlPres"><span></span></label></div></div></section>
+    <div class="ctl-line"><div><b>زر «وضع العرض»</b><small>يفتح الأقسام كشرائح بملء الشاشة.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlPres"><span></span></label></div>
+    <div class="ctl-line"><div><b>اللغة الافتراضية للموقع</b><small>تُطبَّق على الزائر الجديد فقط؛ يبقى بإمكانه التبديل بزر اللغة أعلى الصفحة.</small></div><select id="ctlLang" style="border:1px solid #dce5f2;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px"><option value="ar">العربية</option><option value="en">English</option></select></div></div></section>
   <section class="ctl-card"><div class="ctl-head"><div><h3>الأسعار والإجمالي</h3><small>عدّل الأسعار والخطط وسعر الصرف والحد اليومي. العرض بالجنيه المصري دائمًا.</small></div><span class="ctl-badge">EGP</span></div><div class="ctl-body" id="ctlPrice"></div></section>
   <section class="ctl-card"><div class="ctl-head"><div><h3>الألوان</h3><small>تُطبَّق على الموقع ووضع العرض وشريط الهوية وصفحة الملخص.</small></div><span class="ctl-badge" id="ctlColBadge"></span></div><div class="ctl-body" id="ctlColors"></div></section>
   <div class="ctl-bar"><span class="ctl-dirty" id="ctlDirty">لا توجد تغييرات غير محفوظة</span><button type="button" class="btn btn-primary" id="saveControls">حفظ المسودة</button></div>`;
@@ -91,13 +92,17 @@
     sw.append(i, document.createElement('span')); l.append(t, sw); return l;
   };
   const render = () => {
+    const lg = $('#ctlLang'); if (lg && !lg.dataset.init) { lg.dataset.init = '1'; lg.value = ctl.defaultLang === 'en' ? 'en' : 'ar'; lg.addEventListener('change', mark); }
     $('#ctlHideAll').checked = !!ctl.hideAllNotes; $('#ctlAnim').checked = ctl.animations !== false; $('#ctlCta').checked = ctl.floatingCta !== false; $('#ctlPres').checked = ctl.presentButton !== false;
     const groups = {}; notes.forEach(n => (groups[n.sec || 'عام'] = groups[n.sec || 'عام'] || []).push(n));
     const frag = Object.entries(groups).map(([g, list]) => { const w = document.createElement('div'); w.className = 'ctl-group'; const h = document.createElement('h4'); h.textContent = g; w.append(h, ...list.map(n => row(n.id, n.text, '', (ctl.hiddenNotes || []).includes(n.id), n.text.length > 90))); return w; });
     $('#ctlNotes').replaceChildren(...frag);
     if (!notes.length) $('#ctlNotes').textContent = 'تعذر تحميل قائمة الملاحظات. افتح اللوحة عبر الموقع وليس file://.';
     const detList = Array.isArray(ctl.detailsSections) ? ctl.detailsSections : sections.filter(x => !CORE_DEFAULT.includes(x.id)).map(x => x.id);
-    $('#ctlSections').replaceChildren(...sections.map(n => { const r = row(n.id, n.title, '#' + n.id, (ctl.hiddenSections || []).includes(n.id), undefined); r.style.marginTop = '8px';
+    const ord = Array.isArray(ctl.sectionOrder) ? ctl.sectionOrder : [];
+    const secs = ord.length ? [...sections].sort((a, b2) => { const i = ord.indexOf(a.id), j = ord.indexOf(b2.id); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); }) : sections;
+    const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'ctl-btn'; rb.textContent = 'استعادة الترتيب الافتراضي للأقسام'; rb.style.marginBottom = '6px'; rb.addEventListener('click', () => { ctl.sectionOrder = null; render(); mark(); });
+    $('#ctlSections').replaceChildren(rb, ...secs.map(n => { const r = row(n.id, n.title, '#' + n.id, (ctl.hiddenSections || []).includes(n.id), undefined); r.style.marginTop = '8px';
       const di = document.createElement('input'); di.type = 'checkbox'; di.className = 'ctl-det'; di.dataset.id = n.id; di.checked = detList.includes(n.id); di.addEventListener('change', mark);
       const dl = document.createElement('label'); dl.className = 'ctl-switch'; dl.title = 'قسم تفصيلي: يظهر داخل زر «تفاصيل أعمق» بين أقسام القصة'; dl.append(di, document.createElement('span'));
       const dt = document.createElement('small'); dt.textContent = 'تفصيلي'; dt.style.cssText = 'font-size:10px;color:#64748b';
@@ -106,6 +111,9 @@
       const sl = document.createElement('label'); sl.className = 'ctl-switch'; sl.title = 'بلا عرض: يُستبعد من شرائح وضع العرض ويبقى ظاهرًا في الصفحة'; sl.append(si, document.createElement('span'));
       const st2 = document.createElement('small'); st2.textContent = 'بلا عرض'; st2.style.cssText = 'font-size:10px;color:#64748b';
       const sw2 = document.createElement('div'); sw2.style.cssText = 'display:grid;gap:3px;justify-items:center;flex:none'; sw2.append(sl, st2);
+      const mw = document.createElement('div'); mw.style.cssText = 'display:grid;gap:3px;flex:none;align-content:center';
+      [['↑', -1], ['↓', 1]].forEach(([tt, d]) => { const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'ctl-btn'; mb.textContent = tt; mb.style.cssText = 'padding:2px 9px;font-size:13px'; mb.title = 'نقل القسم في ترتيب الصفحة والعرض'; mb.addEventListener('click', () => { const ids = $$('#ctlSections .ctl-item').map(x => $('.ctl-vis', x).dataset.id); const i = ids.indexOf(n.id), j = i + d; if (j < 0 || j >= ids.length) return; const arr = ids.slice(); [arr[i], arr[j]] = [arr[j], arr[i]]; ctl.sectionOrder = arr; render(); mark(); }); mw.append(mb); });
+      r.insertBefore(mw, dw);
       r.insertBefore(sw2, r.lastElementChild); r.insertBefore(dw, sw2); return r; }));
     counts();
   };
@@ -146,7 +154,7 @@
     const rc = document.createElement('button'); rc.type = 'button'; rc.className = 'ctl-btn'; rc.textContent = 'إعادة ألوان المنصة الافتراضية'; rc.addEventListener('click', () => { ctl.colors = null; buildExtra(); mark(); }); cr.append(cg, prev, rc); pv();
   };
   setTimeout(() => { if (!ext.pricing) buildExtra(); }, 1200);
-  const get = () => ({ pricing: ext.pricing && JSON.stringify(ext.pricing) !== JSON.stringify(DEFP) ? ext.pricing : null, colors: ext.colors && JSON.stringify(ext.colors) !== JSON.stringify(DEFC) ? ext.colors : null, hideAllNotes: $('#ctlHideAll').checked, hiddenNotes: $$('#ctlNotes input:not(:checked)').map(i => i.dataset.id), hiddenSections: $$('#ctlSections input.ctl-vis:not(:checked)').map(i => i.dataset.id), detailsSections: $$('#ctlSections input.ctl-det:checked').map(i => i.dataset.id), skipSlides: $$('#ctlSections input.ctl-skip:checked').map(i => i.dataset.id), animations: $('#ctlAnim').checked, floatingCta: $('#ctlCta').checked, presentButton: $('#ctlPres').checked });
+  const get = () => ({ pricing: ext.pricing && JSON.stringify(ext.pricing) !== JSON.stringify(DEFP) ? ext.pricing : null, colors: ext.colors && JSON.stringify(ext.colors) !== JSON.stringify(DEFC) ? ext.colors : null, hideAllNotes: $('#ctlHideAll').checked, hiddenNotes: $$('#ctlNotes input:not(:checked)').map(i => i.dataset.id), hiddenSections: $$('#ctlSections input.ctl-vis:not(:checked)').map(i => i.dataset.id), detailsSections: $$('#ctlSections input.ctl-det:checked').map(i => i.dataset.id), skipSlides: $$('#ctlSections input.ctl-skip:checked').map(i => i.dataset.id), sectionOrder: (() => { const cur = $$('#ctlSections .ctl-item').map(r => $('.ctl-vis', r).dataset.id); return cur.join() === sections.map(s => s.id).join() ? null : cur; })(), defaultLang: ($('#ctlLang') && $('#ctlLang').value === 'en') ? 'en' : null, animations: $('#ctlAnim').checked, floatingCta: $('#ctlCta').checked, presentButton: $('#ctlPres').checked });
   window.__mfGetControls = () => (notes.length ? get() : { ...ctl });
   $('#saveControls').addEventListener('click', () => { ctl = get(); localStorage.setItem(KEY, JSON.stringify(ctl)); toast('تم حفظ المسودة. افتح الموقع للمعاينة، ثم انشر من تبويب النشر.'); const d = $('#ctlDirty'); d.textContent = 'تم حفظ المسودة في هذا المتصفح (لم تُنشر بعد)'; d.classList.remove('on'); });
   $('#ctlHideEvery').addEventListener('click', () => $$('#ctlNotes input').forEach(i => { i.checked = false; i.dispatchEvent(new Event('change')); }));
