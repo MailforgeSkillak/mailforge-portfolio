@@ -28,6 +28,12 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
     document.body.classList.toggle('fx-off', controls.animations === false);
     const cta = $('.mf-float-cta'); if (cta) cta.style.display = controls.floatingCta === false ? 'none' : '';
     const pb = $('.present-btn'); if (pb) pb.style.display = controls.presentButton === false ? 'none' : '';
+    if (Array.isArray(controls.sectionOrder) && controls.sectionOrder.length) {
+      const mn = document.querySelector('main'); const secs = [...mn.querySelectorAll(':scope > section[id]')];
+      const byId = {}; secs.forEach(s => byId[s.id] = s);
+      controls.sectionOrder.forEach(id => { if (byId[id]) { mn.append(byId[id]); delete byId[id]; } });
+      Object.values(byId).forEach(s => mn.append(s));
+    }
     window.__mfControlsCurrent = controls; window.__mfRebuildLM && window.__mfRebuildLM();
     buildDots();
   };
