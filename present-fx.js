@@ -5,27 +5,31 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => RM.matches;
 
-  /* ---------- 1. cinematic intro when presentation opens ---------- */
-  let introEl = null, introTimer = null, onIntroKey = null;
-  const INTRO_MS = 3400;
-  const endIntro = () => {
-    if (!introEl) return;
-    clearTimeout(introTimer);
-    const el = introEl; introEl = null;
-    if (onIntroKey) removeEventListener('keydown', onIntroKey, true);
-    el.classList.add('pfx-out');
-    setTimeout(() => el.remove(), 450);
-    setTimeout(maybePet, 500);
-  };
-  const playIntro = () => {
-    if (introEl) return;
+  /* ---------- 1. dedicated presentation cover (opening page) ---------- */
+  const BUILD = (() => {
+    const sc = document.querySelector('script[src*="present-fx.js"]');
+    const mm = sc && sc.src.match(/[?&]v=([^&]+)/);
+    return mm ? mm[1] : 'dev';
+  })();
+  // mixed-cache self-heal: if the HTML expects a different build than the one loaded, refetch once
+  try {
+    if (window.__MF_BUILD && BUILD !== 'dev' && BUILD !== window.__MF_BUILD && !sessionStorage.getItem('mfBust')) {
+      sessionStorage.setItem('mfBust', '1');
+      const u = new URL(location.href);
+      u.searchParams.set('cb', Date.now());
+      location.replace(u);
+    }
+  } catch (_) {}
+
+  let coverEl = null, coverKey = null;
+  const playCover = () => {
+    if (coverEl) return;
     const rm = reduced();
     const en = document.documentElement.lang === 'en';
-    introEl = document.createElement('div');
-    introEl.className = 'pfx-overlay' + (rm ? ' pfx-rm' : '');
-    introEl.setAttribute('role', 'presentation');
-    introEl.innerHTML =
-      '<div class="pfx-stage">' +
+    coverEl = document.createElement('div');
+    coverEl.className = 'pfx-cover' + (rm ? ' pfx-rm' : '');
+    coverEl.innerHTML =
+      '<div class="pfx-cv-stage">' +
         '<div class="pfx-glow"></div><div class="pfx-orbit"></div><div class="pfx-orbit o2"></div>' +
         '<div class="pfx-echo"></div><div class="pfx-echo e2"></div>' +
         '<div class="pfx-env">' +
@@ -34,13 +38,38 @@
           '<div class="pfx-env-flap"></div>' +
         '</div>' +
       '</div>' +
-      '<div class="pfx-cap" data-en="Every message deserves a journey…">' + (en ? 'Every message deserves a journey…' : 'كل رسالة لها رحلة…') + '</div>' +
-      '<div class="pfx-hint" data-en="Click anywhere to skip">' + (en ? 'Click anywhere to skip' : 'اضغط في أي مكان للتخطي') + '</div>';
-    document.body.append(introEl);
-    introEl.addEventListener('pointerdown', endIntro);
-    onIntroKey = e => { if (e.key === 'Escape') { endIntro(); return; } e.stopPropagation(); endIntro(); };
-    addEventListener('keydown', onIntroKey, true);
-    introTimer = setTimeout(endIntro, rm ? 2200 : INTRO_MS);
+      '<div class="pfx-cv-body">' +
+        '<div class="pfx-cv-eyebrow">MailForge 2.0 · Product Story</div>' +
+        '<h1 class="pfx-cv-title">' + (en ? 'Every message deserves a journey' : 'كل رسالة لها رحلة…') + '</h1>' +
+        '<p class="pfx-cv-sub">' + (en ? 'The full product story, slide by slide, with a playful envelope along for the ride.' : 'قصة المنتج كاملة شريحة بشريحة، ومعك مغلف مرح يرافقك في الطريق.') + '</p>' +
+        '<button type="button" class="pfx-cv-start">' + (en ? 'Start the show ▶' : 'ابدأ العرض ▶') + '</button>' +
+        '<div class="pfx-cv-hint">' + (en ? 'During the show: chase the envelope ✉️ and throw it into the tray to deliver it' : 'خلال العرض: طارد المغلف ✉️ وارمه نحو الصندوق لتوصيله') + '</div>' +
+      '</div>' +
+      '<button type="button" class="pfx-cv-exit" aria-label="exit">✕</button>' +
+      '<div class="pfx-cv-build">build ' + BUILD + '</div>';
+    document.body.append(coverEl);
+    coverEl.querySelector('.pfx-cv-start').addEventListener('click', startShow);
+    const exitPres = () => { const b = document.querySelector('.pres-bar [data-a="exit"]'); b && b.click(); };
+    coverEl.querySelector('.pfx-cv-exit').addEventListener('click', exitPres);
+    coverKey = e => { e.stopPropagation(); if (e.key === 'Escape') exitPres(); if (e.key === 'Enter' || e.key === ' ') startShow(); };
+    addEventListener('keydown', coverKey, true);
+    setTimeout(maybePet, 600);
+  };
+  const startShow = () => {
+    if (!coverEl) return;
+    const el = coverEl;
+    if (coverKey) removeEventListener('keydown', coverKey, true);
+    coverKey = null;
+    el.classList.add('go');
+    setTimeout(() => el.classList.add('pfx-out'), reduced() ? 0 : 420);
+    setTimeout(() => { if (coverEl === el) coverEl = null; el.remove(); }, reduced() ? 400 : 950);
+  };
+  const removeCover = () => {
+    if (!coverEl) return;
+    if (coverKey) removeEventListener('keydown', coverKey, true);
+    coverKey = null;
+    coverEl.remove();
+    coverEl = null;
   };
 
   /* ---------- 2. between-slide envelope flight ---------- */
@@ -95,7 +124,7 @@
     a2.onfinish = () => m.remove();
   };
   addEventListener('pointerdown', e => {
-    if (!document.body.classList.contains('presenting') || introEl) return;
+    if (!document.body.classList.contains('presenting') || coverEl) return;
     if (e.target.closest('.pres-bar,.pres-panel,.pres-tools,.pfx-pet,a,button,input,select,textarea,summary,label,[role="button"]')) return;
     burst(e.clientX, e.clientY);
   }, { passive: true });
@@ -104,8 +133,8 @@
   let wasOn = false, curSlide = null;
   new MutationObserver(() => {
     const on = document.body.classList.contains('presenting');
-    if (on && !wasOn) { curSlide = null; playIntro(); }
-    if (!on && wasOn) { endIntro(); curSlide = null; killPet(); }
+    if (on && !wasOn) { curSlide = null; playCover(); }
+    if (!on && wasOn) { removeCover(); curSlide = null; killPet(); }
     wasOn = on;
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -116,7 +145,7 @@
       const fwd = t.style.getPropertyValue('--dir').trim() === '40px';
       const had = !!curSlide;
       curSlide = t;
-      if (had && !introEl) flyEnv(fwd);
+      if (had && !coverEl) flyEnv(fwd);
     }
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
 
