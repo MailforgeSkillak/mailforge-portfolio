@@ -28,6 +28,7 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
     document.body.classList.toggle('fx-off', controls.animations === false);
     const cta = $('.mf-float-cta'); if (cta) cta.style.display = controls.floatingCta === false ? 'none' : '';
     const pb = $('.present-btn'); if (pb) pb.style.display = controls.presentButton === false ? 'none' : '';
+    window.__mfControlsCurrent = controls; window.__mfRebuildLM && window.__mfRebuildLM();
     buildDots();
   };
   window.__mfApplyControls = c => { controls = { ...controls, ...c }; applyControls(); };
@@ -65,12 +66,13 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   function buildDots() {
     dots?.remove(); dots = document.createElement('nav'); dots.className = 'fx-dots'; dots.setAttribute('aria-label', 'تنقل الأقسام');
     const wanted = new Set([...$$('#mainNav a')].map(a => a.getAttribute('href').slice(1)).concat(['experience', 'closing']));
-    const secs = $$('main > section[id]').filter(s => wanted.has(s.id) && s.style.display !== 'none' && s.querySelector('h2'));
+    const secs = $$('main > section[id]').filter(s => wanted.has(s.id) && s.style.display !== 'none' && !s.classList.contains('lm-hidden') && s.querySelector('h2'));
     secs.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.innerHTML = `<span>${s.querySelector('h2').textContent.trim().slice(0, 34)}</span>`; a.dataset.t = s.id; dots.append(a); });
     document.body.append(dots);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('a', dots).forEach(a => a.classList.toggle('on', a.dataset.t === e.target.id)); }), { rootMargin: '-40% 0px -50% 0px' });
     secs.forEach(s => io.observe(s));
   }
+  window.__mfBuildDots = buildDots;
 
   // ---- walkthrough ----
   const panes = $$('.xp-pane'), steps = $$('.xp-step');
@@ -97,7 +99,7 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
 
   // ---- presentation mode ----
   const bar = document.createElement('div'); bar.className = 'pres-bar';
-  bar.innerHTML = '<button data-a="next" aria-label="التالي">→</button><span class="pres-count"></span><button data-a="prev" aria-label="السابق">←</button><span class="pres-title"></span><button data-a="notes" title="إظهار/إخفاء الملاحظات (N)">ملاحظات</button><button data-a="exit" aria-label="خروج">✕</button>';
+  bar.innerHTML = '<button data-a="next" aria-label="التالي">→</button><span class="pres-count"></span><button data-a="prev" aria-label="السابق">←</button><span class="pres-title"></span><button data-a="details" title="تضمين الأقسام التفصيلية في العرض" aria-pressed="false">التفاصيل</button><button data-a="notes" title="إظهار/إخفاء الملاحظات (N)">ملاحظات</button><button data-a="exit" aria-label="خروج">✕</button>';
   const pbar = document.createElement('div'); pbar.className = 'pres-prog'; pbar.innerHTML = '<i></i>';
   const pbtn = document.createElement('button'); pbtn.className = 'present-btn'; pbtn.type = 'button'; pbtn.textContent = '▶ وضع العرض';
   document.body.append(bar, pbar, pbtn);
@@ -106,12 +108,13 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   const go = (i, dir = 1) => { if (!list.length) return; idx = Math.max(0, Math.min(list.length - 1, i)); list.forEach((s, k) => s.classList.toggle('pres-cur', k === idx));
     list[idx].style.setProperty('--dir', dir > 0 ? '-40px' : '40px'); list[idx].scrollTop = 0;
     $('.pres-count', bar).textContent = `${idx + 1} / ${list.length}`; $('.pres-title', bar).textContent = label(list[idx]); $('i', pbar).style.width = ((idx + 1) / list.length * 100) + '%'; };
-  const start = () => { list = $$('main > section').filter(s => s.style.display !== 'none'); document.body.classList.add('presenting');
+  let lmSnap = null; const visSecs = () => $$('main > section').filter(s => s.style.display !== 'none' && !s.classList.contains('lm-hidden'));
+  const start = () => { lmSnap = window.__mfLmSnapshot ? window.__mfLmSnapshot() : null; list = visSecs(); document.body.classList.add('presenting');
     let at = list.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * .4); go(Math.max(0, at)); document.documentElement.requestFullscreen?.().catch(() => {}); };
-  const stop = () => { document.body.classList.remove('presenting'); list.forEach(s => s.classList.remove('pres-cur')); if (document.fullscreenElement) document.exitFullscreen?.(); list[idx]?.scrollIntoView(); };
+  const stop = () => { document.body.classList.remove('presenting', 'pres-details'); const db = bar.querySelector('[data-a="details"]'); db && db.setAttribute('aria-pressed', 'false'); list.forEach(s => s.classList.remove('pres-cur')); if (lmSnap && window.__mfLmRestore) { window.__mfLmRestore(lmSnap); lmSnap = null; } let back = list[idx]; while (back && (back.tagName !== 'SECTION' || back.classList.contains('lm-hidden') || back.style.display === 'none')) back = back.previousElementSibling; back && back.scrollIntoView(); if (document.fullscreenElement) document.exitFullscreen?.(); };
   const toggleNotes = () => { const on = document.body.classList.toggle('notes-off'); controls.hideAllNotes = on; };
   pbtn.addEventListener('click', start); $$('[data-start-present]').forEach(b => b.addEventListener('click', start));
-  bar.addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (a === 'next') go(idx + 1, 1); if (a === 'prev') go(idx - 1, -1); if (a === 'exit') stop(); if (a === 'notes') toggleNotes(); });
+  bar.addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (a === 'next') go(idx + 1, 1); if (a === 'prev') go(idx - 1, -1); if (a === 'exit') stop(); if (a === 'notes') toggleNotes(); if (a === 'details') { const on = !document.body.classList.contains('pres-details'); document.body.classList.toggle('pres-details', on); e.target.closest('button').setAttribute('aria-pressed', String(on)); window.__mfLmAll && window.__mfLmAll(on); const cur = list[idx]; list = visSecs(); idx = Math.max(0, list.indexOf(cur)); go(idx); } });
   addEventListener('keydown', e => { if (!document.body.classList.contains('presenting')) { if (e.key.toLowerCase() === 'p' && !/input|textarea/i.test(e.target.tagName) && !e.ctrlKey && !e.metaKey) start(); return; }
     if (['ArrowLeft', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(idx + 1, 1); } if (['ArrowRight', 'PageUp'].includes(e.key)) { e.preventDefault(); go(idx - 1, -1); }
     if (e.key === 'Escape') stop(); if (e.key.toLowerCase() === 'n') toggleNotes(); if (e.key === 'Home') go(0); if (e.key === 'End') go(list.length - 1); });
