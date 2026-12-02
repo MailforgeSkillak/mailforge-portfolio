@@ -422,7 +422,7 @@
     const ctl = window.__mfControlsCurrent || {};
     if (Array.isArray(ctl.detailsSections)) return new Set(ctl.detailsSections);
     try { const l = JSON.parse(localStorage.getItem(CTRL_KEY) || 'null'); if (l && Array.isArray(l.detailsSections)) return new Set(l.detailsSections); } catch (_) {}
-    return new Set($$('main > section[id]').map(s => s.id).filter(id => !CORE_DEFAULT.includes(id)));
+    return new Set($$('main > section[id]').map(s => s.id).filter(id => id !== 'pres-combo' && !CORE_DEFAULT.includes(id)));
   };
   const keyOf = secs => secs.map(s => s.id).join(',');
   const setGroup = (g, state) => {
@@ -460,7 +460,7 @@
       groups.push(g);
       setGroup(g, openGroups.has(g.key));
     };
-    $$('main > section[id]').forEach(s => { if (det.has(s.id)) run.push(s); else flush(); });
+    $$('main > section[id]').forEach(s => { if (s.id === 'pres-combo') return; if (det.has(s.id)) run.push(s); else flush(); });
     flush();
     window.__mfBuildDots && window.__mfBuildDots();
   };
