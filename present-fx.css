@@ -32,7 +32,7 @@
 
 /* ---------- slide transition (direction-aware, replaces slideIn) ---------- */
 body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,.75,.25,1) both}
-@keyframes pfxSlideIn{from{opacity:0;transform:translateX(var(--dir,-40px))}to{opacity:1;transform:none}}
+@keyframes pfxSlideIn{from{opacity:0;transform:translateX(var(--dir,40px))}to{opacity:1;transform:none}}
 
 /* ---------- between-slide envelope flight ---------- */
 .pfx-fly{position:fixed;left:0;top:0;z-index:120;width:46px;height:32px;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 18px rgba(8,18,44,.55))}
@@ -43,3 +43,8 @@ body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,
 .pfx-mini{position:fixed;z-index:120;width:26px;height:18px;pointer-events:none;border-radius:4px;background:linear-gradient(160deg,#457ef7,#1d4ed8);box-shadow:0 6px 16px rgba(8,18,44,.5);will-change:transform}
 .pfx-mini:before{content:"";position:absolute;left:0;right:0;top:0;height:56%;background:linear-gradient(180deg,#6b99f2,#2f6fe0);clip-path:polygon(0 0,100% 0,50% 100%)}
 .pfx-dot{position:fixed;z-index:120;width:7px;height:7px;border-radius:50%;pointer-events:none;will-change:transform}
+
+/* nav buttons: keep [next ->] physically on the right in RTL bars */
+[dir="rtl"] .pres-bar [data-grip]{order:-3}
+[dir="rtl"] .pres-bar [data-a="next"]{order:-2}
+[dir="rtl"] .pres-bar .pres-count{order:-1}
