@@ -226,7 +226,14 @@ function buildTextFields() {
     const keyLabel=document.createElement('span');keyLabel.textContent=key;
     const len=document.createElement('span');len.textContent=`${area.value.length} حرف`;
     area.addEventListener('input',()=>{localContent[key]=area.value;len.textContent=`${area.value.length} حرف`;$('#statText').textContent=Object.keys(localContent).filter(k=>localContent[k]!==textDefaults[k]).length;});
-    meta.append(keyLabel,len);card.append(label,area,meta);root.append(card);
+    const hist=[area.value];let ht=null;
+    const bu=document.createElement('button');bu.type='button';bu.className='btn btn-light';bu.textContent='↶ تراجع';bu.disabled=true;bu.style.cssText='padding:3px 10px;font-size:12px';
+    const bo=document.createElement('button');bo.type='button';bo.className='btn btn-light';bo.textContent='↺ الأصل';bo.style.cssText='padding:3px 10px;font-size:12px';
+    const sync=()=>{localContent[key]=area.value;len.textContent=`${area.value.length} حرف`;$('#statText').textContent=Object.keys(localContent).filter(k=>localContent[k]!==textDefaults[k]).length;bu.disabled=hist.length<2;};
+    area.addEventListener('input',()=>{clearTimeout(ht);ht=setTimeout(()=>{if(hist[hist.length-1]!==area.value){hist.push(area.value);if(hist.length>50)hist.shift();bu.disabled=hist.length<2;}},500);});
+    bu.addEventListener('click',()=>{clearTimeout(ht);if(hist[hist.length-1]!==area.value)hist.push(area.value);if(hist.length>1){hist.pop();area.value=hist[hist.length-1];sync();}});
+    bo.addEventListener('click',()=>{if(area.value!==defaultValue){hist.push(area.value);area.value=defaultValue;hist.push(defaultValue);sync();}});
+    meta.append(keyLabel,len,bu,bo);card.append(label,area,meta);root.append(card);
   });
 }
 $('#contentSearch').addEventListener('input',event=>{
