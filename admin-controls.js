@@ -116,8 +116,8 @@
         if (!sections.some(s => s.id === 'experience')) sections.unshift({ id: 'experience', title: 'شاهد رحلة الحملة خطوة بخطوة' });
       }
     } catch (_) {}
-    notes.push({ id: 'x01', text: 'بطاقات «من مواصفات المنتج» تعني معلومة من صاحب المنتج لم تُراجع داخل الواجهة.', sec: 'ما قد لا تعرفه عن MailForge' }, { id: 'x02', text: 'تقدير فقط. أسعار المنافسين من صفحاتهم العامة بتاريخ القراءة وقد تتغير.', sec: 'حاسبة السعة ومرجع الأسعار' });
-    ['highlights', 'demos', 'cost-reference'].forEach(id => { if (!sections.some(s => s.id === id)) sections.push({ id, title: { highlights: 'ما قد لا تعرفه عن MailForge', demos: 'عروض توضيحية متحركة', 'cost-reference': 'حاسبة السعة ومرجع الأسعار' }[id] }); });
+    notes.push({ id: 'x03', text: 'لقطة المكوّنات من المنصة الحقيقية بدون بيانات شخصية. أرقام المكوّنات (34 مكوّنًا و11 فئة) قُرئت من الصفحة بتاريخ 2 ديسمبر 2026.', sec: 'المكوّنات وصفحات المنصة' }, { id: 'x01', text: 'بطاقات «من مواصفات المنتج» تعني معلومة من صاحب المنتج لم تُراجع داخل الواجهة.', sec: 'ما قد لا تعرفه عن MailForge' }, { id: 'x02', text: 'تقدير فقط. أسعار المنافسين من صفحاتهم العامة بتاريخ القراءة وقد تتغير.', sec: 'حاسبة السعة ومرجع الأسعار' });
+    ['highlights', 'components', 'demos', 'cost-reference'].forEach(id => { if (!sections.some(s => s.id === id)) sections.push({ id, title: { highlights: 'ما قد لا تعرفه عن MailForge', components: 'المكوّنات وصفحات المنصة', demos: 'عروض توضيحية متحركة', 'cost-reference': 'حاسبة السعة ومرجع الأسعار' }[id] }); });
     ctl = { ...ctl, ...pub, ...read() }; render();
   })();
 })();
