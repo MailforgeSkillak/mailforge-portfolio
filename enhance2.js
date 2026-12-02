@@ -45,8 +45,8 @@
     <div class="calc-shell reveal">
       <div class="calc-in"><label for="calcVol"><b data-en="Emails per month">عدد الرسائل شهريًا</b><output id="calcOut">10,000</output></label>
         <input type="range" id="calcVol" min="1000" max="150000" step="1000" value="10000">
-        <div class="calc-cap"><span data-en="Mailboxes needed under MailForge's internal cap">صناديق البريد اللازمة وفق السقف الداخلي لـ MailForge</span><strong id="calcBoxes">1</strong></div>
-        <small data-en="Internal safety cap of 400 messages per mailbox per rolling 24 hours (30 days assumed). Gmail and Outlook enforce their own, often lower, limits.">السقف الداخلي 400 رسالة لكل صندوق خلال 24 ساعة (بافتراض 30 يومًا). وقد تفرض Gmail وOutlook حدودًا أقل.</small></div>
+        <div class="calc-cap"><span data-en="Sending days needed at the platform's visible cap">أيام الإرسال اللازمة وفق سقف المنصة الظاهر</span><strong id="calcBoxes">20</strong></div>
+        <small data-en="The platform's Sending page shows a cap of 500 messages per rolling 24 hours, shared between Gmail and Outlook. Days = messages / 500. Gmail and Outlook may enforce lower limits.">صفحة الإرسال في المنصة تعرض سقفًا قدره 500 رسالة خلال آخر 24 ساعة، مشتركًا بين Gmail وOutlook. الأيام = عدد الرسائل ÷ 500. وقد تفرض Gmail وOutlook حدودًا أقل.</small></div>
       <div class="calc-table"><div class="ct-h"><span data-en="Reference prices (USD)">أسعار مرجعية (دولار)</span><span data-en="Starting at">تبدأ من</span></div>
         <div><span>Mailchimp Standard · 500 contacts</span><b>$20 / mo</b></div>
         <div><span>Mailchimp Standard · 10,000 contacts</span><b>$350 / mo</b></div>
@@ -66,7 +66,7 @@
   $$('#highlights .reveal,#demos .reveal,#cost-reference .reveal').forEach(el => ro.observe(el));
 
   // ---------- calculator ----------
-  const vol = $('#calcVol'); const upd = () => { const v = +vol.value; $('#calcOut').textContent = v.toLocaleString('en-US'); $('#calcBoxes').textContent = Math.ceil(v / (400 * 30)); };
+  const vol = $('#calcVol'); const upd = () => { const v = +vol.value; $('#calcOut').textContent = v.toLocaleString('en-US'); $('#calcBoxes').textContent = Math.ceil(v / 500); };
   vol?.addEventListener('input', upd); upd();
 
   // ---------- demos ----------
@@ -174,4 +174,16 @@
   document.addEventListener('click', e => { const b = e.target.closest('.pres-bar button'); const a = b?.dataset.a; if ((a === 'next' && step(1)) || (a === 'prev' && step(-1))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   let tx = null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { capture: true, passive: true });
   addEventListener('touchend', e => { if (tx === null || !document.body.classList.contains('presenting')) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 70 && step(d < 0 ? 1 : -1)) { e.stopImmediatePropagation(); tx = null; } }, true);
+})();
+
+/* layer 4: platform pages coverage (Components etc.), verified read-only on the live platform */
+(() => {
+  const hl = document.querySelector('#highlights'); if (!hl || document.querySelector('#components')) return;
+  const s = document.createElement('section'); s.className = 'section components-section'; s.id = 'components'; s.dataset.presentTitle = 'المكوّنات وصفحات المنصة';
+  const card = (t, p) => `<article class="gem"><span class="gem-badge ver">تم التحقق على المنصة</span><h3>${t}</h3><p>${p}</p></article>`;
+  s.innerHTML = `<div class="section-head center"><span class="eyebrow">PLATFORM PAGES / COMPONENTS</span><h2>المكوّنات: صمّم الجزء مرة واحدة وأعد استخدامه</h2><p>صفحة «المكوّنات» في المنصة تحفظ الأجزاء المتكررة من الرسالة (الرأس والتذييل والزر والتوقيع) لتدرجها في أي قالب بضغطة واحدة.</p></div>
+  <div class="comp-wrap"><figure class="comp-shot"><img src="assets/components-shot.svg" alt="صفحة المكوّنات المشتركة في منصة MailForge" loading="lazy"><figcaption>لقطة حقيقية من صفحة /components في المنصة (بدون بيانات شخصية).</figcaption></figure>
+  <ul class="comp-list"><li><b>34 مكوّنًا جاهزًا</b> من فريق MailForge، مصنفة في 11 فئة: Branding وArabic وEvents وNewsletter وContent وMarketing وTransactional وActions وSignatures وCompliance وLayout.</li><li><b>6 أنواع:</b> رأس الرسالة، تذييل، بطاقة، زر، توقيع، ومكوّن مخصص.</li><li>أضف أي مكوّن جاهز إلى «مكوّناتي» ثم عدّله كما تريد، أو احفظ أي عنصر من المحرر كمكوّن.</li><li>المكوّنات المقفلة لا تُحذف ولا يتغير اسمها بالخطأ، ومكوّنات الفريق تظهر لكل أعضاء مساحة العمل.</li><li>عدّادات في أعلى الصفحة: المكوّنات، المشتركة مع الفريق، المقفلة، وإجمالي العناصر.</li></ul></div>
+  <div class="gem-grid comp-more">${card('هويات الإرسال', 'أنشئ أكثر من هوية (اسم مُرسِل واسم تجاري وشعار) على نفس حساب Gmail المربوط، واختر الهوية عند إنشاء كل رسالة. تغيير الاسم لا يضمن الوصول إلى Inbox.')}${card('الوسائط', 'صور وملفات PDF أقل من 15 ميجابايت مع نسخة PNG شفافة اختيارية. رفع الفيديو غير متاح حاليًا.')}${card('نسخة احتياطية للمستلمين', 'جهات الاتصال محفوظة على الجهاز، وتوجد نسخة احتياطية واستعادة لنقلها إلى جهاز آخر، مع تصدير CSV.')}${card('اختبار A/B للعناوين', 'نصف المجموعة يستلم العنوان A والنصف الآخر B، ثم تقارن الفتح والنقرات. وتنقل نماذج الاشتراك المشتركين إلى سلاسل ترحيب حتى 10 رسائل.')}</div><p class="mf-note reveal" data-note="x03" data-en="The Components screenshot is from the real platform, with no personal data. Figures (34 components, 11 categories) were read from the page on December 2, 2026.">لقطة المكوّنات من المنصة الحقيقية بدون بيانات شخصية. أرقام المكوّنات (34 مكوّنًا و11 فئة) قُرئت من الصفحة بتاريخ 2 ديسمبر 2026.</p>`;
+  hl.after(s);
 })();
