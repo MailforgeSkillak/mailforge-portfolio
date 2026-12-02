@@ -116,6 +116,8 @@
         if (!sections.some(s => s.id === 'experience')) sections.unshift({ id: 'experience', title: 'شاهد رحلة الحملة خطوة بخطوة' });
       }
     } catch (_) {}
+    notes.push({ id: 'x01', text: 'بطاقات «من مواصفات المنتج» تعني معلومة من صاحب المنتج لم تُراجع داخل الواجهة.', sec: 'ما قد لا تعرفه عن MailForge' }, { id: 'x02', text: 'تقدير فقط. أسعار المنافسين من صفحاتهم العامة بتاريخ القراءة وقد تتغير.', sec: 'حاسبة السعة ومرجع الأسعار' });
+    ['highlights', 'demos', 'cost-reference'].forEach(id => { if (!sections.some(s => s.id === id)) sections.push({ id, title: { highlights: 'ما قد لا تعرفه عن MailForge', demos: 'عروض توضيحية متحركة', 'cost-reference': 'حاسبة السعة ومرجع الأسعار' }[id] }); });
     ctl = { ...ctl, ...pub, ...read() }; render();
   })();
 })();
