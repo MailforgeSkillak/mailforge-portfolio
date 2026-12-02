@@ -96,3 +96,4 @@ body.presenting main>section.pres-cur[data-fit]{scrollbar-width:thin}
 .calc-table .ct-best{border:1px solid rgba(0,188,125,.5);background:rgba(0,188,125,.1)!important}
 .calc-table .ct-packs{display:grid;gap:6px;background:none;padding:0;margin-top:8px}.calc-table .ct-packs>div{display:flex}.calc-table .ct-packs>b{color:#fff;font-size:12px;direction:inherit;font-family:inherit}
 .calc-table .ct-fx{display:block;margin:6px 2px 0;font-size:11px;color:var(--muted);line-height:1.8}.calc-table .ct-fx a{color:#9cc0ff}
+.calc-table .vf{color:#34d399}
