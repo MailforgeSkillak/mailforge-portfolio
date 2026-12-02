@@ -86,9 +86,9 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
     if (i === 0) runImport(); if (i === 2) runCheck(); };
   steps.forEach((s, i) => s.addEventListener('click', () => show(i)));
   $$('[data-run]').forEach(b => b.addEventListener('click', () => b.dataset.run === 'import' ? runImport() : runCheck()));
-  const tpls = { welcome: ['أهلاً بك في عائلتنا', 'رسالة ترحيب قصيرة تعرّف بخدماتك وتدعو القارئ لخطوته الأولى.', 'ابدأ الآن', 'linear-gradient(135deg,#2563eb,#22d3ee)', '#2563eb'],
-    offer: ['عرض لفترة محدودة', 'عرض واضح بموعد انتهاء ودعوة مباشرة للإجراء.', 'استفد من العرض', 'linear-gradient(135deg,#f97316,#8b5cf6)', '#f97316'],
-    news: ['نشرة هذا الشهر', 'ملخص لأهم الأخبار والمقالات في رسالة واحدة منظمة.', 'اقرأ المزيد', 'linear-gradient(135deg,#10b981,#2563eb)', '#10b981'] };
+  const tpls = { welcome: ['أهلاً بك في عائلتنا', 'رسالة ترحيب قصيرة تعرّف بخدماتك وتدعو القارئ لخطوته الأولى.', 'ابدأ الآن', 'linear-gradient(135deg,#2563eb,#00a6f4)', '#2563eb'],
+    offer: ['عرض لفترة محدودة', 'عرض واضح بموعد انتهاء ودعوة مباشرة للإجراء.', 'استفد من العرض', 'linear-gradient(135deg,#fe9a00,#457ef7)', '#fe9a00'],
+    news: ['نشرة هذا الشهر', 'ملخص لأهم الأخبار والمقالات في رسالة واحدة منظمة.', 'اقرأ المزيد', 'linear-gradient(135deg,#00bc7d,#2563eb)', '#00bc7d'] };
   $$('.xp-tpl').forEach(t => t.addEventListener('click', () => { $$('.xp-tpl').forEach(x => x.classList.toggle('active', x === t)); const d = tpls[t.dataset.tpl];
     $('#xpMailTitle').textContent = d[0]; $('#xpMailBody').textContent = d[1]; $('#xpMailBtn').textContent = d[2]; $('#xpMailBar').style.background = d[3]; $('#xpMailBtn').style.background = d[4]; }));
   const tr = $('#xpTime'); tr?.addEventListener('input', () => { const v = +tr.value; $('#xpTimeVal').textContent = String(v > 12 ? v - 12 : v).padStart(2, '0') + ':00'; $('#xpTimeVal').nextElementSibling.textContent = v >= 12 ? 'مساءً' : 'صباحًا'; });
