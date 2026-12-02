@@ -97,12 +97,24 @@
   };
   const upd = () => { const v = +vol.value; $('#calcOut').textContent = v.toLocaleString('en-US'); $('#calcBoxes').textContent = Math.ceil(v / (+P().cap || 400)); render(); };
   window.__mfRenderPrices = () => { ctl = { ...rdCtl() }; upd(); };
-  (async () => { try { const r = await fetch('portfolio-content.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); ctl = { ...(j.controls || {}) }; } } catch (_) {} ctl = { ...ctl, ...rdCtl() }; upd(); window.__mfApplyColors && window.__mfApplyColors(ctl.colors); })();
+  (async () => { try { const r = await fetch('portfolio-content.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); ctl = { ...(j.controls || {}) }; } } catch (_) {} ctl = { ...ctl, ...rdCtl() }; upd(); try { window.__mfApplyColors && window.__mfApplyColors(ctl.colors); } catch (e) { console.error(e); } })();
   vol?.addEventListener('input', upd); upd();
   new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   // ---------- colors (admin-controlled CSS variables) ----------
   const CMAP = { primary: ['--blue'], secondary: ['--blue-2', '--violet'], accent: ['--cyan'], success: ['--green'], warning: ['--orange'], bg: ['--bg'], panel: ['--panel'], panel2: ['--panel-2'], text: ['--text'], muted: ['--muted'] };
-  window.__mfApplyColors = c => { const r = document.documentElement.style; Object.entries(CMAP).forEach(([k, vars]) => vars.forEach(v => { if (c && /^#[0-9a-f]{6}$/i.test(c[k] || '')) r.setProperty(v, c[k], 'important'); else r.removeProperty(v); })); if (c && c.secondary && c.accent) r.setProperty('--grad', `linear-gradient(120deg,${c.secondary},${c.accent})`, 'important'); else r.removeProperty('--grad'); };
+  const OLD = { primary: ['#2563eb', '#3b82f6'], secondary: ['#457ef7', '#3987ff'], accent: ['#00a6f4', '#38bdf8'], success: ['#00bc7d'], warning: ['#fe9a00', '#fb923c'], bg: ['#0d1321', '#0c1527'], panel: ['#181f2f', '#111e38'], panel2: ['#1f293a', '#162648'] };
+  const h2r = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const origC = new WeakMap();
+  const buildRe = c => { const hex = {}, rgb = {}; Object.entries(OLD).forEach(([k, arr]) => { if (!/^#[0-9a-f]{6}$/i.test((c || {})[k] || '')) return; arr.forEach(o => { hex[o] = c[k]; rgb[h2r(o).join(',')] = h2r(c[k]).join(','); }); }); return { hex, rgb }; };
+  const remap = (v, m) => v.replace(/#[0-9a-f]{6}\b/gi, x => m.hex[x.toLowerCase()] || x).replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/gi, (x, r, g, b) => { const t = m.rgb[`${r},${g},${b}`]; return t ? x.replace(/\(.*/, '(' + t.replace(/,/g, ', ')) : x; });
+  const walk = (rules, fn) => { for (const r of rules) { if (r.style) fn(r); if (r.cssRules) walk(r.cssRules, fn); } };
+  window.__mfApplyColors = c => {
+    const r = document.documentElement.style; Object.entries(CMAP).forEach(([k, vars]) => vars.forEach(v => { if (c && /^#[0-9a-f]{6}$/i.test(c[k] || '')) r.setProperty(v, c[k], 'important'); else r.removeProperty(v); })); if (c && c.secondary && c.accent) r.setProperty('--grad', `linear-gradient(120deg,${c.secondary},${c.accent})`, 'important'); else r.removeProperty('--grad');
+    const m = buildRe(c), on = Object.keys(m.hex).length > 0;
+    [...document.styleSheets].forEach(sh => { let rules; try { rules = sh.cssRules; } catch (_) { return; } if (!rules) return; walk(rules, rule => { const st = rule.style; let o = origC.get(rule); for (let i = 0; i < st.length; i++) { const p = st[i]; const val = st.getPropertyValue(p); if (!/#[0-9a-f]{6}|rgba?\(/i.test(val) && !(o && o[p])) continue; if (!o) { o = {}; origC.set(rule, o); } if (o[p] === undefined) o[p] = val; const nv = on ? remap(o[p], m) : o[p]; if (nv !== val) st.setProperty(p, nv, st.getPropertyPriority(p)); } }); });
+    document.querySelectorAll('[style*="#"]').forEach(el => { if (el.closest('.brand-kit')) return; const o0 = el.dataset.mfOrig || (el.dataset.mfOrig = el.getAttribute('style')); el.setAttribute('style', on ? remap(o0, m) : o0); });
+    document.querySelectorAll('svg [stroke^="#"],svg [fill^="#"],svg stop[stop-color]').forEach(el => ['stroke', 'fill', 'stop-color'].forEach(a => { const v = el.getAttribute(a); if (!v) return; const k = 'mfO' + a; const o0 = el.dataset[k] || (el.dataset[k] = v); el.setAttribute(a, on ? remap(o0, m) : o0); }));
+  };
 
   // ---------- demos ----------
   const sleep = ms => new Promise(r => setTimeout(r, ms));
