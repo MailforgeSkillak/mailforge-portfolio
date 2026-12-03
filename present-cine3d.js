@@ -6,8 +6,8 @@
    platform/site copy only, hedged scheduling wording kept.
    Polish (3 Dec 2026): env-map reflections, portal light beams, letterbox +
    grain + chromatic aberration, handheld sway, cut pulses, synthesized WebAudio
-   score (on by default, resumes on first gesture), skip/build controls lifted
-   above the letterbox, adaptive resolution. */
+   score (on by default, resumes on first gesture), full-bleed frame (no
+   letterbox), adaptive resolution. */
 (function () {
   'use strict';
   const FILM_MS = 30000;
@@ -322,19 +322,7 @@
     vig.style.cssText = 'position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(4,7,14,.55) 100%)';
     host.append(vig);
 
-    // cinematic letterbox bars, film grain, progress line, sound toggle
-    const mkBar = top => { const b = document.createElement('div'); b.style.cssText = 'position:absolute;left:0;right:0;' + (top ? 'top' : 'bottom') + ':0;height:0;background:#000;z-index:3;transition:height .9s cubic-bezier(.7,0,.3,1);pointer-events:none'; host.append(b); return b; };
-    const lbT = mkBar(true), lbB = mkBar(false);
-    requestAnimationFrame(() => { const bh = (mobile ? 7 : 9) + 'vh'; lbT.style.height = bh; lbB.style.height = bh; });
-    // the letterbox bars would cover the cover's own skip pill and build tag - lift them above the bars
-    const skipEl = document.querySelector('.pfx-cv-skip'), buildEl = document.querySelector('.pfx-cv-build');
-    const liftOld = [];
-    [skipEl, buildEl].forEach(el => {
-      if (!el) return;
-      liftOld.push([el, el.style.zIndex, el.style.bottom]);
-      el.style.zIndex = '7';
-      el.style.bottom = 'calc(' + (mobile ? 7 : 9) + 'vh + ' + (el === skipEl ? '12px' : '60px') + ')';
-    });
+    // full-bleed film (no letterbox bars - user request 3 Dec): grain, progress line, sound toggle
     const [nc, nx] = texCanvas(96, 96);
     const ndat = nx.createImageData(96, 96);
     for (let i = 0; i < ndat.data.length; i += 4) { const v = 118 + Math.random() * 40; ndat.data[i] = ndat.data[i + 1] = ndat.data[i + 2] = v; ndat.data[i + 3] = 255; }
@@ -516,7 +504,6 @@
         if (ts > 24.4) master.gain.setTargetAtTime(0, nowA, 1.2);
       }
       } catch (e) { sndBtn.dataset.err = String(e && e.message || e).slice(0, 80); }
-      if (ts > 23.2 && lbT.style.height !== '0px') { lbT.style.height = '0px'; lbB.style.height = '0px'; }
 
       // stars + sparks drift
       stars.rotation.z = t * .004;
@@ -684,8 +671,7 @@
       stopped = true;
       cancelAnimationFrame(raf);
       removeEventListener('resize', resize);
-      cap.remove(); vig.remove(); lbT.remove(); lbB.remove(); grain.remove(); prog.remove(); sndBtn.remove();
-      liftOld.forEach(([el, z, b]) => { el.style.zIndex = z; el.style.bottom = b; });
+      cap.remove(); vig.remove(); grain.remove(); prog.remove(); sndBtn.remove();
       removeEventListener('pointerdown', resumeAudio);
       removeEventListener('keydown', resumeAudio);
       try { if (ac) ac.close().catch(() => {}); } catch (_) {}
