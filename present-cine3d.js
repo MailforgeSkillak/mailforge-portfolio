@@ -350,13 +350,7 @@
     // browsers block autoplay audio before a gesture, so the context resumes on
     // first click/tap/key (the reduced-motion play button is itself a gesture).
     let ac = null, master = null, soundOn = true;
-    let padNext = 0, arpNext = 0, arpStep = 0, pulseNext = 0, scoreState = '';
-    const CHORDS = {
-      dark:    { f: [55, 82.4, 110, 164.8], lp: 260 },        // A1 E2 A2 E3 - sparse, low
-      lift:    { f: [65.4, 98, 130.8, 196], lp: 900 },        // C2 G2 C3 G3 - the door opens
-      drive:   { f: [65.4, 98, 130.8, 196], lp: 700 },        // same root, confident
-      resolve: { f: [65.4, 98, 130.8, 220, 293.7], lp: 1400 } // C add9 warmth for the brand
-    };
+    let arpNext = 0, arpStep = 0, scoreState = '', envA = false, envB = false;
     const ensureAudio = () => {
       if ((ac && ac.state !== 'closed') || !soundOn) return;
       ac = null; scoreState = '';
@@ -366,24 +360,11 @@
         master.gain.linearRampToValueAtTime(.8, ac.currentTime + 1.5);
       } catch (_) { ac = null; }
     };
-    const setScore = name => {
-      if (!ac || scoreState === name || !CHORDS[name]) return;
-      scoreState = name;
-    };
-    // soft pad NOTE (not a drone): a gentle sine + a quiet triangle octave with a
-    // slow swell and full release, re-struck every couple of seconds. No
-    // oscillator ever runs continuously, so there is no hum or buzz.
-    const padNote = (freq, when, vol, dur) => {
-      [['sine', freq, vol], ['triangle', freq * 2, vol * .3]].forEach(pair => {
-        const o = ac.createOscillator(); o.type = pair[0]; o.frequency.value = pair[1];
-        const g = ac.createGain();
-        g.gain.setValueAtTime(.0001, when);
-        g.gain.linearRampToValueAtTime(pair[2], when + .45);
-        g.gain.setValueAtTime(pair[2], when + dur - 1);
-        g.gain.exponentialRampToValueAtTime(.0001, when + dur);
-        o.connect(g); g.connect(master); o.start(when); o.stop(when + dur + .05);
-      });
-    };
+    // Audio policy (user, 3 Dec 2026): exactly TWO sounds in the intro:
+    //   1. the soft click/pluck tone (the gentle arp below), and
+    //   2. the message arrive+open gesture (envOpen) at the mailbox moment.
+    // No pads, no bells, no rhythm, no noise. Every oscillator is short and
+    // decays to silence; nothing ever runs continuously.
     const pluck = (freq, when, vol) => {
       const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
       const g = ac.createGain();
@@ -391,24 +372,20 @@
       g.gain.exponentialRampToValueAtTime(.0001, when + .38);
       o.connect(g); g.connect(master); o.start(when); o.stop(when + .45);
     };
-    const thump = when => {
+    // the message arrives (soft sine rise) and opens (soft triangle tick)
+    const envOpen = when => {
       const o = ac.createOscillator(); o.type = 'sine';
-      o.frequency.setValueAtTime(120, when); o.frequency.exponentialRampToValueAtTime(48, when + .12);
+      o.frequency.setValueAtTime(300, when); o.frequency.exponentialRampToValueAtTime(540, when + .14);
       const g = ac.createGain();
-      g.gain.setValueAtTime(.0001, when); g.gain.exponentialRampToValueAtTime(.14, when + .012);
-      g.gain.exponentialRampToValueAtTime(.0001, when + .3);
-      o.connect(g); g.connect(master); o.start(when); o.stop(when + .35);
-    };
-    const chime = () => {
-      if (!ac || !soundOn) return;
-      const now = ac.currentTime;
-      [523.25, 784, 1046.5].forEach((f, i) => {
-        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
-        const g = ac.createGain();
-        g.gain.setValueAtTime(.0001, now + i * .09); g.gain.exponentialRampToValueAtTime(.06, now + i * .09 + .02);
-        g.gain.exponentialRampToValueAtTime(.0001, now + i * .09 + 1.4);
-        o.connect(g); g.connect(master); o.start(now + i * .09); o.stop(now + i * .09 + 1.5);
-      });
+      g.gain.setValueAtTime(.0001, when); g.gain.exponentialRampToValueAtTime(.07, when + .03);
+      g.gain.exponentialRampToValueAtTime(.0001, when + .5);
+      o.connect(g); g.connect(master); o.start(when); o.stop(when + .55);
+      const w2 = when + .18;
+      const o2 = ac.createOscillator(); o2.type = 'triangle'; o2.frequency.value = 660;
+      const g2 = ac.createGain();
+      g2.gain.setValueAtTime(.0001, w2); g2.gain.exponentialRampToValueAtTime(.05, w2 + .015);
+      g2.gain.exponentialRampToValueAtTime(.0001, w2 + .3);
+      o2.connect(g2); g2.connect(master); o2.start(w2); o2.stop(w2 + .35);
     };
     sndBtn.addEventListener('click', () => {
       soundOn = !soundOn;
@@ -483,25 +460,22 @@
         ftAcc = 0; ftN = 0; govT = nowMs;
       }
 
-      // scene-cut pulse (bloom kick; a chime on the two big beats - no noise layers anywhere)
-      if (cutI < CUTS.length && ts >= CUTS[cutI]) { const cut = CUTS[cutI++]; pulse = .3; if (cut === 9 || cut === 22) chime(); }
+      // scene-cut pulse (visual bloom kick only)
+      if (cutI < CUTS.length && ts >= CUTS[cutI]) { const cut = CUTS[cutI++]; pulse = .3; }
       pulse = Math.max(0, pulse - dtF * .0011);
       if ((frameN++ & 3) === 0) grain.style.backgroundPosition = ((Math.random() * 96) | 0) + 'px ' + ((Math.random() * 96) | 0) + 'px';
       prog.style.width = (ts / 30 * 100).toFixed(2) + '%';
 
-      // the score follows the story: dark -> lift -> drive -> resolve, outro fade
+      // two sounds only: the soft pluck arp, and the arrive+open gesture
       try {
       if (ac && soundOn) {
-        setScore(ts < 6 ? 'dark' : ts < 9 ? 'lift' : ts < 22 ? 'drive' : 'resolve');
+        scoreState = ts < 6 ? 'dark' : ts < 9 ? 'lift' : ts < 22 ? 'drive' : 'resolve';
         const nowA = ac.currentTime;
-        {
-          const c = CHORDS[scoreState] || CHORDS.dark;
-          while (padNext < nowA + .4) { if (padNext > nowA - .05) { const w = Math.max(padNext, nowA); padNote(c.f[0], w, .045, 2.7); padNote(c.f[2] || c.f[0] * 2, w + .07, .026, 2.7); } padNext = Math.max(padNext, nowA) + 2.35; }
-        }
+        if (!envA && ts >= 6.8) { envA = true; envOpen(nowA); }   // the envelope comes through the portal
+        if (!envB && ts >= 24.6) { envB = true; envOpen(nowA); }  // the message opens into the brand finale
         if (scoreState === 'drive' || scoreState === 'resolve') {
           const PENT = [1, 1.189, 1.335, 1.498, 1.782, 2, 2.378];
           while (arpNext < nowA + .35) { if (arpNext > nowA - .05) pluck(261.6 * PENT[arpStep % PENT.length], Math.max(arpNext, nowA), .045); arpStep++; arpNext = Math.max(arpNext, nowA) + .3; }
-          while (pulseNext < nowA + .35) { if (pulseNext > nowA - .05) thump(Math.max(pulseNext, nowA)); pulseNext = Math.max(pulseNext, nowA) + .6; }
         }
         if (ts > 24.4) master.gain.setTargetAtTime(0, nowA, 1.2);
       }
