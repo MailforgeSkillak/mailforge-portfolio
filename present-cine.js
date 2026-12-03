@@ -127,6 +127,34 @@
     // workflow envelopes (scene 6)
     const wfPath = [[.16, .68], [.38, .68], [.60, .68], [.84, .68]];
 
+    // scene captions: verified platform details only (3 Dec 2026)
+    const EN = document.documentElement.lang === 'en';
+    const ARFONT = '"IBM Plex Sans Arabic", Cairo, Arial, sans-serif';
+    const CAPS = [
+      [.6, 2.8, 'من بريدك أنت — Gmail وOutlook', 'From your own mailbox - Gmail & Outlook'],
+      [3.2, 5.8, 'ربط رسمي عبر OAuth، بلا كلمة مرور بريدك داخل المنصة', 'Official OAuth connection - your mailbox password never enters MailForge'],
+      [13.2, 15.8, 'محرر مرئي، ومتغيرات لكل مستلم، وفحص للرسالة قبل الإرسال', 'Visual editor, per-recipient variables, and a pre-send message check'],
+      [16.2, 18.8, 'استيراد من CSV وExcel وGoogle Sheets دون تكرار', 'Import from CSV, Excel and Google Sheets, deduplicated'],
+      [19.2, 21.8, 'الرسائل المجدولة تُرسل من الخادم حتى لو أُغلقت المنصة', 'Scheduled messages send from the server even with the platform closed']
+    ];
+    const caption = ts => {
+      const m = CAPS.find(x => ts >= x[0] && ts <= x[1]);
+      if (!m) return;
+      const s = EN ? m[3] : m[2];
+      const a = Math.min(1, (ts - m[0]) / .4, (m[1] - ts) / .4);
+      if (a <= 0) return;
+      const size = mobile ? 12 : 14;
+      ctx.save(); ctx.globalAlpha = a * .96;
+      ctx.font = '600 ' + size + 'px ' + ARFONT;
+      const w = ctx.measureText(s).width + 34;
+      const y = H - (mobile ? 86 : 54);
+      ctx.fillStyle = 'rgba(10,15,29,.72)'; rr(ctx, CX() - w / 2, y - 15, w, 30, 15); ctx.fill();
+      ctx.strokeStyle = 'rgba(34,211,238,.35)'; ctx.lineWidth = 1; rr(ctx, CX() - w / 2, y - 15, w, 30, 15); ctx.stroke();
+      ctx.fillStyle = '#dcebff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(s, CX(), y + 1);
+      ctx.restore();
+    };
+
     let finFired = false, endFired = false;
     const t0 = performance.now();
 
@@ -175,20 +203,20 @@
 
     /* module panels (scene 4) */
     const MODS = [
-      ['CREATE', 'إنشاء', C.blue, (c, x, y, s) => { // pen
+      ['CREATE', 'إنشاء', C.blue, ['146+ قالبًا عربيًا وإنجليزيًا', '146+ Arabic & English templates'], (c, x, y, s) => { // pen
         c.save(); c.translate(x, y); c.rotate(-.7);
         c.fillStyle = C.cyan; rr(c, -s * .08, -s * .42, s * .16, s * .6, s * .05); c.fill();
         c.fillStyle = C.white; c.beginPath(); c.moveTo(-s * .08, s * .18); c.lineTo(0, s * .44); c.lineTo(s * .08, s * .18); c.closePath(); c.fill();
         c.restore();
       }],
-      ['MANAGE', 'إدارة', C.emerald, (c, x, y, s) => { // people
+      ['MANAGE', 'إدارة', C.emerald, ['جهات اتصال ومجموعات بلا تكرار', 'Contacts & groups, deduplicated'], (c, x, y, s) => { // people
         c.save(); c.translate(x, y); c.fillStyle = C.emerald;
         for (const [dx, dy, r] of [[0, -.16, .16], [-.26, .14, .13], [.26, .14, .13]]) {
           c.beginPath(); c.arc(dx * s, dy * s, r * s, 0, 7); c.fill();
         }
         c.restore();
       }],
-      ['AUTOMATE', 'أتمتة', C.orange, (c, x, y, s) => { // cycle arrows
+      ['AUTOMATE', 'أتمتة', C.orange, ['جدولة سحابية كل 5 دقائق', 'Cloud scheduling every 5 minutes'], (c, x, y, s) => { // cycle arrows
         c.save(); c.translate(x, y); c.strokeStyle = C.orange; c.lineWidth = s * .1; c.lineCap = 'round';
         c.beginPath(); c.arc(0, 0, s * .3, -.4, 2.2); c.stroke();
         c.beginPath(); c.arc(0, 0, s * .3, 2.7, 5.4); c.stroke();
@@ -199,7 +227,7 @@
         }
         c.restore();
       }],
-      ['ANALYZE', 'تحليل', C.cyan, (c, x, y, s) => { // bars
+      ['ANALYZE', 'تحليل', C.cyan, ['نتائج كل حملة وتصدير CSV', 'Per-campaign results & CSV export'], (c, x, y, s) => { // bars
         c.save(); c.translate(x, y); c.fillStyle = C.cyan;
         for (let i = 0; i < 3; i++) {
           const h = s * (.3 + i * .18);
@@ -319,9 +347,10 @@
           const mw = mobile ? 104 : 148, mh = mobile ? 76 : 96;
           glassPanel(ctx, mx, my, mw, mh, mk);
           ctx.save(); ctx.globalAlpha = mk;
-          m[3](ctx, mx, my - mh * .16, mobile ? 26 : 34);
+          m[4](ctx, mx, my - mh * .16, mobile ? 26 : 34);
           txt(ctx, m[0], mx, my + mh * .22, mobile ? 11 : 13, C.white, 1, 800, 'Arial');
           txt(ctx, m[1], mx, my + mh * .42, mobile ? 10 : 11.5, '#9cc0ff', 1, 600);
+          txt(ctx, EN ? m[3][1] : m[3][0], mx, my + mh / 2 + (mobile ? 11 : 14), mobile ? 9.5 : 10.5, '#7ee7f5', mk, 600, ARFONT);
           ctx.restore();
         });
       } else if (ts < 16) {                             /* SCENE 5 — design studio */
@@ -466,6 +495,7 @@
         canvas.style.opacity = clamp(1 - (ts - 23.6) / 1.6, 0, 1);
       }
 
+      caption(ts);
       if (ts > 24.4 && !finFired) { finFired = true; onFin && onFin(); }
       if (t < FILM_MS) raf = requestAnimationFrame(frame);
       else { canvas.style.opacity = 0; if (!endFired) { endFired = true; onEnd && onEnd(); } }
