@@ -1,7 +1,12 @@
 /* MailForge — cinematic 3D intro (Three.js/WebGL).
    Same timeline, captions and contract as the 2D film (present-cine.js):
    __mfCine3D.play(canvas, onFin, onEnd) -> stop function (null on WebGL failure).
-   Captions: verified platform details only, hedged scheduling wording (3 Dec 2026). */
+   Story: the problem (scattered tools, guesswork) -> the solution (one system
+   through your own mailbox) -> the real features. Captions are verified
+   platform/site copy only, hedged scheduling wording kept.
+   Polish (3 Dec 2026): env-map reflections, portal light beams, letterbox +
+   grain + chromatic aberration, handheld sway, cut pulses, optional WebAudio
+   sound (off by default), adaptive resolution. */
 (function () {
   'use strict';
   const FILM_MS = 30000;
@@ -110,17 +115,19 @@
     if (!available()) return null;
     const EN = document.documentElement.lang === 'en';
     const mobile = innerWidth < 640;
+    const hx = mobile ? .5 : 1;   // portrait: compress wide layouts horizontally
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
     } catch (_) { return null; }
-    const DPR = Math.min(devicePixelRatio || 1, mobile ? 1.6 : 2);
-    renderer.setPixelRatio(DPR);
+    const dprSteps = [Math.min(devicePixelRatio || 1, mobile ? 1.6 : 2), 1.4, 1.15, 1];
+    let dprI = 0, curDpr = dprSteps[0];
+    renderer.setPixelRatio(curDpr);
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x070b14);
     scene.fog = new THREE.FogExp2(0x070b14, .028);
-    const cam = new THREE.PerspectiveCamera(55, 1, .1, 200);
+    const cam = new THREE.PerspectiveCamera(mobile ? 66 : 55, 1, .1, 200);
     cam.position.set(0, 0, 24);
 
     scene.add(new THREE.AmbientLight(0x334466, .9));
@@ -157,6 +164,24 @@
     const sparks = new THREE.Points(spGeo, new THREE.PointsMaterial({ size: .22, vertexColors: true, transparent: true, opacity: .8, blending: THREE.AdditiveBlending }));
     scene.add(sparks);
 
+    // procedural environment map - glossy materials get real light to reflect
+    try {
+      const [ec, ex] = texCanvas(256, 128);
+      const ebg = ex.createLinearGradient(0, 0, 0, 128);
+      ebg.addColorStop(0, '#0b1430'); ebg.addColorStop(.5, '#0e1a3f'); ebg.addColorStop(.82, '#16296b'); ebg.addColorStop(1, '#05080f');
+      ex.fillStyle = ebg; ex.fillRect(0, 0, 256, 128);
+      const blob = (cx, cy, r, col) => { const g = ex.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); ex.fillStyle = g; ex.beginPath(); ex.arc(cx, cy, r, 0, 7); ex.fill(); };
+      blob(46, 40, 46, 'rgba(34,211,238,.85)');
+      blob(214, 52, 40, 'rgba(249,115,22,.7)');
+      blob(128, 20, 34, 'rgba(255,255,255,.5)');
+      blob(128, 116, 60, 'rgba(37,99,235,.5)');
+      const envTex = new THREE.CanvasTexture(ec);
+      envTex.mapping = THREE.EquirectangularReflectionMapping;
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromEquirectangular(envTex).texture;
+      pmrem.dispose(); envTex.dispose();
+    } catch (_) {}
+
     // scene objects
     const gmail = new THREE.Mesh(new THREE.BoxGeometry(6.4, 4.5, .3),
       new THREE.MeshPhysicalMaterial({ map: gmailTex(), metalness: .05, roughness: .45, clearcoat: .5, clearcoatRoughness: .3 }));
@@ -170,7 +195,14 @@
       new THREE.MeshBasicMaterial({ color: 0xf97316 }));
     const disc = new THREE.Mesh(new THREE.CircleGeometry(4.6, 48),
       new THREE.MeshBasicMaterial({ color: 0x123, transparent: true, opacity: .55, side: THREE.DoubleSide }));
-    portal.add(ring, ring2, disc);
+    // volumetric light beams flooding out of the portal (apex at the ring, widening toward camera)
+    const beam = new THREE.Mesh(new THREE.ConeGeometry(5, 15, 32, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0x2f8fe8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
+    beam.rotation.x = -Math.PI / 2; beam.position.z = 7.5;
+    const beam2 = new THREE.Mesh(new THREE.ConeGeometry(2.6, 13, 24, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
+    beam2.rotation.x = -Math.PI / 2; beam2.position.z = 6.5;
+    portal.add(ring, ring2, disc, beam, beam2);
 
     const glassUI = new THREE.Group();
     const glass = new THREE.Mesh(new THREE.BoxGeometry(11, 6.8, .3),
@@ -183,6 +215,17 @@
     }
     const okBtn = new THREE.Mesh(new THREE.BoxGeometry(2.6, .8, .12), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
     okBtn.position.set(-2.6, -2.3, .25); glassUI.add(okBtn);
+
+    // problem scenes: scattered-tool cards (muted, tumbling)
+    const PROB = [
+      ['WRITE', 'تكتب الرسالة هنا', '#64748B'],
+      ['DESIGN', 'والتصميم في مكان آخر', '#7C6A5A'],
+      ['CONTACTS', 'والعملاء في جدول', '#5A6B7C'],
+      ['RESULTS?', 'وأين النتائج؟', '#8A5A5A']
+    ];
+    const probCards = PROB.map(p => new THREE.Mesh(new THREE.BoxGeometry(5.6, 3.3, .2),
+      new THREE.MeshPhysicalMaterial({ map: moduleTex(p[0], p[1], '', p[2]), metalness: .1, roughness: .55, clearcoat: .4, transparent: true, emissive: new THREE.Color(p[2]), emissiveIntensity: 0 })));
+    const probPos = [[-10, 4.5, -8], [10, 3.5, -10], [-8, -5, -9], [9, -4.5, -7]].map(p => [p[0] * hx, p[1], p[2]]);
 
     const MODS = [
       ['CREATE', 'إنشاء', '146+ قالبًا عربيًا وإنجليزيًا', '146+ Arabic & English templates', '#2563EB'],
@@ -201,7 +244,7 @@
     });
 
     const chip1 = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.2, .14), new THREE.MeshBasicMaterial({ map: chipTex('{{الاسم}}', '#22D3EE') }));
-    const chip2 = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.2, .14), new THREE.MeshBasicMaterial({ map: chipTex(EN ? 'Check before sending: 96/100' : 'فحص قبل الإرسال: 96/100', '#10B981') }));
+    const chip2 = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.2, .14), new THREE.MeshBasicMaterial({ map: chipTex(EN ? 'Pre-send check ✓' : 'فحص قبل الإرسال ✓', '#10B981') }));
 
     // contact clusters
     const clusters = new THREE.Group();
@@ -216,7 +259,7 @@
         dummy.position.set((Math.random() - .5) * 4.4, (Math.random() - .5) * 3.4, (Math.random() - .5) * 2.4);
         dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix);
       }
-      inst.position.set((c - 1) * 12, c === 1 ? 4.4 : -3.6, -2 - c * 2);
+      inst.position.set((c - 1) * 12 * hx, c === 1 ? 4.4 : -3.6, -2 - c * 2);
       clusters.add(inst);
     }
     const wfNodes = [], wfGroup = new THREE.Group();
@@ -224,11 +267,11 @@
     wfLabels.forEach((l, i) => {
       const node = new THREE.Mesh(new THREE.SphereGeometry(.8, 18, 18),
         new THREE.MeshPhysicalMaterial({ color: 0x16224a, metalness: .3, roughness: .3, clearcoat: 1, emissive: i % 2 ? 0xf97316 : 0x22d3ee, emissiveIntensity: .35 }));
-      node.position.set((i - 1.5) * 7.4, -3.5, 0);
+      node.position.set((i - 1.5) * 7.4 * hx, -3.5, 0);
       wfGroup.add(node); wfNodes.push(node);
       const lt = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.5),
         new THREE.MeshBasicMaterial({ map: chipTex(EN ? l[0] : l[1], i % 2 ? '#F97316' : '#22D3EE'), transparent: true }));
-      lt.position.set((i - 1.5) * 7.4, -5.6, 0); wfGroup.add(lt);
+      lt.position.set((i - 1.5) * 7.4 * hx, -5.6, 0); wfGroup.add(lt);
       if (i) {
         const lg = new THREE.BufferGeometry().setFromPoints([wfNodes[i - 1].position, node.position]);
         wfGroup.add(new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0x4d7dff, transparent: true, opacity: .55 })));
@@ -241,7 +284,7 @@
     const nodePos = [];
     for (let i = 0; i < 6; i++) {
       const a = i / 6 * Math.PI * 2 - Math.PI / 2;
-      const p = new THREE.Vector3(Math.cos(a) * 15, Math.sin(a) * 8.4, -2 - (i % 3) * 3);
+      const p = new THREE.Vector3(Math.cos(a) * 15 * hx, Math.sin(a) * 8.4, -2 - (i % 3) * 3);
       nodePos.push(p);
       const nd = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 18),
         new THREE.MeshPhysicalMaterial({ color: 0x16224a, metalness: .3, roughness: .3, clearcoat: 1, emissive: i % 2 ? 0xf97316 : 0x22d3ee, emissiveIntensity: .4 }));
@@ -252,7 +295,7 @@
     const energyRing = new THREE.Mesh(new THREE.TorusGeometry(3, .2, 16, 80),
       new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0 }));
 
-    const all = [gmail, outlook, heroEnv, portal, glassUI, chip1, chip2, clusters, wfGroup, wfEnv, hubEnv, energyRing, ...modMeshes, ...modLines, ...nodes, ...flyers, ...flyerTrails.map(t => t.line)];
+    const all = [gmail, outlook, heroEnv, portal, glassUI, chip1, chip2, clusters, wfGroup, wfEnv, hubEnv, energyRing, ...probCards, ...modMeshes, ...modLines, ...nodes, ...flyers, ...flyerTrails.map(t => t.line)];
     all.forEach(o => { o.visible = false; scene.add(o); });
 
     // post-processing
@@ -262,22 +305,87 @@
     composer.addPass(new THREE.RenderPass(scene, cam));
     const bloom = new THREE.UnrealBloomPass(size, mobile ? .55 : .68, .5, .78);
     composer.addPass(bloom);
+    composer.addPass(new THREE.ShaderPass({
+      uniforms: { tDiffuse: { value: null }, amount: { value: mobile ? .0011 : .0015 } },
+      vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'uniform sampler2D tDiffuse;uniform float amount;varying vec2 vUv;void main(){vec2 d=(vUv-.5)*amount;float r=texture2D(tDiffuse,vUv+d).r;float g=texture2D(tDiffuse,vUv).g;float b=texture2D(tDiffuse,vUv-d).b;gl_FragColor=vec4(r,g,b,1.);}'
+    }));
     composer.addPass(new THREE.ShaderPass(THREE.FXAAShader));
 
     // caption overlay (DOM, matches the 2D film's pill)
+    const host = canvas.parentElement || document.body;
     const cap = document.createElement('div');
     cap.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:' + (mobile ? '86px' : '54px') + ';z-index:4;max-width:92vw;padding:8px 17px;border-radius:999px;background:rgba(10,15,29,.72);border:1px solid rgba(34,211,238,.35);color:#dcebff;font:600 ' + (mobile ? 12 : 14) + 'px ' + ARFONT + ';text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
-    (canvas.parentElement || document.body).append(cap);
+    host.append(cap);
     const vig = document.createElement('div');
     vig.style.cssText = 'position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(4,7,14,.55) 100%)';
-    (canvas.parentElement || document.body).append(vig);
+    host.append(vig);
+
+    // cinematic letterbox bars, film grain, progress line, sound toggle
+    const mkBar = top => { const b = document.createElement('div'); b.style.cssText = 'position:absolute;left:0;right:0;' + (top ? 'top' : 'bottom') + ':0;height:0;background:#000;z-index:3;transition:height .9s cubic-bezier(.7,0,.3,1);pointer-events:none'; host.append(b); return b; };
+    const lbT = mkBar(true), lbB = mkBar(false);
+    requestAnimationFrame(() => { const bh = (mobile ? 7 : 9) + 'vh'; lbT.style.height = bh; lbB.style.height = bh; });
+    const [nc, nx] = texCanvas(96, 96);
+    const ndat = nx.createImageData(96, 96);
+    for (let i = 0; i < ndat.data.length; i += 4) { const v = 118 + Math.random() * 40; ndat.data[i] = ndat.data[i + 1] = ndat.data[i + 2] = v; ndat.data[i + 3] = 255; }
+    nx.putImageData(ndat, 0, 0);
+    const grain = document.createElement('div');
+    grain.style.cssText = 'position:absolute;inset:0;z-index:2;pointer-events:none;opacity:' + (mobile ? .04 : .05) + ';mix-blend-mode:overlay;background-image:url(' + nc.toDataURL() + ')';
+    host.append(grain);
+    const prog = document.createElement('div');
+    prog.style.cssText = 'position:absolute;left:0;bottom:0;height:2px;width:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,#22d3ee,#2563eb);opacity:.6';
+    host.append(prog);
+    const sndBtn = document.createElement('button');
+    sndBtn.type = 'button';
+    sndBtn.textContent = '🔇';
+    sndBtn.title = EN ? 'Sound' : 'الصوت';
+    sndBtn.setAttribute('aria-label', EN ? 'Toggle sound' : 'تشغيل الصوت');
+    sndBtn.style.cssText = 'position:absolute;top:14px;right:14px;z-index:6;padding:7px 11px;border-radius:999px;border:1px solid rgba(34,211,238,.35);background:rgba(10,15,29,.6);color:#dcebff;font-size:14px;cursor:pointer;opacity:.85';
+    host.append(sndBtn);
+
+    // WebAudio: low ambient pad + a whoosh on every scene cut. Off by default.
+    let ac = null, master = null, noiseBuf = null, soundOn = false;
+    const ensureAudio = () => {
+      if (ac || !soundOn) return;
+      try {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+        const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 300; lp.connect(master);
+        [55, 55.6, 110.4].forEach(f => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const g = ac.createGain(); g.gain.value = .045; o.connect(g); g.connect(lp); o.start(); });
+        noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+        const d = noiseBuf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        master.gain.linearRampToValueAtTime(.85, ac.currentTime + 1.2);
+      } catch (_) { ac = null; }
+    };
+    const whoosh = () => {
+      if (!ac || !soundOn || !noiseBuf) return;
+      try {
+        const now = ac.currentTime, dur = .55;
+        const src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+        const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+        bp.frequency.setValueAtTime(280, now); bp.frequency.exponentialRampToValueAtTime(2400, now + dur * .8);
+        const g = ac.createGain(); g.gain.setValueAtTime(.0001, now);
+        g.gain.exponentialRampToValueAtTime(.16, now + .1); g.gain.exponentialRampToValueAtTime(.0001, now + dur);
+        src.connect(bp); bp.connect(g); g.connect(ac.destination);
+        src.start(now); src.stop(now + dur + .05);
+      } catch (_) {}
+    };
+    sndBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      sndBtn.textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) { ensureAudio(); if (ac && ac.resume) ac.resume(); }
+      else if (ac && master) master.gain.setTargetAtTime(0, ac.currentTime, .15);
+    });
 
     const CAPS = [
-      [.6, 2.8, 'من بريدك أنت — Gmail وOutlook', 'From your own mailbox - Gmail & Outlook'],
-      [3.2, 5.8, 'ربط رسمي عبر OAuth، بلا كلمة مرور بريدك داخل المنصة', 'Official OAuth connection - your mailbox password never enters MailForge'],
+      [.6, 2.8, 'تكتب الرسالة في مكان، والتصميم في مكان آخر، وقائمة العملاء في جدول', 'You write the message in one place, the design in another, contacts in a sheet'],
+      [3.2, 5.8, 'ثم ترسل… وتعود تبحث عن النتائج وتتابع من لم يتفاعل', 'Then you send… and go back hunting for results and follow-ups'],
+      [6.6, 8.9, 'من بريدك أنت — Gmail وOutlook — إلى منظومة واحدة', 'From your own mailbox - Gmail & Outlook - into one system'],
       [13.2, 15.8, 'محرر مرئي، ومتغيرات لكل مستلم، وفحص للرسالة قبل الإرسال', 'Visual editor, per-recipient variables, and a pre-send message check'],
       [16.2, 18.8, 'استيراد من CSV وExcel وGoogle Sheets دون تكرار', 'Import from CSV, Excel and Google Sheets, deduplicated'],
-      [19.2, 21.8, 'الجدولة مصممة لتُرسل من الخادم في الخلفية، دون ضمان للتنفيذ أو التوقيت', 'Scheduling is designed to send from the server in the background, with no promise of execution or timing']
+      [19.2, 21.8, 'الجدولة مصممة لتُرسل من الخادم في الخلفية، دون ضمان للتنفيذ أو التوقيت', 'Scheduling is designed to send from the server in the background, with no promise of execution or timing'],
+      [22.5, 24.3, 'نتائج كل حملة في منظومة واحدة', 'Every campaign result, in one system']
     ];
 
     const resize = () => {
@@ -286,7 +394,7 @@
       composer.setSize(w, h);
       cam.aspect = w / h; cam.updateProjectionMatrix();
       const passes = composer.passes; const fx = passes[passes.length - 1];
-      if (fx && fx.material && fx.material.uniforms.resolution) fx.material.uniforms.resolution.value.set(1 / (w * DPR), 1 / (h * DPR));
+      if (fx && fx.material && fx.material.uniforms.resolution) fx.material.uniforms.resolution.value.set(1 / (w * curDpr), 1 / (h * curDpr));
     };
     resize();
     addEventListener('resize', resize);
@@ -301,12 +409,32 @@
 
     const t0 = performance.now();
     let raf = 0, finFired = false, stopped = false;
+    const CUTS = [3, 6, 9, 13, 16, 19, 22];
+    let cutI = 0, pulse = 0, frameN = 0;
+    let lastMs = t0, ftAcc = 0, ftN = 0, govT = t0;
 
     function frame() {
       if (stopped) return;
       raf = requestAnimationFrame(frame);
-      const t = (performance.now() - t0) / 1000;
+      const nowMs = performance.now();
+      const dtF = nowMs - lastMs; lastMs = nowMs;
+      const t = (nowMs - t0) / 1000;
       const ts = Math.min(t, FILM_MS / 1000);
+
+      // adaptive resolution: sustained slow frames step the pixel ratio down
+      ftAcc += dtF; ftN++;
+      if (nowMs - govT > 1800 && ftN > 20) {
+        const avg = ftAcc / ftN;
+        if (avg > 25 && dprI < dprSteps.length - 1) { dprI++; curDpr = dprSteps[dprI]; renderer.setPixelRatio(curDpr); resize(); }
+        ftAcc = 0; ftN = 0; govT = nowMs;
+      }
+
+      // scene-cut pulse (bloom kick + whoosh when sound is on)
+      if (cutI < CUTS.length && ts >= CUTS[cutI]) { cutI++; pulse = .3; whoosh(); }
+      pulse = Math.max(0, pulse - dtF * .0011);
+      if ((frameN++ & 3) === 0) grain.style.backgroundPosition = ((Math.random() * 96) | 0) + 'px ' + ((Math.random() * 96) | 0) + 'px';
+      prog.style.width = (ts / 30 * 100).toFixed(2) + '%';
+      if (ts > 23.2 && lbT.style.height !== '0px') { lbT.style.height = '0px'; lbB.style.height = '0px'; }
 
       // stars + sparks drift
       stars.rotation.z = t * .004;
@@ -323,35 +451,59 @@
       if (m) { const s = EN ? m[3] : m[2]; if (cap.textContent !== s) cap.textContent = s; cap.style.opacity = Math.min(1, (ts - m[0]) / .4, (m[1] - ts) / .4) * .97; }
       else cap.style.opacity = 0;
 
-      bloom.strength = (mobile ? .55 : .68) + Math.sin(t * 1.3) * .04;
+      bloom.strength = (ts < 6 ? .42 : (mobile ? .55 : .68)) + Math.sin(t * 1.3) * .04 + pulse;
 
-      if (ts < 3) {                                   /* 1 — distant world */
-        show(gmail); show(heroEnv);
-        const k = eo(clamp(ts / 3, 0, 1));
-        gmail.position.set(0, 2, -46 + k * 18); gmail.rotation.y = Math.sin(t * .5) * .12;
-        heroEnv.position.set(0, -4.5, -30 + k * 12); heroEnv.rotation.set(Math.sin(t * .7) * .1, t * .3, 0);
-        rim.intensity = .9 + Math.sin(t * 2.2) * .35;
-        camTo(0, .4, 24 - k * 4, 0, 0, -10, .08);
-      } else if (ts < 6) {                            /* 2 — the arrival */
-        show(gmail); show(outlook); heroEnv.visible = false;
-        const k = eio(clamp((ts - 3) / 3, 0, 1));
-        gmail.position.set(lerp(-13, -3.4, k), lerp(3, 0, k) + Math.sin(t * 2) * .14, -8);
-        outlook.position.set(lerp(13, 3.4, k), lerp(-3, 0, k) + Math.cos(t * 2) * .14, -8);
-        gmail.rotation.y = lerp(.7, .06, k); outlook.rotation.y = lerp(-.7, -.06, k);
-        gmail.rotation.z = Math.sin(t * 1.4) * .05; outlook.rotation.z = Math.cos(t * 1.4) * .05;
-        camTo(Math.sin(t * .4) * 2.4, .6, 15.5, 0, 0, -8, .1);
-      } else if (ts < 9) {                            /* 3 — the portal */
-        show(portal); show(heroEnv); gmail.visible = outlook.visible = false;
+      if (ts < 3) {                                   /* 1 — the problem: scattered tools */
+        key.intensity = .55; rim.intensity = .5; sparks.material.opacity = .45;
+        probCards.forEach((c, i) => {
+          const pk = eo(clamp((ts - .25 - i * .45) / 1.5, 0, 1));
+          if (pk <= 0) { c.visible = false; return; }
+          c.visible = true;
+          c.position.set(probPos[i][0] * (2.2 - 1.2 * pk), probPos[i][1] * (1.9 - .9 * pk) + Math.sin(t * 1.1 + i * 1.9) * .3, probPos[i][2]);
+          c.rotation.set(Math.sin(t * .6 + i) * .28, Math.sin(t * .5 + i * 2) * .4, Math.sin(t * .7 + i) * .16);
+          c.material.opacity = pk;
+        });
+        camTo(Math.sin(t * .3) * 1.4, .3, 23, 0, 0, -8, .07);
+      } else if (ts < 6) {                            /* 2 — the cost: sprawl and guesswork */
+        key.intensity = .35 + Math.sin(t * 3) * .05; rim.intensity = .4; sparks.material.opacity = .3;
+        const k = clamp((ts - 3) / 3, 0, 1);
+        probCards.forEach((c, i) => {
+          const spread = 1 + k * .38;
+          c.position.set(probPos[i][0] * spread, probPos[i][1] * spread + Math.sin(t * 1.3 + i * 1.7) * .4, probPos[i][2] - k * 2);
+          c.rotation.set(Math.sin(t * .7 + i) * .4, Math.sin(t * .55 + i * 2) * .5, Math.sin(t * .8 + i) * .2);
+        });
+        probCards[3].material.emissiveIntensity = Math.max(0, Math.sin(t * 4)) * .3;
+        camTo(Math.sin(t * .25) * 2, .8, lerp(23, 27.5, k), 0, 0, -8, .06);
+      } else if (ts < 9) {                            /* 3 — the solution: one system, from your mailbox */
+        show(portal); show(gmail); show(outlook); show(heroEnv);
         const k = eio(clamp((ts - 6) / 3, 0, 1));
         portal.position.set(0, 0, -6); ring.rotation.z = t * .9; ring2.rotation.z = -t * 1.3;
         portal.scale.setScalar(.7 + k * .35 + Math.sin(t * 6) * .012);
-        heroEnv.position.set(0, lerp(-4.4, 0, eo(clamp((ts - 6) / 1.4, 0, 1))), lerp(-16, 6, k));
-        heroEnv.rotation.set(0, Math.sin(t * 3) * .14 * (1 - k), 0);
-        heroEnv.scale.setScalar(1 + k * .3);
-        if (ts > 8.1) bloom.strength += Math.min(1.1, (ts - 8.1) * 1.3);   // flash through the ring
+        beam.material.opacity = .16 * k * (.75 + Math.sin(t * 7) * .25);
+        beam2.material.opacity = .1 * k * (.75 + Math.cos(t * 5.3) * .25);
+        key.intensity = lerp(.55, 1.15, k); rim.intensity = lerp(.5, .9, k); sparks.material.opacity = lerp(.45, .8, k);
+        const ak = eo(clamp((ts - 6) / 1.6, 0, 1));    // scattered tools pulled into one system
+        probCards.forEach((c, i) => {
+          if (!c.visible) return;
+          c.position.lerp(new THREE.Vector3(0, 0, -6), .09 + i * .02);
+          c.rotation.y += .04;
+          c.scale.setScalar(Math.max(.001, 1 - ak * 1.05));
+          c.material.opacity = 1 - ak;
+          if (ak >= .995) c.visible = false;
+        });
+        const pk = eio(clamp((ts - 6.8) / 1.6, 0, 1));  // your mailbox flanks the portal
+        gmail.position.set(lerp(-16, -7.6 * hx, pk), 0, mobile ? -11 : -7); gmail.rotation.y = lerp(.6, .18, pk);
+        outlook.position.set(lerp(16, 7.6 * hx, pk), 0, mobile ? -11 : -7); outlook.rotation.y = lerp(-.6, -.18, pk);
+        const ek = eio(clamp((ts - 7.4) / 1.5, 0, 1));  // the envelope dives through the ring
+        heroEnv.position.set(0, Math.sin(t * 2) * .3 * (1 - ek), lerp(4, -14, ek));
+        heroEnv.rotation.set(0, Math.sin(t * 3) * .2 * (1 - ek), 0);
+        heroEnv.scale.setScalar(lerp(1.15, .8, ek));
+        if (ts > 8.2) bloom.strength += Math.min(1.1, (ts - 8.2) * 1.3);   // flash through the ring
         camTo(0, lerp(2, 0, k), lerp(16, 9, k), 0, 0, -6, .12);
+
       } else if (ts < 13) {                           /* 4 — the engine */
-        show(glassUI); portal.visible = heroEnv.visible = false;
+        show(glassUI); portal.visible = heroEnv.visible = gmail.visible = outlook.visible = false;
+        key.intensity = 1.15; rim.intensity = .9; sparks.material.opacity = .8;
         const k = eo(clamp((ts - 9) / 1.2, 0, 1));
         glassUI.position.set(0, 0, -4); glassUI.rotation.y = Math.sin(t * .5) * .1;
         glassUI.scale.setScalar(k);
@@ -361,7 +513,7 @@
           const mk = eo(clamp((ts - 9.6 - i * .6) / .8, 0, 1));
           if (mk <= 0) return;
           show(mm); show(modLines[i]);
-          mm.position.set(pos[i][0] * mk, pos[i][1] * mk, pos[i][2]);
+          mm.position.set(pos[i][0] * hx * mk, pos[i][1] * mk, pos[i][2]);
           mm.lookAt(cam.position);
           mm.material.emissiveIntensity = .12 + Math.max(0, Math.sin(t * 3 + i * 1.6)) * .35;
           modLines[i].geometry.setFromPoints([new THREE.Vector3(0, 0, -4), mm.position]);
@@ -434,6 +586,11 @@
         camTo(0, 0, lerp(20, 14, k), 0, 0, -8, .06);
       }
 
+      // handheld micro-sway on top of the scene's camera move
+      cam.position.x += Math.sin(t * .9) * .05 + Math.sin(t * 1.7 + 1.3) * .03;
+      cam.position.y += Math.cos(t * 1.1 + 2.1) * .035 + Math.sin(t * .6) * .02;
+      cam.rotation.z += Math.sin(t * .5 + .7) * .0022;
+
       if (ts > 24.4 && !finFired) { finFired = true; onFin && onFin(); }
       if (t * 1000 >= FILM_MS) { cleanup(); onEnd && onEnd(); return; }
 
@@ -445,7 +602,8 @@
       stopped = true;
       cancelAnimationFrame(raf);
       removeEventListener('resize', resize);
-      cap.remove(); vig.remove();
+      cap.remove(); vig.remove(); lbT.remove(); lbB.remove(); grain.remove(); prog.remove(); sndBtn.remove();
+      try { if (ac) ac.close(); } catch (_) {}
       try { renderer.dispose(); composer.passes.length = 0; } catch (_) {}
     }
     return cleanup;
