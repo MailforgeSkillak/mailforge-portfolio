@@ -147,7 +147,7 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   const go = (i, dir = 1) => { if (!list.length) return; idx = Math.max(0, Math.min(list.length - 1, i)); list.forEach((s, k) => s.classList.toggle('pres-cur', k === idx));
     list[idx].style.setProperty('--dir', dir > 0 ? '40px' : '-40px'); list[idx].scrollTop = 0;
     $('.pres-count', bar).textContent = `${idx + 1} / ${list.length}`; $('.pres-title', bar).textContent = label(list[idx]); $('i', pbar).style.width = ((idx + 1) / list.length * 100) + '%';
-    list[idx].style.zoom = pz === 1 ? '' : pz; syncJump(); buildPanel(); };
+    list[idx].style.zoom = pz === 1 ? '' : pz; syncJump(); buildPanel(); if (window.__mfPresSlide) window.__mfPresSlide(idx, list.length); };
   // default deck is about the platform itself: business/market analysis stays on the page, out of the slideshow (3 Dec 2026)
   const PRES_SKIP = new Set(['story', 'problem-deep', 'audience', 'use-cases', 'positioning', 'competition', 'compare-all', 'compare-all-2', 'compare-all-3', 'market', 'moat', 'business', 'roadmap', 'expansion']);
   const PRES_ORDER = ['experience', 'solution', 'platform', 'catalog', 'how-to-use', 'journey', 'product-tour', 'platform-activity', 'platform-pages', 'components', 'templates', 'template-store', 'blueprints', 'variables-demo', 'gmail-arrival', 'sending-lifecycle', 'smart-followups', 'ai', 'ai-details', 'highlights', 'demos', 'pwa', 'technology', 'cost-reference', 'faq', 'closing'];
