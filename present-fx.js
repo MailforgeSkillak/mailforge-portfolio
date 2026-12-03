@@ -21,13 +21,13 @@
     }
   } catch (_) {}
 
-  let coverEl = null, coverKey = null, cineStop = null, loopTimer = null;
+  let coverEl = null, coverKey = null, cineStop = null, loopTimer = null, rmPlayed = false;
   const playCover = () => {
     if (coverEl) return;
     const rm = reduced();
     const en = document.documentElement.lang === 'en';
     coverEl = document.createElement('div');
-    coverEl.className = 'pfx-cover' + (rm ? ' pfx-rm fin' : '');
+    coverEl.className = 'pfx-cover' + (rm ? ' pfx-rm' : '');
     coverEl.innerHTML =
       '<canvas class="pfx-cine"></canvas>' +
       '<div class="pfx-cv-final">' +
@@ -41,6 +41,7 @@
         '<div class="pfx-cv-hint">' + (en ? 'During the show: chase the envelope ✉️ and throw it into the tray to deliver it' : 'خلال العرض: طارد المغلف ✉️ وارمه نحو الصندوق لتوصيله') + '</div>' +
       '</div>' +
       '<button type="button" class="pfx-cv-skip">' + (en ? 'Skip intro ⏭' : 'تخطي المقدمة ⏭') + '</button>' +
+      (rm ? '<div class="pfx-cv-rmplay"><button type="button" class="pfx-cv-play">' + (en ? 'Play the intro ▶' : 'تشغيل المقدمة ▶') + '</button><div class="pfx-cv-rmnote">' + (en ? 'Reduced motion is on for your device, so the intro waits for your tap' : 'وضع تقليل الحركة مفعّل في جهازك، لذلك المقدمة تنتظر ضغطتك') + '</div></div>' : '') +
       '<button type="button" class="pfx-cv-exit" aria-label="exit">✕</button>' +
       '<div class="pfx-cv-build">build ' + BUILD + '</div>';
     document.body.append(coverEl);
@@ -51,7 +52,7 @@
       if (cineStop) { cineStop(); cineStop = null; }
       if (coverEl) coverEl.classList.add('fin');
       setTimeout(maybePet, 500);
-      if (!rm) {
+      if (!rm || rmPlayed) {
         clearTimeout(loopTimer);
         loopTimer = setTimeout(() => {
           if (!coverEl || !window.__mfCine) return;
@@ -61,9 +62,18 @@
       }
     };
     coverEl.querySelector('.pfx-cv-skip').addEventListener('click', finNow);
-    coverKey = e => { e.stopPropagation(); if (e.key === 'Escape') exitPres(); if (e.key === 'Enter' || e.key === ' ') { if (coverEl && coverEl.classList.contains('fin')) startShow(); else finNow(); } };
+    coverKey = e => { e.stopPropagation(); if (e.key === 'Escape') exitPres(); if (e.key === 'Enter' || e.key === ' ') { if (coverEl && coverEl.classList.contains('fin')) startShow(); else if (rm && !rmPlayed) { const pb = coverEl.querySelector('.pfx-cv-play'); pb ? pb.click() : finNow(); } else finNow(); } };
     addEventListener('keydown', coverKey, true);
-    if (rm || !window.__mfCine) { finNow(); return; }
+    if (!window.__mfCine) { finNow(); return; }
+    if (rm) {
+      const pb = coverEl.querySelector('.pfx-cv-play');
+      if (pb) pb.addEventListener('click', () => {
+        rmPlayed = true;
+        coverEl.classList.add('pfx-playing');
+        cineStop = window.__mfCine.play(coverEl.querySelector('.pfx-cine'), finNow, null);
+      }); else finNow();
+      return;
+    }
     cineStop = window.__mfCine.play(coverEl.querySelector('.pfx-cine'), finNow, null);
   };
   const startShow = () => {
