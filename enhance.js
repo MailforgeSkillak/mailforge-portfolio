@@ -109,6 +109,17 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   const pbar = document.createElement('div'); pbar.className = 'pres-prog'; pbar.innerHTML = '<i></i>';
   const pbtn = document.createElement('button'); pbtn.className = 'present-btn'; pbtn.type = 'button'; pbtn.textContent = '▶ وضع العرض';
   document.body.append(bar, pbar, pbtn);
+  // chapter strip (user request 3 Dec): named progress across the deck
+  const CHAPTERS = [
+    { ids: ['experience'], ar: 'التجربة', en: 'The idea' },
+    { ids: ['solution', 'platform', 'catalog', 'pres-combo', 'how-to-use', 'journey', 'product-tour', 'platform-activity', 'platform-pages', 'components'], ar: 'الحل والمنصة', en: 'The platform' },
+    { ids: ['templates', 'template-store', 'blueprints', 'variables-demo'], ar: 'القوالب', en: 'Templates' },
+    { ids: ['gmail-arrival', 'sending-lifecycle', 'smart-followups', 'ai', 'ai-details'], ar: 'الإرسال والذكاء', en: 'Sending and AI' },
+    { ids: ['highlights', 'demos', 'pwa', 'technology', 'cost-reference', 'faq', 'closing'], ar: 'الختام', en: 'Wrap-up' }
+  ];
+  const chaps = document.createElement('nav'); chaps.className = 'pres-chapters'; chaps.setAttribute('aria-label', 'فصول العرض');
+  const renderChaps = () => { chaps.dataset.lang = document.documentElement.lang; chaps.replaceChildren(...CHAPTERS.map(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = document.documentElement.lang === 'en' ? c.en : c.ar; b.addEventListener('click', () => { const t = list.findIndex(x => c.ids.includes(x.id)); if (t >= 0) go(t); }); return b; })); };
+  renderChaps(); document.body.append(chaps);
   const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'pres-fab'; fab.title = 'قفل/إظهار شريط التحكم (H)'; fab.setAttribute('aria-label', 'قفل أو إظهار شريط التحكم');
   const setBarHidden = h => { document.body.classList.toggle('pres-bar-hidden', h); fab.textContent = h ? '🔒' : '🔓'; try { localStorage.setItem('mfPresBar', h ? 'hidden' : 'shown'); } catch (_) {} };
   fab.addEventListener('click', () => setBarHidden(!document.body.classList.contains('pres-bar-hidden')));
@@ -146,7 +157,9 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   const fs = () => { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
   const go = (i, dir = 1) => { if (!list.length) return; idx = Math.max(0, Math.min(list.length - 1, i)); list.forEach((s, k) => s.classList.toggle('pres-cur', k === idx));
     list[idx].style.setProperty('--dir', dir > 0 ? '40px' : '-40px'); list[idx].scrollTop = 0;
-    $('.pres-count', bar).textContent = `${idx + 1} / ${list.length}`; $('.pres-title', bar).textContent = label(list[idx]); $('i', pbar).style.width = ((idx + 1) / list.length * 100) + '%';
+    if (chaps.dataset.lang !== document.documentElement.lang) renderChaps();
+    chaps.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', CHAPTERS[k].ids.includes(list[idx].id)));
+    $('.pres-count', bar).textContent = `${idx + 1} / ${list.length}`; const lt = label(list[idx]); $('.pres-title', bar).textContent = window.__mfT ? window.__mfT(lt) : lt; $('i', pbar).style.width = ((idx + 1) / list.length * 100) + '%';
     list[idx].style.zoom = pz === 1 ? '' : pz; syncJump(); buildPanel(); if (window.__mfPresSlide) window.__mfPresSlide(idx, list.length); };
   // default deck is about the platform itself: business/market analysis stays on the page, out of the slideshow (3 Dec 2026)
   const PRES_SKIP = new Set(['story', 'problem-deep', 'audience', 'use-cases', 'positioning', 'competition', 'compare-all', 'compare-all-2', 'compare-all-3', 'market', 'moat', 'business', 'roadmap', 'expansion']);
