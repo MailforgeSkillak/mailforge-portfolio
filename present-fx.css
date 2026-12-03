@@ -141,3 +141,8 @@ body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,
 .pfx-cover.pfx-rm .pfx-cine{display:none}
 .pfx-cover:not(.fin) .pfx-cv-start{pointer-events:none}
 .pfx-cover.fin .pfx-cv-final .pfx-cv-start,.pfx-cover.fin .pfx-cv-final .pfx-cv-logo{pointer-events:auto}
+.pfx-cv-rmplay{position:absolute;inset:0;z-index:3;display:grid;place-content:center;gap:14px;text-align:center;padding:0 24px}
+.pfx-cv-play{font:inherit;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(135deg,#2563eb,#00a6f4);border:0;border-radius:999px;padding:15px 42px;cursor:pointer;box-shadow:0 14px 44px rgba(37,99,235,.45);transition:transform .25s ease}
+.pfx-cv-play:hover{transform:translateY(-2px)}
+.pfx-cv-rmnote{color:#99a6b8;font-size:12.5px;max-width:340px}
+.pfx-cover.pfx-playing .pfx-cv-rmplay{display:none}
