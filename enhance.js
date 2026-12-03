@@ -148,7 +148,16 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
     list[idx].style.setProperty('--dir', dir > 0 ? '40px' : '-40px'); list[idx].scrollTop = 0;
     $('.pres-count', bar).textContent = `${idx + 1} / ${list.length}`; $('.pres-title', bar).textContent = label(list[idx]); $('i', pbar).style.width = ((idx + 1) / list.length * 100) + '%';
     list[idx].style.zoom = pz === 1 ? '' : pz; syncJump(); buildPanel(); };
-  let lmSnap = null; const visSecs = () => $$('main > section').filter(s => s.id !== 'pres-combo' && s.style.display !== 'none' && !s.classList.contains('lm-hidden') && !(controls.skipSlides || []).includes(s.id) && !skipRun.has(s.id));
+  // default deck is about the platform itself: business/market analysis stays on the page, out of the slideshow (3 Dec 2026)
+  const PRES_SKIP = new Set(['story', 'problem-deep', 'audience', 'use-cases', 'positioning', 'competition', 'compare-all', 'compare-all-2', 'compare-all-3', 'market', 'moat', 'business', 'roadmap', 'expansion']);
+  const PRES_ORDER = ['experience', 'solution', 'platform', 'catalog', 'how-to-use', 'journey', 'product-tour', 'platform-activity', 'platform-pages', 'components', 'templates', 'template-store', 'blueprints', 'variables-demo', 'gmail-arrival', 'sending-lifecycle', 'smart-followups', 'ai', 'ai-details', 'highlights', 'demos', 'pwa', 'technology', 'cost-reference', 'faq', 'closing'];
+  let lmSnap = null;
+  const visSecs = () => {
+    const secs = $$('main > section[id]').filter(s => s.id !== 'pres-combo' && s.style.display !== 'none' && !s.classList.contains('lm-hidden') && !PRES_SKIP.has(s.id) && !(controls.skipSlides || []).includes(s.id) && !skipRun.has(s.id));
+    const dom = new Map(secs.map((s, i) => [s, i]));
+    const rank = s => { const i = PRES_ORDER.indexOf(s.id); return i < 0 ? 500 + dom.get(s) : i; };
+    return secs.sort((a, b) => rank(a) - rank(b));
+  };
   const start = () => { lmSnap = window.__mfLmSnapshot ? window.__mfLmSnapshot() : null; skipRun.clear(); pz = 1; list = buildList(); document.body.classList.add('presenting');
     let bh = false; try { bh = localStorage.getItem('mfPresBar') !== 'shown'; } catch (_) {} setBarHidden(bh);
     let at = list.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * .4); go(Math.max(0, at)); document.documentElement.requestFullscreen?.().catch(() => {}); };
