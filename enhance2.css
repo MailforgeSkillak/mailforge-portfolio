@@ -260,3 +260,6 @@ body.pres-dock-top .pres-chapters{top:auto;bottom:10px}
 .pres-chapters button:hover{color:#fff;border-color:rgba(120,158,222,.5)}
 .pres-chapters button.on{background:linear-gradient(135deg,#2563eb,#00a6f4);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(37,99,235,.4)}
 @media(max-width:700px){.pres-chapters{flex-wrap:wrap;justify-content:center;overflow-x:visible;row-gap:4px;max-width:94vw}}
+/* presentation mode: keep slide content below the fixed chapter pills (3 Dec, build -30) */
+body.presenting main>section.pres-cur{padding-top:84px!important}
+@media(max-width:700px){body.presenting main>section.pres-cur{padding-top:122px!important}}
