@@ -46,10 +46,7 @@ body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,
 .pfx-mini:before{content:"";position:absolute;left:0;right:0;top:0;height:56%;background:linear-gradient(180deg,#6b99f2,#2f6fe0);clip-path:polygon(0 0,100% 0,50% 100%)}
 .pfx-dot{position:fixed;z-index:120;width:7px;height:7px;border-radius:50%;pointer-events:none;will-change:transform}
 
-/* nav buttons: keep [next ->] physically on the right in RTL bars */
-[dir="rtl"] .pres-bar [data-grip]{order:-3}
-[dir="rtl"] .pres-bar [data-a="next"]{order:-2}
-[dir="rtl"] .pres-bar .pres-count{order:-1}
+/* 3 Dec 2026: RTL nav follows the reading direction - prev on the right, next on the left (glyphs flip in enhance.js) */
 
 /* reduced-motion intro: same moment, fades only - no zoom, spin or travel */
 .pfx-overlay.pfx-rm .pfx-orbit,.pfx-overlay.pfx-rm .pfx-echo{display:none}
@@ -159,3 +156,4 @@ body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,
 .pfx-cv-play:hover{transform:translateY(-2px)}
 .pfx-cv-rmnote{color:#99a6b8;font-size:12.5px;max-width:340px}
 .pfx-cover.pfx-playing .pfx-cv-rmplay{display:none}
+@media(max-width:560px){.pfx-cv-skip{bottom:46px}.pfx-cv-build{bottom:14px;font-size:10px}}
