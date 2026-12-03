@@ -259,3 +259,4 @@ body.pres-dock-top .pres-chapters{top:auto;bottom:10px}
 .pres-chapters button{flex:0 0 auto;border:1px solid rgba(120,158,222,.25);background:rgba(13,19,33,.72);color:#9fb3cf;border-radius:999px;padding:4px 12px;font:600 10.5px/1.6 Tajawal,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:all .25s}
 .pres-chapters button:hover{color:#fff;border-color:rgba(120,158,222,.5)}
 .pres-chapters button.on{background:linear-gradient(135deg,#2563eb,#00a6f4);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(37,99,235,.4)}
+@media(max-width:700px){.pres-chapters{flex-wrap:wrap;justify-content:center;overflow-x:visible;row-gap:4px;max-width:94vw}}
