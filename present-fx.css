@@ -80,6 +80,7 @@ body.presenting main>section.pres-cur{animation:pfxSlideIn .5s cubic-bezier(.22,
 .pfx-tray.hot{animation:pfxTrayInvite 1s ease-in-out infinite}
 @keyframes pfxTrayInvite{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .pfx-tray.shake{animation:pfxTrayShake .5s ease}
+.pfx-tray-final{left:50%;right:auto;transform:translateX(-50%);bottom:112px;z-index:125}
 @keyframes pfxTrayShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-2deg)}40%{transform:translateX(5px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .pfx-tray .pt-count{position:absolute;top:-6px;left:-8px;min-width:22px;height:22px;border-radius:999px;background:#00bc7d;color:#04220f;font:700 12px/22px var(--latin,monospace);text-align:center;padding:0 5px;opacity:0;transform:scale(.5);transition:opacity .3s,transform .3s;z-index:2}
 .pfx-tray.counted .pt-count{opacity:1;transform:scale(1)}
