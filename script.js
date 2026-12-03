@@ -377,3 +377,13 @@ async function renderCustomGallery(items = []) {
   } catch (_) {}
   await renderCustomGallery(custom);
 })().catch(error => console.warn('Portfolio content initialization failed:', error));
+
+/* floating CTA: dismissible / restorable (3 Dec 2026) */
+(() => {
+  const w = document.getElementById('mfFloatCta'); if (!w) return;
+  const K = 'mfCtaMin';
+  try { if (sessionStorage.getItem(K) === '1') w.classList.add('mf-cta-min'); } catch (_) {}
+  const x = w.querySelector('.mf-cta-x'), o = w.querySelector('.mf-cta-open');
+  x && x.addEventListener('click', () => { w.classList.add('mf-cta-min'); try { sessionStorage.setItem(K, '1'); } catch (_) {} });
+  o && o.addEventListener('click', () => { w.classList.remove('mf-cta-min'); try { sessionStorage.removeItem(K); } catch (_) {} });
+})();
