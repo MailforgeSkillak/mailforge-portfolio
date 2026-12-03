@@ -1000,5 +1000,14 @@
  "خروج": "Exit",
  "تنقل الأقسام": "Section navigation",
  "إنشاء حملة باسم واضح، اختيار الجمهور والقالب، ضبط التوقيت والجدولة، معاينة الإعدادات، مراجعة تجهيز الحملة قبل الإرسال، ومقارنة الحملات أو اختبار عناوين A/B بحسب الوظائف المتاحة. يتضمن مسار الحملة «فحص الرسالة قبل الإرسال»: درجة من 100، ومعاينة لشكل الرسالة في صندوق الوارد، وقائمة فحوصات (العنوان، كلمات السبام، كمية النص، الروابط والأزرار، الصور وغيرها) مع اقتراح لكل ملاحظة. هو فحص إرشادي للتحسين وليس ضمانًا للوصول إلى Inbox. والحملات المجدولة مصممة لتُرسل من الخادم حتى مع إغلاق المنصة والمتصفح، دون ضمان للتنفيذ أو التوقيت.": "Create a campaign with a clear name, choose the audience and template, set timing and scheduling, preview settings, review campaign readiness before sending, and compare campaigns or A/B test subjects where available. The campaign flow includes a pre-send message check: a score out of 100, an inbox preview, and a checklist (subject, spam words, text volume, links and buttons, images and more) with a suggestion per note. It is advisory guidance for improvement, not a guarantee of Inbox placement. Scheduled campaigns are designed to send from the server even with the platform and browser closed, with no promise of execution or timing.",
- "جدولة الحملات وعرض بيانات زمنية تراعي التوقيت المحلي في التحليلات. الإرسال المجدول مصمم للعمل من الخادم حتى مع إغلاق المنصة، دون ضمان للتنفيذ أو التوقيت؛ والمجدول مصمم لدورة فحص كل 5 دقائق تقريبًا. ويمكن عرضها في سجل الإرسال بفلتر «الرسائل المجدولة».": "Campaign scheduling and time data that respects local time in analytics. Scheduled sending is designed to run from the server even if the platform is closed, with no promise of execution or timing; the scheduler is designed for a check cycle of about every 5 minutes. They can be viewed in the messages log with the scheduled messages filter."
+ "جدولة الحملات وعرض بيانات زمنية تراعي التوقيت المحلي في التحليلات. الإرسال المجدول مصمم للعمل من الخادم حتى مع إغلاق المنصة، دون ضمان للتنفيذ أو التوقيت؛ والمجدول مصمم لدورة فحص كل 5 دقائق تقريبًا. ويمكن عرضها في سجل الإرسال بفلتر «الرسائل المجدولة».": "Campaign scheduling and time data that respects local time in analytics. Scheduled sending is designed to run from the server even if the platform is closed, with no promise of execution or timing; the scheduler is designed for a check cycle of about every 5 minutes. They can be viewed in the messages log with the scheduled messages filter.",
+ "جرّب MailForge": "Try MailForge",
+ "تواصل معنا": "Contact us",
+ "امسح لفتح العرض على موبايلك": "Scan to watch on your phone",
+ "نجعل التواصل عبر البريدأبسط، أذكى، وأكثر تنظيمًا.": "We make email communication simpler, smarter, and more organized.",
+ "التجربة": "The idea",
+ "الحل والمنصة": "The platform",
+ "الإرسال والذكاء": "Sending and AI",
+ "الختام": "Wrap-up",
+ "فصول العرض": "Show chapters"
 }
