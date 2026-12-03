@@ -251,3 +251,11 @@ body.presenting main>section.pres-cur::-webkit-scrollbar-thumb{background:rgba(1
 body.presenting main>section.pres-cur::-webkit-scrollbar-track{background:transparent}
 body.presenting main>section.pres-cur.pres-center:not(.hero){justify-content:center}
 @media(max-width:600px){.pres-fab{left:12px;bottom:12px;width:40px;height:40px;font-size:16px}.pres-bar .pres-jump{width:44px}}
+
+.pres-chapters{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:130;display:none;gap:6px;max-width:min(92vw,640px);overflow-x:auto;padding:4px;scrollbar-width:none}
+.pres-chapters::-webkit-scrollbar{display:none}
+body.presenting .pres-chapters{display:flex}
+body.pres-dock-top .pres-chapters{top:auto;bottom:10px}
+.pres-chapters button{flex:0 0 auto;border:1px solid rgba(120,158,222,.25);background:rgba(13,19,33,.72);color:#9fb3cf;border-radius:999px;padding:4px 12px;font:600 10.5px/1.6 Tajawal,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:all .25s}
+.pres-chapters button:hover{color:#fff;border-color:rgba(120,158,222,.5)}
+.pres-chapters button.on{background:linear-gradient(135deg,#2563eb,#00a6f4);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(37,99,235,.4)}
