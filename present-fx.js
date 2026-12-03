@@ -164,7 +164,7 @@
   new MutationObserver(() => {
     const on = document.body.classList.contains('presenting');
     if (on && !wasOn) { curSlide = null; playCover(); }
-    if (!on && wasOn) { removeCover(); curSlide = null; killPet(); clearBurst(); deliveredTotal = 0; burstGen++; if (cannonAC) { try { cannonAC.close().catch(() => {}); } catch (_) {} cannonAC = null; } }
+    if (!on && wasOn) { removeCover(); curSlide = null; killPet(); clearBurst(); deliveredTotal = 0; burstGen++; }
     wasOn = on;
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -194,28 +194,8 @@
 
   /* ---------- 2b. last-slide burst: messages delivered to the tray re-emerge
      on the final slide of the show (user request 3 Dec) ---------- */
-  let deliveredTotal = 0, burstEls = [], burstGen = 0, burstTimer = null, cannonAC = null;
+  let deliveredTotal = 0, burstEls = [], burstGen = 0, burstTimer = null;
   const clearBurst = () => { clearTimeout(burstTimer); burstTimer = null; burstEls.forEach(e => e.remove()); burstEls = []; };
-  const cannonPop = spark => {
-    if (window.__mfSoundOn === false) return;
-    try {
-      cannonAC = cannonAC || new (window.AudioContext || window.webkitAudioContext)();
-      if (cannonAC.state === 'suspended') cannonAC.resume().catch(() => {});
-      const t = cannonAC.currentTime;
-      const o = cannonAC.createOscillator(), g = cannonAC.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(320 + Math.random() * 180, t);
-      o.frequency.exponentialRampToValueAtTime(70, t + .12);
-      g.gain.setValueAtTime(.1, t); g.gain.exponentialRampToValueAtTime(.001, t + .15);
-      o.connect(g); g.connect(cannonAC.destination); o.start(t); o.stop(t + .17);
-      if (spark) {
-        const c = cannonAC.createOscillator(), cg = cannonAC.createGain();
-        c.type = 'triangle'; c.frequency.value = 1450 + Math.random() * 700;
-        cg.gain.setValueAtTime(.05, t + .03); cg.gain.exponentialRampToValueAtTime(.001, t + .3);
-        c.connect(cg); cg.connect(cannonAC.destination); c.start(t + .03); c.stop(t + .32);
-      }
-    } catch (_) {}
-  };
   const finalBurst = withCannon => {
     clearBurst();
     if (!deliveredTotal || !document.body.classList.contains('presenting')) return;
@@ -225,7 +205,8 @@
     document.body.append(tray); burstEls.push(tray);
     if (reduced() || !withCannon) return;
     // message cannon (user request 3 Dec): celebration volleys while the final
-    // slide is shown - envelopes + confetti + sparkle rings + pop sound.
+    // slide is shown - envelopes + confetti + sparkle rings. Silent: the user
+    // asked for no cannon sound (3 Dec); the film music is unaffected.
     // Live-element cap keeps it smooth, lighter cap on touch devices.
     const r = tray.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + 10;
     const coarse = matchMedia('(pointer: coarse)').matches;
@@ -237,13 +218,16 @@
       const m = document.createElement('div');
       m.className = 'pfx-mini'; m.style.left = ox + 'px'; m.style.top = oy + 'px';
       document.body.append(m); burstEls.push(m);
-      const spread = (Math.random() - .5) * innerWidth * .85;
-      const peakDy = -(innerHeight * (.42 + Math.random() * .38));
-      const lx = ox + spread, ly = innerHeight * (.14 + Math.random() * .55);
+      // aim left across the page (user request 3 Dec): from the tray on the
+      // right toward the upper-left, landing spread across the whole slide.
+      const lx = innerWidth * (.03 + Math.random() * .8);
+      const ly = innerHeight * (.05 + Math.random() * .62);
+      const apexX = (ox + lx) / 2 - innerWidth * (.04 + Math.random() * .12);
+      const apexY = Math.min(oy, ly) - innerHeight * (.16 + Math.random() * .26);
       const rot = (Math.random() * 720 - 360) | 0;
       const a = m.animate([
         { transform: 'translate(-50%,-50%) scale(.4) rotate(0deg)', opacity: 0 },
-        { transform: `translate(calc(-50% + ${spread * .35}px),calc(-50% + ${peakDy}px)) scale(1.15) rotate(${(rot * .5) | 0}deg)`, opacity: 1, offset: .38 },
+        { transform: `translate(calc(-50% + ${apexX - ox}px),calc(-50% + ${apexY - oy}px)) scale(1.15) rotate(${(rot * .5) | 0}deg)`, opacity: 1, offset: .38 },
         { transform: `translate(calc(-50% + ${lx - ox}px),calc(-50% + ${ly - oy}px)) scale(1) rotate(${rot}deg)`, opacity: 1, offset: .78 },
         { transform: `translate(calc(-50% + ${lx - ox}px),calc(-50% + ${ly - oy + 30}px)) scale(.95) rotate(${rot}deg)`, opacity: 0 }
       ], { duration: 2600 + Math.random() * 1400, easing: 'cubic-bezier(.25,.7,.3,1)', fill: 'forwards' });
@@ -256,7 +240,7 @@
         d.className = 'pfx-dot'; d.style.left = ox + 'px'; d.style.top = oy + 'px';
         d.style.background = COLORS[(Math.random() * COLORS.length) | 0];
         document.body.append(d); burstEls.push(d);
-        const ang = (-120 + Math.random() * 120) * Math.PI / 180, dist = 120 + Math.random() * 260;
+        const ang = (-175 + Math.random() * 115) * Math.PI / 180, dist = 150 + Math.random() * 300;
         const a = d.animate([
           { transform: 'translate(-50%,-50%) scale(.7)', opacity: 1 },
           { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px),calc(-50% + ${Math.sin(ang) * dist - 160}px)) scale(1)`, opacity: 1, offset: .5 },
@@ -278,7 +262,6 @@
       for (let i = 0; i < k; i++) setTimeout(fireOne, i * (60 + Math.random() * 30));
       confetti();
       if (volleyN % 3 === 0) sparkle();
-      cannonPop(volleyN % 4 === 0);
       burstTimer = setTimeout(volley, 380 + Math.random() * 170);
     };
     volley();
