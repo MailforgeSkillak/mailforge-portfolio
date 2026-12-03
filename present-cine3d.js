@@ -112,7 +112,7 @@
     };
   }
 
-  function play(canvas, onFin, onEnd) {
+  function play(canvas, onFin, onEnd, onFail) {
     if (!available()) return null;
     const EN = document.documentElement.lang === 'en';
     const mobile = innerWidth < 640;
@@ -342,13 +342,15 @@
     host.append(sndBtn);
 
     // WebAudio score (user request 3 Dec): cinematic and confident, synthesized in
-    // realtime - no audio files, no cost. Dark low pad for the problem scenes, a
-    // lift when the solution portal opens, a quiet pulse + pentatonic arpeggio
-    // while the features run, a warm resolve at the brand screen. On by default;
+    // realtime - no audio files, no cost. Soft swelling pad notes for the problem
+    // scenes, a lift when the solution portal opens, a quiet pulse + pentatonic
+    // arpeggio while the features run, a warm resolve at the brand screen.
+    // No sustained low oscillators (the user heard the old drone as a buzz and
+    // asked it gone, 3 Dec). On by default;
     // browsers block autoplay audio before a gesture, so the context resumes on
     // first click/tap/key (the reduced-motion play button is itself a gesture).
     let ac = null, master = null, noiseBuf = null, soundOn = true;
-    let padOsc = [], padLp = null, arpNext = 0, arpStep = 0, pulseNext = 0, scoreState = '';
+    let padNext = 0, arpNext = 0, arpStep = 0, pulseNext = 0, scoreState = '';
     const CHORDS = {
       dark:    { f: [55, 82.4, 110, 164.8], lp: 260 },        // A1 E2 A2 E3 - sparse, low
       lift:    { f: [65.4, 98, 130.8, 196], lp: 900 },        // C2 G2 C3 G3 - the door opens
@@ -357,19 +359,10 @@
     };
     const ensureAudio = () => {
       if ((ac && ac.state !== 'closed') || !soundOn) return;
-      ac = null; padOsc = []; scoreState = '';
+      ac = null; scoreState = '';
       try {
         ac = new (window.AudioContext || window.webkitAudioContext)();
         master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
-        padLp = ac.createBiquadFilter(); padLp.type = 'lowpass'; padLp.frequency.value = 260; padLp.Q.value = .4;
-        const padGain = ac.createGain(); padGain.gain.value = .05;
-        padLp.connect(padGain); padGain.connect(master);
-        padOsc = CHORDS.dark.f.map((f, i) => {
-          const o = ac.createOscillator(); o.type = i >= 3 ? 'sine' : 'sawtooth';
-          o.frequency.value = f * (1 + (i - 1.5) * .0012);
-          const g = ac.createGain(); g.gain.value = i >= 3 ? .5 : .3;
-          o.connect(g); g.connect(padLp); o.start(); return o;
-        });
         noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
         const d = noiseBuf.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -379,9 +372,20 @@
     const setScore = name => {
       if (!ac || scoreState === name || !CHORDS[name]) return;
       scoreState = name;
-      const c = CHORDS[name], now = ac.currentTime;
-      padOsc.forEach((o, i) => { if (c.f[i]) o.frequency.setTargetAtTime(c.f[i], now, .5); });
-      padLp.frequency.setTargetAtTime(c.lp, now, .6);
+    };
+    // soft pad NOTE (not a drone): a gentle sine + a quiet triangle octave with a
+    // slow swell and full release, re-struck every couple of seconds. No
+    // oscillator ever runs continuously, so there is no hum or buzz.
+    const padNote = (freq, when, vol, dur) => {
+      [['sine', freq, vol], ['triangle', freq * 2, vol * .3]].forEach(pair => {
+        const o = ac.createOscillator(); o.type = pair[0]; o.frequency.value = pair[1];
+        const g = ac.createGain();
+        g.gain.setValueAtTime(.0001, when);
+        g.gain.linearRampToValueAtTime(pair[2], when + .45);
+        g.gain.setValueAtTime(pair[2], when + dur - 1);
+        g.gain.exponentialRampToValueAtTime(.0001, when + dur);
+        o.connect(g); g.connect(master); o.start(when); o.stop(when + dur + .05);
+      });
     };
     const pluck = (freq, when, vol) => {
       const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
@@ -463,6 +467,15 @@
     };
     const show = o => { o.visible = true; };
 
+    // phones whose GPU/driver accepts a WebGL context but renders nothing
+    // (observed on a real device 3 Dec): sample the frame after it is drawn;
+    // if every probe is black, or the context is lost, bail out through onFail
+    // so the caller can swap in the 2D film on a fresh canvas.
+    let failed = false, blankChecked = false;
+    const fail = () => { if (failed || stopped) return; failed = true; cleanup(); onFail && onFail(); };
+    const onLost = e => { e.preventDefault(); fail(); };
+    canvas.addEventListener('webglcontextlost', onLost);
+
     const t0 = performance.now();
     let raf = 0, finFired = false, stopped = false;
     const CUTS = [3, 6, 9, 13, 16, 19, 22];
@@ -497,6 +510,10 @@
       if (ac && soundOn) {
         setScore(ts < 6 ? 'dark' : ts < 9 ? 'lift' : ts < 22 ? 'drive' : 'resolve');
         const nowA = ac.currentTime;
+        {
+          const c = CHORDS[scoreState] || CHORDS.dark;
+          while (padNext < nowA + .4) { if (padNext > nowA - .05) { const w = Math.max(padNext, nowA); padNote(c.f[0], w, .045, 2.7); padNote(c.f[2] || c.f[0] * 2, w + .07, .026, 2.7); } padNext = Math.max(padNext, nowA) + 2.35; }
+        }
         if (scoreState === 'drive' || scoreState === 'resolve') {
           const PENT = [1, 1.189, 1.335, 1.498, 1.782, 2, 2.378];
           while (arpNext < nowA + .35) { if (arpNext > nowA - .05) pluck(261.6 * PENT[arpStep % PENT.length], Math.max(arpNext, nowA), .045); arpStep++; arpNext = Math.max(arpNext, nowA) + .3; }
@@ -665,6 +682,24 @@
       if (t * 1000 >= FILM_MS) { cleanup(); onEnd && onEnd(); return; }
 
       composer.render();
+
+      // once, ~2.5s in (after several frames were presented): a GPU that
+      // accepts a context but paints nothing shows a black frame here
+      if (!blankChecked && t > 2.5 && frameN >= 8) {
+        blankChecked = true;
+        try {
+          const gl = renderer.getContext();
+          const bw = gl.drawingBufferWidth, bh = gl.drawingBufferHeight;
+          const px = new Uint8Array(4);
+          let lit = 0;
+          [[.5,.5],[.3,.3],[.7,.7],[.5,.8],[.2,.6],[.8,.2],[.15,.9],[.9,.9],[.5,.15]].forEach(pt => {
+            px[0] = px[1] = px[2] = 0;
+            gl.readPixels((bw * pt[0]) | 0, (bh * pt[1]) | 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+            if (px[0] + px[1] + px[2] > 18) lit++;
+          });
+          if (!lit) { fail(); return; }
+        } catch (_) {}
+      }
     }
     raf = requestAnimationFrame(frame);
 
@@ -672,6 +707,7 @@
       stopped = true;
       cancelAnimationFrame(raf);
       removeEventListener('resize', resize);
+      canvas.removeEventListener('webglcontextlost', onLost);
       cap.remove(); vig.remove(); grain.remove(); prog.remove(); sndBtn.remove();
       removeEventListener('pointerdown', resumeAudio);
       removeEventListener('keydown', resumeAudio);
