@@ -5,8 +5,9 @@
    through your own mailbox) -> the real features. Captions are verified
    platform/site copy only, hedged scheduling wording kept.
    Polish (3 Dec 2026): env-map reflections, portal light beams, letterbox +
-   grain + chromatic aberration, handheld sway, cut pulses, optional WebAudio
-   sound (off by default), adaptive resolution. */
+   grain + chromatic aberration, handheld sway, cut pulses, synthesized WebAudio
+   score (on by default, resumes on first gesture), skip/build controls lifted
+   above the letterbox, adaptive resolution. */
 (function () {
   'use strict';
   const FILM_MS = 30000;
@@ -325,6 +326,15 @@
     const mkBar = top => { const b = document.createElement('div'); b.style.cssText = 'position:absolute;left:0;right:0;' + (top ? 'top' : 'bottom') + ':0;height:0;background:#000;z-index:3;transition:height .9s cubic-bezier(.7,0,.3,1);pointer-events:none'; host.append(b); return b; };
     const lbT = mkBar(true), lbB = mkBar(false);
     requestAnimationFrame(() => { const bh = (mobile ? 7 : 9) + 'vh'; lbT.style.height = bh; lbB.style.height = bh; });
+    // the letterbox bars would cover the cover's own skip pill and build tag - lift them above the bars
+    const skipEl = document.querySelector('.pfx-cv-skip'), buildEl = document.querySelector('.pfx-cv-build');
+    const liftOld = [];
+    [skipEl, buildEl].forEach(el => {
+      if (!el) return;
+      liftOld.push([el, el.style.zIndex, el.style.bottom]);
+      el.style.zIndex = '7';
+      el.style.bottom = 'calc(' + (mobile ? 7 : 9) + 'vh + ' + (el === skipEl ? '12px' : '60px') + ')';
+    });
     const [nc, nx] = texCanvas(96, 96);
     const ndat = nx.createImageData(96, 96);
     for (let i = 0; i < ndat.data.length; i += 4) { const v = 118 + Math.random() * 40; ndat.data[i] = ndat.data[i + 1] = ndat.data[i + 2] = v; ndat.data[i + 3] = 255; }
@@ -337,26 +347,79 @@
     host.append(prog);
     const sndBtn = document.createElement('button');
     sndBtn.type = 'button';
-    sndBtn.textContent = '🔇';
+    sndBtn.textContent = '🔊';
     sndBtn.title = EN ? 'Sound' : 'الصوت';
     sndBtn.setAttribute('aria-label', EN ? 'Toggle sound' : 'تشغيل الصوت');
     sndBtn.style.cssText = 'position:absolute;top:14px;right:14px;z-index:6;padding:7px 11px;border-radius:999px;border:1px solid rgba(34,211,238,.35);background:rgba(10,15,29,.6);color:#dcebff;font-size:14px;cursor:pointer;opacity:.85';
     host.append(sndBtn);
 
-    // WebAudio: low ambient pad + a whoosh on every scene cut. Off by default.
-    let ac = null, master = null, noiseBuf = null, soundOn = false;
+    // WebAudio score (user request 3 Dec): cinematic and confident, synthesized in
+    // realtime - no audio files, no cost. Dark low pad for the problem scenes, a
+    // lift when the solution portal opens, a quiet pulse + pentatonic arpeggio
+    // while the features run, a warm resolve at the brand screen. On by default;
+    // browsers block autoplay audio before a gesture, so the context resumes on
+    // first click/tap/key (the reduced-motion play button is itself a gesture).
+    let ac = null, master = null, noiseBuf = null, soundOn = true;
+    let padOsc = [], padLp = null, arpNext = 0, arpStep = 0, pulseNext = 0, scoreState = '';
+    const CHORDS = {
+      dark:    { f: [55, 82.4, 110, 164.8], lp: 260 },        // A1 E2 A2 E3 - sparse, low
+      lift:    { f: [65.4, 98, 130.8, 196], lp: 900 },        // C2 G2 C3 G3 - the door opens
+      drive:   { f: [65.4, 98, 130.8, 196], lp: 700 },        // same root, confident
+      resolve: { f: [65.4, 98, 130.8, 220, 293.7], lp: 1400 } // C add9 warmth for the brand
+    };
     const ensureAudio = () => {
-      if (ac || !soundOn) return;
+      if ((ac && ac.state !== 'closed') || !soundOn) return;
+      ac = null; padOsc = []; scoreState = '';
       try {
         ac = new (window.AudioContext || window.webkitAudioContext)();
         master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
-        const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 300; lp.connect(master);
-        [55, 55.6, 110.4].forEach(f => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const g = ac.createGain(); g.gain.value = .045; o.connect(g); g.connect(lp); o.start(); });
+        padLp = ac.createBiquadFilter(); padLp.type = 'lowpass'; padLp.frequency.value = 260; padLp.Q.value = .4;
+        const padGain = ac.createGain(); padGain.gain.value = .05;
+        padLp.connect(padGain); padGain.connect(master);
+        padOsc = CHORDS.dark.f.map((f, i) => {
+          const o = ac.createOscillator(); o.type = i >= 3 ? 'sine' : 'sawtooth';
+          o.frequency.value = f * (1 + (i - 1.5) * .0012);
+          const g = ac.createGain(); g.gain.value = i >= 3 ? .5 : .3;
+          o.connect(g); g.connect(padLp); o.start(); return o;
+        });
         noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
         const d = noiseBuf.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-        master.gain.linearRampToValueAtTime(.85, ac.currentTime + 1.2);
+        master.gain.linearRampToValueAtTime(.8, ac.currentTime + 1.5);
       } catch (_) { ac = null; }
+    };
+    const setScore = name => {
+      if (!ac || scoreState === name || !CHORDS[name]) return;
+      scoreState = name;
+      const c = CHORDS[name], now = ac.currentTime;
+      padOsc.forEach((o, i) => { if (c.f[i]) o.frequency.setTargetAtTime(c.f[i], now, .5); });
+      padLp.frequency.setTargetAtTime(c.lp, now, .6);
+    };
+    const pluck = (freq, when, vol) => {
+      const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(.0001, when); g.gain.exponentialRampToValueAtTime(vol, when + .015);
+      g.gain.exponentialRampToValueAtTime(.0001, when + .38);
+      o.connect(g); g.connect(master); o.start(when); o.stop(when + .45);
+    };
+    const thump = when => {
+      const o = ac.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(120, when); o.frequency.exponentialRampToValueAtTime(48, when + .12);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(.0001, when); g.gain.exponentialRampToValueAtTime(.14, when + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, when + .3);
+      o.connect(g); g.connect(master); o.start(when); o.stop(when + .35);
+    };
+    const chime = () => {
+      if (!ac || !soundOn) return;
+      const now = ac.currentTime;
+      [523.25, 784, 1046.5].forEach((f, i) => {
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain();
+        g.gain.setValueAtTime(.0001, now + i * .09); g.gain.exponentialRampToValueAtTime(.06, now + i * .09 + .02);
+        g.gain.exponentialRampToValueAtTime(.0001, now + i * .09 + 1.4);
+        o.connect(g); g.connect(master); o.start(now + i * .09); o.stop(now + i * .09 + 1.5);
+      });
     };
     const whoosh = () => {
       if (!ac || !soundOn || !noiseBuf) return;
@@ -374,9 +437,13 @@
     sndBtn.addEventListener('click', () => {
       soundOn = !soundOn;
       sndBtn.textContent = soundOn ? '🔊' : '🔇';
-      if (soundOn) { ensureAudio(); if (ac && ac.resume) ac.resume(); }
+      if (soundOn) { ensureAudio(); if (ac && ac.resume) ac.resume().catch(() => {}); if (ac && master) master.gain.setTargetAtTime(.8, ac.currentTime, .3); }
       else if (ac && master) master.gain.setTargetAtTime(0, ac.currentTime, .15);
     });
+    ensureAudio();
+    const resumeAudio = () => { if (ac && ac.state === 'suspended' && soundOn) ac.resume().catch(() => {}); };
+    addEventListener('pointerdown', resumeAudio);
+    addEventListener('keydown', resumeAudio);
 
     const CAPS = [
       [.6, 2.8, 'تكتب الرسالة في مكان، والتصميم في مكان آخر، وقائمة العملاء في جدول', 'You write the message in one place, the design in another, contacts in a sheet'],
@@ -416,6 +483,7 @@
     function frame() {
       if (stopped) return;
       raf = requestAnimationFrame(frame);
+      if ((frameN & 31) === 0) sndBtn.dataset.ac = ac ? ac.state : 'no-ac';
       const nowMs = performance.now();
       const dtF = nowMs - lastMs; lastMs = nowMs;
       const t = (nowMs - t0) / 1000;
@@ -430,10 +498,24 @@
       }
 
       // scene-cut pulse (bloom kick + whoosh when sound is on)
-      if (cutI < CUTS.length && ts >= CUTS[cutI]) { cutI++; pulse = .3; whoosh(); }
+      if (cutI < CUTS.length && ts >= CUTS[cutI]) { const cut = CUTS[cutI++]; pulse = .3; whoosh(); if (cut === 9 || cut === 22) chime(); }
       pulse = Math.max(0, pulse - dtF * .0011);
       if ((frameN++ & 3) === 0) grain.style.backgroundPosition = ((Math.random() * 96) | 0) + 'px ' + ((Math.random() * 96) | 0) + 'px';
       prog.style.width = (ts / 30 * 100).toFixed(2) + '%';
+
+      // the score follows the story: dark -> lift -> drive -> resolve, outro fade
+      try {
+      if (ac && soundOn) {
+        setScore(ts < 6 ? 'dark' : ts < 9 ? 'lift' : ts < 22 ? 'drive' : 'resolve');
+        const nowA = ac.currentTime;
+        if (scoreState === 'drive' || scoreState === 'resolve') {
+          const PENT = [1, 1.189, 1.335, 1.498, 1.782, 2, 2.378];
+          while (arpNext < nowA + .35) { if (arpNext > nowA - .05) pluck(261.6 * PENT[arpStep % PENT.length], Math.max(arpNext, nowA), .045); arpStep++; arpNext = Math.max(arpNext, nowA) + .3; }
+          while (pulseNext < nowA + .35) { if (pulseNext > nowA - .05) thump(Math.max(pulseNext, nowA)); pulseNext = Math.max(pulseNext, nowA) + .6; }
+        }
+        if (ts > 24.4) master.gain.setTargetAtTime(0, nowA, 1.2);
+      }
+      } catch (e) { sndBtn.dataset.err = String(e && e.message || e).slice(0, 80); }
       if (ts > 23.2 && lbT.style.height !== '0px') { lbT.style.height = '0px'; lbB.style.height = '0px'; }
 
       // stars + sparks drift
@@ -603,7 +685,10 @@
       cancelAnimationFrame(raf);
       removeEventListener('resize', resize);
       cap.remove(); vig.remove(); lbT.remove(); lbB.remove(); grain.remove(); prog.remove(); sndBtn.remove();
-      try { if (ac) ac.close(); } catch (_) {}
+      liftOld.forEach(([el, z, b]) => { el.style.zIndex = z; el.style.bottom = b; });
+      removeEventListener('pointerdown', resumeAudio);
+      removeEventListener('keydown', resumeAudio);
+      try { if (ac) ac.close().catch(() => {}); } catch (_) {}
       try { renderer.dispose(); composer.passes.length = 0; } catch (_) {}
     }
     return cleanup;
