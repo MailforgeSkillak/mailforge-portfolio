@@ -35,7 +35,7 @@
     coverEl.innerHTML =
       '<canvas class="pfx-cine"></canvas>' +
       '<div class="pfx-cv-final">' +
-        '<img class="pfx-cv-logo" src="assets/mailforge-logo.png" alt="MailForge">' +
+        '<img class="pfx-cv-logo" src="assets/mailforge-logo.png" alt="MailForge" width="512" height="512">' +
         '<div class="pfx-cv-brand">MAILFORGE</div>' +
         '<div class="pfx-cv-by">by SKILLAK</div>' +
         '<div class="pfx-cv-verbs">Create. Manage. Automate. Analyze.</div>' +
@@ -332,6 +332,8 @@
       drag: null, trailPts: [], stat: (Math.random() * PET_STATS.length) | 0
     };
     pet = st;
+    const say = (t, ms) => { toast.textContent = t; toast.style.opacity = 1; clearTimeout(st.toastT); st.toastT = setTimeout(() => { toast.style.opacity = 0; }, ms || 2400); };
+    say(document.documentElement.lang === 'en' ? '\u2709\uFE0F Chase the envelope, grab it and toss it into the box!' : '\u2709\uFE0F \u0637\u0627\u0631\u062f \u0627\u0644\u0645\u063a\u0644\u0641\u060c \u0627\u0645\u0633\u0643\u0647 \u0648\u0627\u0631\u0645\u0647 \u0641\u064a \u0627\u0644\u0635\u0646\u062f\u0648\u0642!', 5200);
     const W = () => innerWidth - 86, H = () => innerHeight - 70;
     const WPS = [[.12, .16], [.86, .14], [.88, .68], [.5, .1], [.14, .72], [.6, .82]];
     let wpIdx = 0;
@@ -372,9 +374,7 @@
         const a = d.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px),calc(-50% + ${Math.sin(ang) * dist}px)) scale(1)`, opacity: 0 }], { duration: 480 + Math.random() * 200, easing: 'ease-out' });
         a.onfinish = () => d.remove();
       }
-      toast.textContent = (document.documentElement.lang === 'en' ? 'Delivered! \u00d7' : '\u062a\u0645 \u0627\u0644\u062a\u0648\u0635\u064a\u0644! \u00d7') + st.deliveries;
-      toast.style.opacity = 1;
-      setTimeout(() => { toast.style.opacity = 0; }, 1500);
+      say((document.documentElement.lang === 'en' ? 'Delivered! \u00d7' : '\u062a\u0645 \u0627\u0644\u062a\u0648\u0635\u064a\u0644! \u00d7') + st.deliveries, 1500);
     };
     const deliver = () => {
       if (st.mode === 'deliver' || st.trayGone) return;
@@ -481,6 +481,7 @@
         st.vy = clamp((b.y - a.y) / dtp * 16, -26, 26);
       }
       if (inTray(st.x + 38, st.y + 22)) { deliver(); return; }
+      if (Math.hypot(st.vx, st.vy) > 6) say(document.documentElement.lang === 'en' ? 'Close! Toss it inside the box \uD83D\uDCEC' : '\u0642\u0631\u064a\u0628! \u0627\u0631\u0645\u0647 \u062f\u0627\u062e\u0644 \u0627\u0644\u0635\u0646\u062f\u0648\u0642 \uD83D\uDCEC');
       st.mode = 'fling';
     });
     el.addEventListener('pointercancel', () => { if (st.mode === 'drag') { st.drag = null; st.mode = 'fling'; } });
