@@ -349,7 +349,7 @@
     // asked it gone, 3 Dec). On by default;
     // browsers block autoplay audio before a gesture, so the context resumes on
     // first click/tap/key (the reduced-motion play button is itself a gesture).
-    let ac = null, master = null, noiseBuf = null, soundOn = true;
+    let ac = null, master = null, soundOn = true;
     let padNext = 0, arpNext = 0, arpStep = 0, pulseNext = 0, scoreState = '';
     const CHORDS = {
       dark:    { f: [55, 82.4, 110, 164.8], lp: 260 },        // A1 E2 A2 E3 - sparse, low
@@ -363,9 +363,6 @@
       try {
         ac = new (window.AudioContext || window.webkitAudioContext)();
         master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
-        noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
-        const d = noiseBuf.getChannelData(0);
-        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
         master.gain.linearRampToValueAtTime(.8, ac.currentTime + 1.5);
       } catch (_) { ac = null; }
     };
@@ -412,19 +409,6 @@
         g.gain.exponentialRampToValueAtTime(.0001, now + i * .09 + 1.4);
         o.connect(g); g.connect(master); o.start(now + i * .09); o.stop(now + i * .09 + 1.5);
       });
-    };
-    const whoosh = () => {
-      if (!ac || !soundOn || !noiseBuf) return;
-      try {
-        const now = ac.currentTime, dur = .55;
-        const src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-        const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
-        bp.frequency.setValueAtTime(280, now); bp.frequency.exponentialRampToValueAtTime(2400, now + dur * .8);
-        const g = ac.createGain(); g.gain.setValueAtTime(.0001, now);
-        g.gain.exponentialRampToValueAtTime(.16, now + .1); g.gain.exponentialRampToValueAtTime(.0001, now + dur);
-        src.connect(bp); bp.connect(g); g.connect(ac.destination);
-        src.start(now); src.stop(now + dur + .05);
-      } catch (_) {}
     };
     sndBtn.addEventListener('click', () => {
       soundOn = !soundOn;
@@ -499,8 +483,8 @@
         ftAcc = 0; ftN = 0; govT = nowMs;
       }
 
-      // scene-cut pulse (bloom kick + whoosh when sound is on)
-      if (cutI < CUTS.length && ts >= CUTS[cutI]) { const cut = CUTS[cutI++]; pulse = .3; whoosh(); if (cut === 9 || cut === 22) chime(); }
+      // scene-cut pulse (bloom kick; a chime on the two big beats - no noise layers anywhere)
+      if (cutI < CUTS.length && ts >= CUTS[cutI]) { const cut = CUTS[cutI++]; pulse = .3; if (cut === 9 || cut === 22) chime(); }
       pulse = Math.max(0, pulse - dtF * .0011);
       if ((frameN++ & 3) === 0) grain.style.backgroundPosition = ((Math.random() * 96) | 0) + 'px ' + ((Math.random() * 96) | 0) + 'px';
       prog.style.width = (ts / 30 * 100).toFixed(2) + '%';
