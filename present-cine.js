@@ -135,7 +135,7 @@
       [3.2, 5.8, 'ربط رسمي عبر OAuth، بلا كلمة مرور بريدك داخل المنصة', 'Official OAuth connection - your mailbox password never enters MailForge'],
       [13.2, 15.8, 'محرر مرئي، ومتغيرات لكل مستلم، وفحص للرسالة قبل الإرسال', 'Visual editor, per-recipient variables, and a pre-send message check'],
       [16.2, 18.8, 'استيراد من CSV وExcel وGoogle Sheets دون تكرار', 'Import from CSV, Excel and Google Sheets, deduplicated'],
-      [19.2, 21.8, 'الرسائل المجدولة تُرسل من الخادم حتى لو أُغلقت المنصة', 'Scheduled messages send from the server even with the platform closed']
+      [19.2, 21.8, 'الجدولة مصممة لتُرسل من الخادم في الخلفية، دون ضمان للتنفيذ أو التوقيت', 'Scheduling is designed to send from the server in the background, with no promise of execution or timing']
     ];
     const caption = ts => {
       const m = CAPS.find(x => ts >= x[0] && ts <= x[1]);
@@ -216,7 +216,7 @@
         }
         c.restore();
       }],
-      ['AUTOMATE', 'أتمتة', C.orange, ['جدولة سحابية كل 5 دقائق', 'Cloud scheduling every 5 minutes'], (c, x, y, s) => { // cycle arrows
+      ['AUTOMATE', 'أتمتة', C.orange, ['جدولة سحابية مصممة لدورة كل 5 دقائق', 'Cloud scheduling designed for a 5-minute cycle'], (c, x, y, s) => { // cycle arrows
         c.save(); c.translate(x, y); c.strokeStyle = C.orange; c.lineWidth = s * .1; c.lineCap = 'round';
         c.beginPath(); c.arc(0, 0, s * .3, -.4, 2.2); c.stroke();
         c.beginPath(); c.arc(0, 0, s * .3, 2.7, 5.4); c.stroke();
