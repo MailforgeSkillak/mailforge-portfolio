@@ -88,6 +88,7 @@
     coverKey = null;
     if (cineStop) { cineStop(); cineStop = null; }
     el.classList.add('go');
+    if (window.__mfPresNext) window.__mfPresNext();
     setTimeout(() => el.classList.add('pfx-out'), reduced() ? 0 : 420);
     setTimeout(() => { if (coverEl === el) coverEl = null; el.remove(); }, reduced() ? 400 : 950);
   };
