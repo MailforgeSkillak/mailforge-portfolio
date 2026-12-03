@@ -387,7 +387,7 @@
     ['▦', 'اختر قالبًا وعدّله', 'Pick a template and edit it', 'من مكتبة 146 قالبًا أو قالب فارغ أو المصمم الذكي، وعدّل في المحرر المرئي مع حفظ تلقائي.', 'From the 146-template library, a blank template or the smart designer, then edit in the visual editor with autosave.', '146+ · Editor'],
     ['{ }', 'أضف المتغيرات', 'Add variables', 'ضع اسم المستلم وحقوله في النص أو العنوان أو الزر أو الرابط، وتُستبدل عند الإرسال بقيم كل مستلم.', 'Put the recipient name and fields in the text, subject, button or link, and they are replaced with each recipient’s values at send time.', '13 field types'],
     ['✓', 'افحص قبل الإرسال', 'Check before sending', 'درجة من 100 وملاحظات للتحسين، ويمكنك إرسال نسخة اختبار إلى بريدك.', 'A score out of 100 with improvement notes, and you can send a test copy to your own mailbox.', 'Score /100'],
-    ['➤', 'أرسل أو جدول', 'Send or schedule', 'أرسل الآن أو حدّد موعدًا، فتُرسل المجدولة من الخادم حتى لو أُغلقت المنصة.', 'Send now or pick a time, and scheduled messages are sent from the server even if the platform is closed.', 'Now · Scheduled'],
+    ['➤', 'أرسل أو جدول', 'Send or schedule', 'أرسل الآن أو حدّد موعدًا؛ الجدولة مصممة للإرسال من الخادم حتى مع إغلاق المنصة، دون ضمان للتنفيذ أو التوقيت.', 'Send now or pick a time; scheduling is designed to send from the server even if the platform is closed, with no promise of execution or timing.', 'Now · Scheduled'],
     ['↗', 'تابع النتائج', 'Track results', 'صفحة نتائج لكل حملة: مرسل ومفتوح ومنقور وفاشل ومعلّق، مع بحث وتصدير CSV. تتبع الفتح تقديري.', 'A results page for each campaign: sent, opened, clicked, failed and pending, with search and CSV export. Open tracking is an estimate.', 'CSV export']
   ];
   sec.innerHTML = `<div class="section-head reveal"><div class="eyebrow">How to use</div><h2 ${D('طريقة الاستخدام: <span>من الحساب إلى النتيجة في 8 خطوات.</span>', 'How to use it: <span>from account to result in 8 steps.</span>')}</h2><p ${D('اضغط أي خطوة أو دعها تتحرك تلقائيًا.', 'Tap any step, or let it play automatically.')}</p></div>
@@ -483,7 +483,7 @@
   if (!ref) return;
   const D = (ar, en) => `data-en="${en.replace(/"/g, '&quot;')}">${ar}`;
   const FEED = [
-    ['10:00', 'sched', 'المجدول السحابي يلتقط رسالة مجدولة (دورة كل 5 دقائق)', 'Cloud scheduler picks up a scheduled message (runs every 5 minutes)', 'sent', 'أُرسلت', 'Sent'],
+    ['10:00', 'sched', 'المجدول السحابي يلتقط رسالة مجدولة (مصمم لدورة كل 5 دقائق تقريبًا)', 'Cloud scheduler picks up a scheduled message (designed for a cycle of about every 5 minutes)', 'sent', 'أُرسلت', 'Sent'],
     ['10:05', 'bounce', 'فحص تلقائي لتقارير ارتداد Outlook مع نفس الدورة', 'Automatic Outlook bounce-report scan on the same cycle', 'ok', 'لا ارتدادات', 'No bounces'],
     ['10:12', 'open', 'مستلم فتح الرسالة (إشارة تقديرية)', 'A recipient opened the message (estimated signal)', 'open', 'فتح', 'Opened'],
     ['10:20', 'click', 'نقرة على الزر الرئيسي داخل الرسالة', 'A click on the main button inside the message', 'click', 'نقرة', 'Clicked'],
