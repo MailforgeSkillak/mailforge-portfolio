@@ -140,7 +140,17 @@
   const jb = document.createElement('nav'); jb.className = 'jump-bar'; jb.setAttribute('aria-label', 'انتقال سريع');
   jb.innerHTML = jumps.map(j => `<a href="#${j[0]}" data-en="${j[2]}">${j[1]}</a>`).join('');
   const hdr = $('.site-header'); hdr?.after(jb);
-  const jio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('a', jb).forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on && jb.scrollWidth > jb.clientWidth) a.scrollIntoView({ inline: 'center', block: 'nearest' }); }); }), { rootMargin: '-35% 0px -55% 0px' });
+  // scroll the active pill into view horizontally WITHOUT touching page scroll
+  // (Element.scrollIntoView with block:'nearest' still scrolled the page and
+  // canceled the smooth anchor scroll to top - the back-to-start bug, 3 Dec)
+  const centerPill = a => {
+    if (jb.scrollWidth <= jb.clientWidth) return;
+    const max = jb.scrollWidth - jb.clientWidth;
+    const start = Math.min(Math.max(a.offsetLeft - (jb.clientWidth - a.offsetWidth) / 2, 0), max);
+    const rtl = getComputedStyle(jb).direction === 'rtl';
+    jb.scrollTo({ left: rtl ? start - max : start });
+  };
+  const jio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('a', jb).forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) centerPill(a); }); }), { rootMargin: '-35% 0px -55% 0px' });
   jumps.forEach(j => { const s = $('#' + j[0]); s && jio.observe(s); });
 
   // ---------- English toggle (full dictionary translation) ----------
@@ -468,6 +478,21 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const id = a.getAttribute('href').slice(1); const t = id && document.getElementById(id);
+    // back-to-start: drive the scroll in JS (3 Dec) - the native anchor scroll was a
+    // no-op when #top sat on the sticky header, and a long smooth ride gets canceled
+    // by scroll-anchoring layout shifts on very long pages (mobile). Jump instantly
+    // for long distances, smooth for short ones.
+    if (id === 'top') {
+      e.preventDefault();
+      if (window.scrollY > 15000) {
+        // long jump: truly instant (CSS smooth would still animate 'auto' and can
+        // be canceled by scroll anchoring) - force it off for this one jump
+        const de = document.documentElement, prev = de.style.scrollBehavior;
+        de.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); de.style.scrollBehavior = prev;
+      } else window.scrollTo({ top: 0, behavior: 'smooth' });
+      try { history.replaceState(null, '', '#top'); } catch (_) {}
+      return;
+    }
     if (!t || !t.classList || !t.classList.contains('lm-hidden')) return;
     const g = groups.find(g => g.secs.includes(t)); if (!g) return;
     e.preventDefault(); setGroup(g, true);
