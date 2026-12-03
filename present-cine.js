@@ -77,6 +77,7 @@
 
   function play(canvas, onFin, onEnd) {
     dead = false;
+    canvas.style.opacity = 1;
     const ctx = canvas.getContext('2d');
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     let W = innerWidth, H = innerHeight;
