@@ -199,13 +199,12 @@
   const finalBurst = withCannon => {
     clearBurst();
     if (!deliveredTotal || !document.body.classList.contains('presenting')) return;
-    // cannon assembly (user request 3 Dec): an angled barrel on a base with the
-    // delivery tray as its ammo box. Shown on the last two slides, fires on the
+    // cannon assembly: the delivery tray is the cannon's body - the barrel
+    // rises out of the box opening, muzzle up-left, so it reads as one object. Shown on the last two slides, fires on the
     // last one only. Silent by request; reduced-motion gets the still assembly.
     const cannon = document.createElement('div');
     cannon.className = 'pfx-cannon';
     cannon.innerHTML =
-      '<div class="pc-base"></div>' +
       '<div class="pc-barrel"><div class="pc-muzzle"></div></div>' +
       '<div class="pfx-tray counted pfx-tray-final"><div class="pt-glow" style="opacity:1"></div><div class="pt-slot"></div><div class="pt-box"></div><div class="pt-count">' + deliveredTotal + '</div></div>';
     document.body.append(cannon); burstEls.push(cannon);
