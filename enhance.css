@@ -96,7 +96,7 @@ body.notes-off [data-note]{display:none!important}
 body.sections-hidden-ready [data-hidden-section]{display:none!important}
 /* Presentation mode */
 body.presenting{overflow:hidden}
-body.presenting .site-header,body.presenting .site-footer,body.presenting .fx-dots,body.presenting .mf-float-cta,body.presenting .back-to-top,body.presenting .present-btn,body.presenting .scroll-hint{display:none!important}
+body.presenting .site-header,body.presenting .site-footer,body.presenting .fx-dots,body.presenting .mf-float-cta,body.presenting .back-to-top,body.presenting .present-btn,body.presenting .scroll-hint,body.presenting .how-present{display:none!important}
 body.presenting main>section{display:none!important}
 body.presenting main>section.pres-cur{display:block!important;position:fixed;inset:0;z-index:90;overflow-y:auto;background:var(--bg);padding:48px max(22px,calc((100% - 1180px)/2)) 110px!important;margin:0!important;width:auto!important;max-width:none!important;animation:slideIn .55s cubic-bezier(.2,.7,.2,1)}
 body.presenting main>section.pres-cur.hero{display:grid!important;align-content:center}
