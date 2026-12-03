@@ -424,6 +424,7 @@
     };
     sndBtn.addEventListener('click', () => {
       soundOn = !soundOn;
+      window.__mfSoundOn = soundOn; // the final-slide cannon respects the same toggle
       sndBtn.textContent = soundOn ? '🔊' : '🔇';
       if (soundOn) { ensureAudio(); if (ac && ac.resume) ac.resume().catch(() => {}); if (ac && master) master.gain.setTargetAtTime(.8, ac.currentTime, .3); }
       else if (ac && master) master.gain.setTargetAtTime(0, ac.currentTime, .15);
