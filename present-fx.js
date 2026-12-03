@@ -199,16 +199,30 @@
   const finalBurst = withCannon => {
     clearBurst();
     if (!deliveredTotal || !document.body.classList.contains('presenting')) return;
-    const tray = document.createElement('div');
-    tray.className = 'pfx-tray counted pfx-tray-final';
-    tray.innerHTML = '<div class="pt-glow" style="opacity:1"></div><div class="pt-slot"></div><div class="pt-box"></div><div class="pt-count">' + deliveredTotal + '</div>';
-    document.body.append(tray); burstEls.push(tray);
-    if (reduced() || !withCannon) return;
+    // cannon assembly (user request 3 Dec): an angled barrel on a base with the
+    // delivery tray as its ammo box. Shown on the last two slides, fires on the
+    // last one only. Silent by request; reduced-motion gets the still assembly.
+    const cannon = document.createElement('div');
+    cannon.className = 'pfx-cannon';
+    cannon.innerHTML =
+      '<div class="pc-base"></div>' +
+      '<div class="pc-barrel"><div class="pc-muzzle"></div></div>' +
+      '<div class="pfx-tray counted pfx-tray-final"><div class="pt-glow" style="opacity:1"></div><div class="pt-slot"></div><div class="pt-box"></div><div class="pt-count">' + deliveredTotal + '</div></div>';
+    document.body.append(cannon); burstEls.push(cannon);
+    const cap = document.createElement('div');
+    cap.className = 'pc-delivered';
+    cap.textContent = document.documentElement.lang === 'en' ? deliveredTotal + (deliveredTotal === 1 ? ' message delivered' : ' messages delivered') : 'وصلت ' + deliveredTotal + ' رسالة';
+    cannon.append(cap);
+    if (reduced()) return;
+    cannon.querySelector('.pt-count').animate(
+      [{ transform: 'scale(.4)' }, { transform: 'scale(1.45)', offset: .55 }, { transform: 'scale(1)' }],
+      { duration: 620, easing: 'cubic-bezier(.2,.9,.3,1.4)' });
+    const mz = cannon.querySelector('.pc-muzzle').getBoundingClientRect();
+    const ox = mz.left + mz.width / 2, oy = mz.top + mz.height / 2;
     // message cannon (user request 3 Dec): celebration volleys while the final
     // slide is shown - envelopes + confetti + sparkle rings. Silent: the user
     // asked for no cannon sound (3 Dec); the film music is unaffected.
     // Live-element cap keeps it smooth, lighter cap on touch devices.
-    const r = tray.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + 10;
     const coarse = matchMedia('(pointer: coarse)').matches;
     const capN = coarse ? 24 : 40;
     let live = 0, volleyN = 0;
@@ -216,7 +230,9 @@
       if (live >= capN) return;
       live++;
       const m = document.createElement('div');
-      m.className = 'pfx-mini'; m.style.left = ox + 'px'; m.style.top = oy + 'px';
+      const sz = .8 + Math.random() * .45;
+      m.className = 'pfx-mini' + (Math.random() < .22 ? (Math.random() < .5 ? ' alt-cyan' : ' alt-green') : '');
+      m.style.left = ox + 'px'; m.style.top = oy + 'px';
       document.body.append(m); burstEls.push(m);
       // aim left across the page (user request 3 Dec): from the tray on the
       // right toward the upper-left, landing spread across the whole slide.
@@ -227,9 +243,9 @@
       const rot = (Math.random() * 720 - 360) | 0;
       const a = m.animate([
         { transform: 'translate(-50%,-50%) scale(.4) rotate(0deg)', opacity: 0 },
-        { transform: `translate(calc(-50% + ${apexX - ox}px),calc(-50% + ${apexY - oy}px)) scale(1.15) rotate(${(rot * .5) | 0}deg)`, opacity: 1, offset: .38 },
-        { transform: `translate(calc(-50% + ${lx - ox}px),calc(-50% + ${ly - oy}px)) scale(1) rotate(${rot}deg)`, opacity: 1, offset: .78 },
-        { transform: `translate(calc(-50% + ${lx - ox}px),calc(-50% + ${ly - oy + 30}px)) scale(.95) rotate(${rot}deg)`, opacity: 0 }
+        { transform: `translate(calc(-50% + ${apexX - ox}px),calc(-50% + ${apexY - oy}px)) scale(${1.15 * sz}) rotate(${(rot * .5) | 0}deg)`, opacity: 1, offset: .38 },
+        { transform: `translate(calc(-50% + ${lx - ox}px),calc(-50% + ${ly - oy}px)) scale(${sz}) rotate(${rot}deg)`, opacity: 1, offset: .78 },
+        { transform: `translate(calc(-50% + ${lx - ox}px),calc(-50% + ${ly - oy + 30}px)) scale(${.95 * sz}) rotate(${rot}deg)`, opacity: 0 }
       ], { duration: 2600 + Math.random() * 1400, easing: 'cubic-bezier(.25,.7,.3,1)', fill: 'forwards' });
       a.onfinish = () => { m.remove(); live--; };
     };
@@ -256,14 +272,38 @@
       const ra = ring.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(9)', opacity: 0 }], { duration: 480, easing: 'ease-out' });
       ra.onfinish = () => ring.remove();
     };
-    const volley = () => {
-      volleyN++;
-      const k = 3 + ((Math.random() * 3) | 0);
-      for (let i = 0; i < k; i++) setTimeout(fireOne, i * (60 + Math.random() * 30));
-      confetti();
-      if (volleyN % 3 === 0) sparkle();
-      burstTimer = setTimeout(volley, 380 + Math.random() * 170);
+    const flash = () => {
+      const f = document.createElement('div');
+      f.className = 'pc-flash'; f.style.left = ox + 'px'; f.style.top = oy + 'px';
+      document.body.append(f); burstEls.push(f);
+      const fa = f.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(2.6)', opacity: 0 }], { duration: 260, easing: 'ease-out' });
+      fa.onfinish = () => f.remove();
+      for (let i = 0; i < 2; i++) {
+        const sm = document.createElement('div');
+        sm.className = 'pc-smoke'; sm.style.left = ox + 'px'; sm.style.top = oy + 'px';
+        document.body.append(sm); burstEls.push(sm);
+        const dx = -(30 + Math.random() * 60), dy = -(20 + Math.random() * 40);
+        const sa = sm.animate([{ transform: 'translate(-50%,-50%) scale(.5)', opacity: .55 }, { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1.9)`, opacity: 0 }], { duration: 900 + Math.random() * 500, easing: 'ease-out' });
+        sa.onfinish = () => sm.remove();
+      }
+      // recoil kick, opposite the firing direction
+      cannon.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(9px,7px)', offset: .25 }, { transform: 'translate(0,0)' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.3,1)' });
     };
+    const fireVolley = salvo => {
+      volleyN++;
+      const k = salvo ? 9 : 3 + ((Math.random() * 3) | 0);
+      for (let i = 0; i < k; i++) setTimeout(fireOne, i * (salvo ? 45 : 60 + Math.random() * 30));
+      confetti();
+      if (salvo) confetti();
+      if (salvo || volleyN % 3 === 0) sparkle();
+      flash();
+    };
+    const volley = () => { fireVolley(volleyN === 0); burstTimer = setTimeout(volley, 380 + Math.random() * 170); };
+    if (!withCannon) return;
+    // click the cannon to fire an extra salvo (user request 3 Dec)
+    cannon.classList.add('clickable');
+    cannon.title = document.documentElement.lang === 'en' ? 'Click to fire again' : 'اضغط لإطلاق تاني';
+    cannon.addEventListener('click', () => { if (burstTimer) fireVolley(true); });
     volley();
   };
   // user request 3 Dec: the tray stays hidden through the show, returns on the
