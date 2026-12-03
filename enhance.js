@@ -106,16 +106,6 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   // ---- presentation mode ----
   const bar = document.createElement('div'); bar.className = 'pres-bar';
   bar.innerHTML = '<span class="pres-grip" data-grip title="اسحب لنقل الشريط — يثبَّت أعلى أو أسفل الشاشة">⠿</span><button data-a="prev" aria-label="السابق" title="الشريحة السابقة">←</button><span class="pres-count"></span><button data-a="next" aria-label="التالي" title="الشريحة التالية">→</button><input class="pres-jump" type="number" min="1" value="1" aria-label="اذهب إلى شريحة برقمها" title="اكتب رقم الشريحة ثم Enter"><button data-a="list" title="قائمة الشرائح: انتقال سريع وتخطي">☰</button><button data-a="pet" title="المغلف المرح: طارده، ارمه، ووصّله للصندوق">✉️</button><span class="pres-title"></span><button data-a="tools" aria-label="أدوات العرض" title="أدوات العرض">⋯</button><button data-a="min" aria-label="إخفاء الشريط" title="إخفاء الشريط — تبقى الأسهم فقط">▾</button><button data-a="exit" aria-label="خروج" title="خروج (Esc)">✕</button><button data-a="expand" class="pres-expand" title="إظهار شريط التحكم">▸</button><div class="pres-tools" hidden><div class="pt-group"><b>العرض</b><button data-a="details" title="تضمين الأقسام التفصيلية في العرض" aria-pressed="false">التفاصيل</button><button data-a="skip" title="تخطي هذه الشريحة في العرض الحالي">تخطي</button><button data-a="notes" title="إظهار/إخفاء الملاحظات (N)">ملاحظات</button><button data-a="full" title="ملء الشاشة (F)">⛶</button></div><div class="pt-group"><b>الحركة</b><button data-a="auto" title="تشغيل تلقائي">⏵</button><select class="pres-auto-s" title="ثواني كل شريحة"><option>8</option><option>5</option><option>12</option><option>20</option><option>30</option></select></div><div class="pt-group"><b>أدوات</b><button data-a="zoomout" title="تصغير (−)">−</button><button data-a="zoomin" title="تكبير (+)">+</button><select class="pres-font" title="نوع الخط"><option value="">الخط</option><option value="Cairo">Cairo</option><option value="Tajawal">Tajawal</option><option value="Changa">Changa</option></select><button data-a="laser" title="مؤشر ليزر (L)">🔴</button></div><div class="pt-group"><b>الشريط</b><button data-a="dock" title="تثبيت الشريط أعلى/أسفل">⇅</button><button data-a="collapse" title="طيّ الشريط إلى مقبض صغير">▾</button></div></div>';
-  // RTL: "next" follows the reading direction (points and sits to the left in Arabic)
-  const syncNavDir = () => {
-    const rtl = document.documentElement.dir === 'rtl';
-    const pv = $('[data-a=prev]', bar), nx = $('[data-a=next]', bar), cnt = $('.pres-count', bar);
-    if (!pv || !nx || !cnt) return;
-    pv.textContent = rtl ? '\u2192' : '\u2190';
-    nx.textContent = rtl ? '\u2190' : '\u2192';
-  };
-  syncNavDir();
-  new MutationObserver(syncNavDir).observe(document.documentElement, { attributes: true, attributeFilter: ['dir', 'lang'] });
   const pbar = document.createElement('div'); pbar.className = 'pres-prog'; pbar.innerHTML = '<i></i>';
   const pbtn = document.createElement('button'); pbtn.className = 'present-btn'; pbtn.type = 'button'; pbtn.textContent = '▶ وضع العرض';
   document.body.append(bar, pbar, pbtn);
@@ -166,7 +156,7 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   addEventListener('pointermove', e => { if (!laser.hidden) laser.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
   const fs = () => { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
   const go = (i, dir = 1) => { if (!list.length) return; idx = Math.max(0, Math.min(list.length - 1, i)); list.forEach((s, k) => s.classList.toggle('pres-cur', k === idx));
-    list[idx].style.setProperty('--dir', dir > 0 ? '40px' : '-40px'); list[idx].scrollTop = 0;
+    list[idx].style.setProperty('--dir', dir > 0 ? '-40px' : '40px'); list[idx].scrollTop = 0;
     if (chaps.dataset.lang !== document.documentElement.lang) renderChaps();
     chaps.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', CHAPTERS[k].ids.includes(list[idx].id)));
     $('.pres-count', bar).textContent = `${idx + 1} / ${list.length}`; const lt = label(list[idx]); $('.pres-title', bar).textContent = window.__mfT ? window.__mfT(lt) : lt; $('i', pbar).style.width = ((idx + 1) / list.length * 100) + '%';
@@ -210,12 +200,12 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
   addEventListener('keydown', e => { if (!document.body.classList.contains('presenting')) { if (e.key.toLowerCase() === 'p' && !/input|textarea/i.test(e.target.tagName) && !e.ctrlKey && !e.metaKey) start(); return; }
     if (/^(input|select|textarea)$/i.test(e.target.tagName || '') && /^Arrow/.test(e.key)) return;
-    const fwd = document.documentElement.dir === 'rtl' ? -1 : 1;
-    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(idx + (e.key === 'ArrowRight' ? fwd : 1), e.key === 'ArrowRight' && fwd === -1 ? -1 : 1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(idx - (e.key === 'ArrowLeft' ? fwd : 1), e.key === 'ArrowLeft' && fwd === -1 ? 1 : -1); }
+    // arrows are spatial, not directional (user decision 3 Dec 2026): right = next, left = prev, in both LTR and RTL
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(idx + 1, 1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(idx - 1, -1); }
     if (e.key === 'Escape') stop(); if (e.key.toLowerCase() === 'n') toggleNotes(); if (e.key === 'Home') go(0); if (e.key === 'End') go(list.length - 1);
     if (e.key.toLowerCase() === 'f') fs(); if (e.key.toLowerCase() === 'h') setBarHidden(!document.body.classList.contains('pres-bar-hidden')); if (e.key === '+' || e.key === '=') setZoom(.1); if (e.key === '-') setZoom(-.1); if (e.key.toLowerCase() === 'l') setLaser(laser.hidden); });
   let tx = null; addEventListener('touchstart', e => { if (document.body.classList.contains('presenting')) tx = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 70) go(idx + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); }, { passive: true });
+  addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 70) go(idx + (d > 0 ? 1 : -1), d > 0 ? 1 : -1); }, { passive: true });
   addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('presenting')) {/* stay in presenting; exit via button */} });
 
   loadControls().then(applyControls);
