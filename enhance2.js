@@ -475,3 +475,36 @@
   let langT; new MutationObserver(() => { clearTimeout(langT); langT = setTimeout(syncChips, 120); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
   build();
 })();
+
+/* layer 11: platform activity (3 Dec 2026) - what the platform does day to day, demo data only */
+(() => {
+  if (document.getElementById('platform-activity')) return;
+  const ref = document.getElementById('sending-lifecycle') || document.getElementById('smart-followups');
+  if (!ref) return;
+  const D = (ar, en) => `data-en="${en.replace(/"/g, '&quot;')}">${ar}`;
+  const FEED = [
+    ['10:00', 'sched', 'المجدول السحابي يلتقط رسالة مجدولة (دورة كل 5 دقائق)', 'Cloud scheduler picks up a scheduled message (runs every 5 minutes)', 'sent', 'أُرسلت', 'Sent'],
+    ['10:05', 'bounce', 'فحص تلقائي لتقارير ارتداد Outlook مع نفس الدورة', 'Automatic Outlook bounce-report scan on the same cycle', 'ok', 'لا ارتدادات', 'No bounces'],
+    ['10:12', 'open', 'مستلم فتح الرسالة (إشارة تقديرية)', 'A recipient opened the message (estimated signal)', 'open', 'فتح', 'Opened'],
+    ['10:20', 'click', 'نقرة على الزر الرئيسي داخل الرسالة', 'A click on the main button inside the message', 'click', 'نقرة', 'Clicked'],
+    ['10:31', 'spam', 'رسالة لم تُفتح بعد 3 ساعات تُوسم «سبام محتمل»', 'A message unopened after 3 hours is flagged "possible spam"', 'warn', 'سبام محتمل', 'Possible spam'],
+    ['10:32', 'resend', 'إعادة إرسال نظيف: النسخة الجديدة تحل محل الأصلية بعد نجاحها', 'Clean resend: the new copy replaces the original once it succeeds', 'sent', 'أُرسلت', 'Sent'],
+    ['11:00', 'export', 'تصدير نتائج الحملة CSV من صفحة النتائج', 'Campaign results exported to CSV from the results page', 'ok', 'اكتمل', 'Done']
+  ];
+  const STATS = [
+    ['24', 'رسالة في سجل اليوم', 'messages in today\'s log'],
+    ['3', 'مجدولة في الانتظار', 'scheduled and pending'],
+    ['58%', 'فتح تقديري', 'estimated opens'],
+    ['1', 'مرتدة', 'bounced']
+  ];
+  const sec = document.createElement('section');
+  sec.className = 'section deep-section'; sec.id = 'platform-activity'; sec.dataset.presentTitle = 'نشاط المنصة';
+  sec.innerHTML = `<div class="section-head reveal"><div class="eyebrow">Platform activity</div><h2 ${D('نشاط المنصة: <span>ما يحدث داخل MailForge بعد الضغط على «إرسال».</span>', 'Platform activity: <span>what happens inside MailForge after you press “send”.</span>')}</h2><p ${D('الجدولة السحابية، فحص الارتداد، تتبع الفتح والنقر، ومعالجة السبام المحتمل — كلها تدور في الخلفية. السجل التالي ببيانات تجريبية.', 'Cloud scheduling, bounce scanning, open and click tracking and possible-spam handling all run in the background. The log below uses demo data.')}</p></div>
+  <div class="act-wrap reveal"><div class="act-feed"><div class="act-live"><i></i><span ${D('سجل نشاط تجريبي — مباشر', 'Demo activity log - live')}</span></div>${FEED.map((r, i) => `<div class="act-row" style="--d:${i * .12}s"><time>${r[0]}</time><div class="act-body"><b ${D(r[2], r[3])}</b></div><span class="act-chip act-${r[4]}" ${D(r[5], r[6])}</span></div>`).join('')}</div>
+  <div class="act-side">${STATS.map(s => `<div class="act-stat"><strong>${s[0]}</strong><span ${D(s[1], s[2])}</span></div>`).join('')}<p class="act-cap" ${D('أرقام توضيحية لشكل الصفحة، وليست نتائج حساب حقيقي.', 'Illustrative numbers showing the page shape, not a real account\'s results.')}</p></div></div>
+  <p class="mf-note reveal" data-note="x10" ${D('سجل النشاط هنا ببيانات تجريبية لتوضيح شكل المتابعة داخل المنصة. تتبع الفتح تقديري، ولا يوجد ضمان لمكان وصول الرسالة في Gmail.', 'The activity log here uses demo data to show what tracking looks like inside the platform. Open tracking is an estimate, and there is no guarantee where a message lands in Gmail.')}</p>`;
+  ref.after(sec);
+  const st = document.createElement('style');
+  st.textContent = '.act-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;max-width:1060px;margin:0 auto}.act-feed{border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.03);padding:16px 18px}.act-live{display:flex;align-items:center;gap:8px;color:var(--cyan);font-size:12px;margin-bottom:12px}.act-live i{width:8px;height:8px;border-radius:50%;background:var(--success,#00BC7D);animation:actPulse 1.6s infinite}.act-row{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);opacity:0;animation:actIn .5s ease forwards;animation-delay:var(--d)}.act-row time{color:var(--muted);font:600 12px var(--latin);direction:ltr;flex:0 0 40px}.act-row b{font-weight:600;font-size:13.5px;color:#dce7f7}.act-body{flex:1}.act-chip{flex:0 0 auto;padding:3px 11px;border-radius:999px;font-size:11.5px;font-weight:700}.act-sent{background:rgba(0,188,125,.16);color:#6ee7b7}.act-ok{background:rgba(37,99,235,.16);color:#8dc1ff}.act-open{background:rgba(34,211,238,.14);color:#67e8f9}.act-click{background:rgba(249,115,22,.16);color:#fdba74}.act-warn{background:rgba(254,154,0,.16);color:#fcd34d}.act-side{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}.act-stat{border:1px solid rgba(255,255,255,.12);border-radius:16px;background:linear-gradient(135deg,rgba(37,99,235,.14),rgba(0,166,244,.05));padding:16px;text-align:center}.act-stat strong{display:block;font:800 26px/1.2 var(--latin);color:#fff}.act-stat span{color:var(--muted);font-size:12px}.act-cap{grid-column:1/-1;margin:0;color:var(--muted);font-size:11.5px;text-align:center}@keyframes actPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,188,125,.5)}50%{box-shadow:0 0 0 6px rgba(0,188,125,0)}}@keyframes actIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:800px){.act-wrap{grid-template-columns:1fr}.act-row b{font-size:12.5px}}';
+  document.head.appendChild(st);
+})();
