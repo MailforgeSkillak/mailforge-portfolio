@@ -361,7 +361,9 @@
       } catch (_) { ac = null; }
     };
     // Audio policy (user, 3 Dec 2026): exactly TWO sounds in the intro:
-    //   1. the soft click/pluck tone (the gentle arp below), and
+    //   1. the soft click/pluck tone (sparse single plucks, .9s apart, .2s decay -
+    //      the old dense .3s/.38s arp overlapped into a drone the user heard as a
+    //      buzz and asked removed, 3 Dec), and
     //   2. the message arrive+open gesture (envOpen) at the mailbox moment.
     // No pads, no bells, no rhythm, no noise. Every oscillator is short and
     // decays to silence; nothing ever runs continuously.
@@ -369,8 +371,8 @@
       const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
       const g = ac.createGain();
       g.gain.setValueAtTime(.0001, when); g.gain.exponentialRampToValueAtTime(vol, when + .015);
-      g.gain.exponentialRampToValueAtTime(.0001, when + .38);
-      o.connect(g); g.connect(master); o.start(when); o.stop(when + .45);
+      g.gain.exponentialRampToValueAtTime(.0001, when + .2);
+      o.connect(g); g.connect(master); o.start(when); o.stop(when + .3);
     };
     // the message arrives (soft sine rise) and opens (soft triangle tick)
     const envOpen = when => {
@@ -473,9 +475,9 @@
         const nowA = ac.currentTime;
         if (!envA && ts >= 6.8) { envA = true; envOpen(nowA); }   // the envelope comes through the portal
         if (!envB && ts >= 24.6) { envB = true; envOpen(nowA); }  // the message opens into the brand finale
-        if (scoreState === 'drive' || scoreState === 'resolve') {
+        if (ts >= 9 && ts < 24.3) {
           const PENT = [1, 1.189, 1.335, 1.498, 1.782, 2, 2.378];
-          while (arpNext < nowA + .35) { if (arpNext > nowA - .05) pluck(261.6 * PENT[arpStep % PENT.length], Math.max(arpNext, nowA), .045); arpStep++; arpNext = Math.max(arpNext, nowA) + .3; }
+          while (arpNext < nowA + .35) { if (arpNext > nowA - .05) pluck(261.6 * PENT[arpStep % PENT.length], Math.max(arpNext, nowA), .04); arpStep++; arpNext = Math.max(arpNext, nowA) + .9; }
         }
         if (ts > 24.4) master.gain.setTargetAtTime(0, nowA, 1.2);
       }
