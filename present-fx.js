@@ -21,7 +21,7 @@
     }
   } catch (_) {}
 
-  let coverEl = null, coverKey = null, cineStop = null;
+  let coverEl = null, coverKey = null, cineStop = null, loopTimer = null;
   const playCover = () => {
     if (coverEl) return;
     const rm = reduced();
@@ -51,6 +51,14 @@
       if (cineStop) { cineStop(); cineStop = null; }
       if (coverEl) coverEl.classList.add('fin');
       setTimeout(maybePet, 500);
+      if (!rm) {
+        clearTimeout(loopTimer);
+        loopTimer = setTimeout(() => {
+          if (!coverEl || !window.__mfCine) return;
+          coverEl.classList.remove('fin');
+          cineStop = window.__mfCine.play(coverEl.querySelector('.pfx-cine'), finNow, null);
+        }, 12000);
+      }
     };
     coverEl.querySelector('.pfx-cv-skip').addEventListener('click', finNow);
     coverKey = e => { e.stopPropagation(); if (e.key === 'Escape') exitPres(); if (e.key === 'Enter' || e.key === ' ') { if (coverEl && coverEl.classList.contains('fin')) startShow(); else finNow(); } };
@@ -61,6 +69,7 @@
   const startShow = () => {
     if (!coverEl) return;
     const el = coverEl;
+    clearTimeout(loopTimer); loopTimer = null;
     if (coverKey) removeEventListener('keydown', coverKey, true);
     coverKey = null;
     if (cineStop) { cineStop(); cineStop = null; }
@@ -70,6 +79,7 @@
   };
   const removeCover = () => {
     if (!coverEl) return;
+    clearTimeout(loopTimer); loopTimer = null;
     if (coverKey) removeEventListener('keydown', coverKey, true);
     coverKey = null;
     if (cineStop) { cineStop(); cineStop = null; }
