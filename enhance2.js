@@ -165,6 +165,7 @@
     const tt = $('title'); if (tt) { const t = tt.textContent.trim(); if (en) { const tr = DICT[t]; if (tr) { if (!origA.has(tt)) origA.set(tt, {}); origA.get(tt).text = tt.textContent; tt.textContent = tr; } } else if (origA.has(tt) && origA.get(tt).text) { tt.textContent = origA.get(tt).text; delete origA.get(tt).text; } }
   };
   window.__mfRetranslate = () => { if (document.body.classList.contains('is-en')) applyLang(true); };
+  window.__mfT = t => { if (!DICT || !document.body.classList.contains('is-en')) return t; const tr = DICT[String(t).replace(/\s+/g, ' ').trim()]; return tr || t; };
   window.__mfArabicLeft = () => { const out = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { const p = n.parentElement; if (!p || p.closest('[hidden],.pres-panel,.pres-tools')) continue; if (p.closest('[style]') && /display:\s*none/.test(p.closest('[style]').getAttribute('style') || '')) continue; const t = (n.nodeValue || '').replace(/\s+/g, ' ').trim(); if (/[\u0600-\u06FF]/.test(t)) out.push(t); } return out; };
   const tgl = document.createElement('button'); tgl.type = 'button'; tgl.className = 'lang-toggle'; tgl.textContent = 'EN'; tgl.setAttribute('aria-label', 'Switch language'); (hdr || document.body).append(tgl);
   function setLang(en) { const html = document.documentElement;
