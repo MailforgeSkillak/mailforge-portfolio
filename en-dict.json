@@ -1002,7 +1002,7 @@
  "جدولة الحملات وعرض بيانات زمنية تراعي التوقيت المحلي في التحليلات. الإرسال المجدول مصمم للعمل من الخادم حتى مع إغلاق المنصة، دون ضمان للتنفيذ أو التوقيت؛ والمجدول مصمم لدورة فحص كل 5 دقائق تقريبًا. ويمكن عرضها في سجل الإرسال بفلتر «الرسائل المجدولة».": "Campaign scheduling and time data that respects local time in analytics. Scheduled sending is designed to run from the server even if the platform is closed, with no promise of execution or timing; the scheduler is designed for a check cycle of about every 5 minutes. They can be viewed in the messages log with the scheduled messages filter.",
  "جرّب MailForge": "Try MailForge",
  "تواصل معنا": "Contact us",
- "امسح لفتح العرض على موبايلك": "Scan to watch on your phone",
+ "امسح لفتح المنصة": "Scan to open the platform",
  "نجعل التواصل عبر البريدأبسط، أذكى، وأكثر تنظيمًا.": "We make email communication simpler, smarter, and more organized.",
  "التجربة": "The idea",
  "الحل والمنصة": "The platform",
