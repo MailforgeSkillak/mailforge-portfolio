@@ -22,6 +22,10 @@
   } catch (_) {}
 
   let coverEl = null, coverKey = null, cineStop = null, loopTimer = null, rmPlayed = false;
+  const playCine = (cv, cb) => {
+    if (window.__mfCine3D) { try { const s = window.__mfCine3D.play(cv, cb, null); if (s) return s; } catch (_) {} }
+    return window.__mfCine.play(cv, cb, null);
+  };
   const playCover = () => {
     if (coverEl) return;
     const rm = reduced();
@@ -55,26 +59,26 @@
       if (!rm || rmPlayed) {
         clearTimeout(loopTimer);
         loopTimer = setTimeout(() => {
-          if (!coverEl || !window.__mfCine) return;
+          if (!coverEl || (!window.__mfCine && !window.__mfCine3D)) return;
           coverEl.classList.remove('fin');
-          cineStop = window.__mfCine.play(coverEl.querySelector('.pfx-cine'), finNow, null);
+          cineStop = playCine(coverEl.querySelector('.pfx-cine'), finNow);
         }, 6000);
       }
     };
     coverEl.querySelector('.pfx-cv-skip').addEventListener('click', finNow);
     coverKey = e => { e.stopPropagation(); if (e.key === 'Escape') exitPres(); if (e.key === 'Enter' || e.key === ' ') { if (coverEl && coverEl.classList.contains('fin')) startShow(); else if (rm && !rmPlayed) { const pb = coverEl.querySelector('.pfx-cv-play'); pb ? pb.click() : finNow(); } else finNow(); } };
     addEventListener('keydown', coverKey, true);
-    if (!window.__mfCine) { finNow(); return; }
+    if (!window.__mfCine && !window.__mfCine3D) { finNow(); return; }
     if (rm) {
       const pb = coverEl.querySelector('.pfx-cv-play');
       if (pb) pb.addEventListener('click', () => {
         rmPlayed = true;
         coverEl.classList.add('pfx-playing');
-        cineStop = window.__mfCine.play(coverEl.querySelector('.pfx-cine'), finNow, null);
+        cineStop = playCine(coverEl.querySelector('.pfx-cine'), finNow);
       }); else finNow();
       return;
     }
-    cineStop = window.__mfCine.play(coverEl.querySelector('.pfx-cine'), finNow, null);
+    cineStop = playCine(coverEl.querySelector('.pfx-cine'), finNow);
   };
   const startShow = () => {
     if (!coverEl) return;
