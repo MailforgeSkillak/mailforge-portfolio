@@ -57,7 +57,7 @@
           if (!coverEl || !window.__mfCine) return;
           coverEl.classList.remove('fin');
           cineStop = window.__mfCine.play(coverEl.querySelector('.pfx-cine'), finNow, null);
-        }, 12000);
+        }, 6000);
       }
     };
     coverEl.querySelector('.pfx-cv-skip').addEventListener('click', finNow);
