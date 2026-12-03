@@ -164,7 +164,7 @@
   new MutationObserver(() => {
     const on = document.body.classList.contains('presenting');
     if (on && !wasOn) { curSlide = null; playCover(); }
-    if (!on && wasOn) { removeCover(); curSlide = null; killPet(); }
+    if (!on && wasOn) { removeCover(); curSlide = null; killPet(); clearBurst(); deliveredTotal = 0; burstGen++; }
     wasOn = on;
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -191,6 +191,37 @@
   const isCoarse = matchMedia('(pointer: coarse)').matches;
   const petDefaultOn = () => !reduced() && !isCoarse && innerWidth >= 900;
   let pet = null, petWant = null;
+
+  /* ---------- 2b. last-slide burst: messages delivered to the tray re-emerge
+     on the final slide of the show (user request 3 Dec) ---------- */
+  let deliveredTotal = 0, burstEls = [], burstGen = 0;
+  const clearBurst = () => { burstEls.forEach(e => e.remove()); burstEls = []; };
+  const finalBurst = () => {
+    clearBurst();
+    if (!deliveredTotal || !document.body.classList.contains('presenting')) return;
+    const tray = document.createElement('div');
+    tray.className = 'pfx-tray counted pfx-tray-final';
+    tray.innerHTML = '<div class="pt-glow" style="opacity:1"></div><div class="pt-slot"></div><div class="pt-box"></div><div class="pt-count">' + deliveredTotal + '</div>';
+    document.body.append(tray); burstEls.push(tray);
+    if (reduced()) return;
+    const n = Math.min(deliveredTotal, 14);
+    const r = tray.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + 10;
+    for (let i = 0; i < n; i++) {
+      const m = document.createElement('div');
+      m.className = 'pfx-mini'; m.style.left = ox + 'px'; m.style.top = oy + 'px';
+      document.body.append(m); burstEls.push(m);
+      const lx = innerWidth * (.12 + Math.random() * .76), ly = innerHeight * (.12 + Math.random() * .5);
+      const dx = lx - ox, dy = ly - oy, rot = (Math.random() * 50 - 25) | 0;
+      const a = m.animate([
+        { transform: 'translate(-50%,-50%) scale(.3) rotate(0deg)', opacity: 0 },
+        { transform: `translate(calc(-50% + ${dx * .55}px),calc(-50% + ${dy - 140 - Math.random() * 120}px)) scale(1.1) rotate(${rot}deg)`, opacity: 1, offset: .45 },
+        { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1) rotate(${rot}deg)`, opacity: 1, offset: .8 },
+        { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy + 26}px)) scale(.96) rotate(${rot}deg)`, opacity: 0 }
+      ], { duration: 3400 + Math.random() * 1200, delay: i * 130, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+      a.onfinish = () => m.remove();
+    }
+  };
+  window.__mfPresSlide = (i, n) => { const g = ++burstGen; if (i === n - 1) setTimeout(() => { if (g === burstGen) finalBurst(); }, 420); else clearBurst(); };
 
   const petStat = i => PET_STATS[i % PET_STATS.length][document.documentElement.lang === 'en' ? 1 : 0];
 
@@ -259,7 +290,7 @@
     };
     const deliver = () => {
       if (st.mode === 'deliver') return;
-      st.mode = 'deliver'; st.deliveries++;
+      st.mode = 'deliver'; st.deliveries++; deliveredTotal++;
       tray.classList.add('counted', 'shake');
       tray.querySelector('.pt-count').textContent = st.deliveries;
       setTimeout(() => tray.classList.remove('shake'), 550);
