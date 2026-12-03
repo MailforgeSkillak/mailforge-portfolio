@@ -23,8 +23,22 @@
 
   let coverEl = null, coverKey = null, cineStop = null, loopTimer = null, rmPlayed = false;
   const playCine = (cv, cb) => {
-    if (window.__mfCine3D) { try { const s = window.__mfCine3D.play(cv, cb, null); if (s) return s; } catch (_) {} }
-    return window.__mfCine.play(cv, cb, null);
+    // 3D first; if WebGL fails up front, mid-film (blank frame) or the context
+    // is lost (seen on a real phone 3 Dec), swap in a FRESH canvas (a canvas
+    // that once held a WebGL context can never get a 2D one) and run the 2D film.
+    if (window.__mfCine3D) {
+      try {
+        const s = window.__mfCine3D.play(cv, cb, null, () => {
+          if (!cv.parentNode || !window.__mfCine) return;
+          const c2 = document.createElement('canvas');
+          c2.className = cv.className;
+          cv.parentNode.replaceChild(c2, cv);
+          try { cineStop = window.__mfCine.play(c2, cb, null); } catch (_) {}
+        });
+        if (s) return s;
+      } catch (_) {}
+    }
+    try { return window.__mfCine ? window.__mfCine.play(cv, cb, null) : null; } catch (_) { return null; }
   };
   const playCover = () => {
     if (coverEl) return;
