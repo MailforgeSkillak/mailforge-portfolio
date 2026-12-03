@@ -15,7 +15,6 @@
  "ابدأ الرحلة": "Start the journey",
  "زيارة النسخة الحالية": "Visit the current version",
  "من فكرة الحملة إلى تحليلها": "From campaign idea to analysis",
- "اسحب لاكتشاف القصة": "Scroll to discover the story",
  "قالب بريدي ثنائي اللغة": "Bilingual email template",
  "عربي / إنجليزي · ستة أنماط تصميمية": "Arabic / English · six design styles",
  "أداة ذكاء اصطناعي مساعدة": "AI assistant tool",
@@ -1009,5 +1008,8 @@
  "الحل والمنصة": "The platform",
  "الإرسال والذكاء": "Sending and AI",
  "الختام": "Wrap-up",
- "فصول العرض": "Show chapters"
+ "فصول العرض": "Show chapters",
+ "مرّر لاكتشاف القصة": "Scroll to discover the story",
+ "إخفاء الزر": "Hide the button",
+ "إظهار زر التجربة": "Show the try button"
 }
