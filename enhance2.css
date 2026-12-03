@@ -227,7 +227,7 @@ body.presenting .gem{padding:10px!important}
 .pres-bar.pres-drag{opacity:.85}
 .pres-expand{display:none!important}
 .pres-bar.pres-mini .pres-expand{display:inline-block!important}
-.pres-bar.pres-mini>*:not(.pres-expand):not(.pres-count){display:none!important}
+.pres-bar.pres-mini>*:not(.pres-expand):not([data-a="prev"]):not([data-a="next"]){display:none!important}
 .pres-bar.pres-mini{padding:4px 8px!important}
 body.pres-bar-hidden .pres-bar,body.pres-bar-hidden .pres-panel{display:none!important}
 body.pres-dock-top .pres-bar{top:10px;bottom:auto}
