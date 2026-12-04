@@ -84,7 +84,7 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   const panes = $$('.xp-pane'), steps = $$('.xp-step');
   let gaugeTimer;
   const runImport = () => { const root = $('#xpRows'); if (!root) return; root.innerHTML = '';
-    [['سارة أحمد', 'sara@example.com'], ['محمد علي', 'mohamed@example.com'], ['Nour K.', 'nour@example.com'], ['مكرر: sara@example.com', 'تم تخطيه']].forEach((r, i) => setTimeout(() => {
+    (document.documentElement.lang === 'en' ? [['Sara Ahmed', 'sara@example.com'], ['Mohamed Ali', 'mohamed@example.com'], ['Nour K.', 'nour@example.com'], ['Duplicate: sara@example.com', 'Skipped']] : [['سارة أحمد', 'sara@example.com'], ['محمد علي', 'mohamed@example.com'], ['Nour K.', 'nour@example.com'], ['مكرر: sara@example.com', 'تم تخطيه']]).forEach((r, i) => setTimeout(() => {
       const d = document.createElement('div'); d.className = 'xp-row'; d.innerHTML = `<span>${r[0]}</span><em>${i === 3 ? r[1] : '✓ ' + r[1]}</em>`; if (i === 3) d.querySelector('em').style.color = '#f5b97a'; root.append(d); }, i * 380)); };
   const runCheck = () => { const g = $('#xpGauge'), sc = $('#xpScore'); if (!g) return; g.style.strokeDashoffset = 327; sc.textContent = 0; $$('#xpList li').forEach(l => l.classList.remove('on'));
     clearInterval(gaugeTimer); setTimeout(() => g.style.strokeDashoffset = 327 * (1 - .86), 60); let n = 0;
@@ -97,9 +97,10 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   const tpls = { welcome: ['أهلاً بك في عائلتنا', 'رسالة ترحيب قصيرة تعرّف بخدماتك وتدعو القارئ لخطوته الأولى.', 'ابدأ الآن', 'linear-gradient(135deg,#2563eb,#00a6f4)', '#2563eb'],
     offer: ['عرض لفترة محدودة', 'عرض واضح بموعد انتهاء ودعوة مباشرة للإجراء.', 'استفد من العرض', 'linear-gradient(135deg,#fe9a00,#457ef7)', '#fe9a00'],
     news: ['نشرة هذا الشهر', 'ملخص لأهم الأخبار والمقالات في رسالة واحدة منظمة.', 'اقرأ المزيد', 'linear-gradient(135deg,#00bc7d,#2563eb)', '#00bc7d'] };
-  $$('.xp-tpl').forEach(t => t.addEventListener('click', () => { $$('.xp-tpl').forEach(x => x.classList.toggle('active', x === t)); const d = tpls[t.dataset.tpl];
+  const tplsEn = { welcome: ['Welcome to our family', 'A short welcome message that introduces your services and invites the reader to take the first step.', 'Start now'], offer: ['Limited-time offer', 'A clear offer with an end date and a direct call to action.', 'Get the offer'], news: ['This month\'s newsletter', 'A summary of the top news and articles in one organized message.', 'Read more'] };
+  $$('.xp-tpl').forEach(t => t.addEventListener('click', () => { $$('.xp-tpl').forEach(x => x.classList.toggle('active', x === t)); const d = document.documentElement.lang === 'en' ? tpls[t.dataset.tpl].map((v, i) => tplsEn[t.dataset.tpl][i] || v) : tpls[t.dataset.tpl];
     $('#xpMailTitle').textContent = d[0]; $('#xpMailBody').textContent = d[1]; $('#xpMailBtn').textContent = d[2]; $('#xpMailBar').style.background = d[3]; $('#xpMailBtn').style.background = d[4]; }));
-  const tr = $('#xpTime'); tr?.addEventListener('input', () => { const v = +tr.value; $('#xpTimeVal').textContent = String(v > 12 ? v - 12 : v).padStart(2, '0') + ':00'; $('#xpTimeVal').nextElementSibling.textContent = v >= 12 ? 'مساءً' : 'صباحًا'; });
+  const tr = $('#xpTime'); tr?.addEventListener('input', () => { const v = +tr.value; $('#xpTimeVal').textContent = String(v > 12 ? v - 12 : v).padStart(2, '0') + ':00'; $('#xpTimeVal').nextElementSibling.textContent = v >= 12 ? (document.documentElement.lang === 'en' ? 'PM' : 'مساءً') : (document.documentElement.lang === 'en' ? 'AM' : 'صباحًا'); });
   $$('.xp-chip').forEach(c => c.addEventListener('click', () => { $$('.xp-chip').forEach(x => x.classList.toggle('active', x === c)); }));
   const xo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { xo.disconnect(); runImport(); } }), { threshold: .3 }); const xs = $('.xp-shell'); xs && xo.observe(xs);
 
@@ -121,6 +122,15 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   const renderChaps = () => { chaps.dataset.lang = document.documentElement.lang; chaps.replaceChildren(...CHAPTERS.map(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = document.documentElement.lang === 'en' ? c.en : c.ar; b.addEventListener('click', () => { const t = list.findIndex(x => c.ids.includes(x.id)); if (t >= 0) go(t); }); return b; })); };
   renderChaps(); document.body.append(chaps);
   const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'pres-fab'; fab.title = 'قفل/إظهار شريط التحكم (H)'; fab.setAttribute('aria-label', 'قفل أو إظهار شريط التحكم');
+  // English labels for the presentation bar, slide list and fab (restored to Arabic on AR); runs on every language change
+  const PRES_EN = { 'اسحب لنقل الشريط — يثبَّت أعلى أو أسفل الشاشة': 'Drag to move the bar. It docks to the top or bottom of the screen', 'السابق': 'Previous', 'الشريحة السابقة': 'Previous slide', 'التالي': 'Next', 'الشريحة التالية': 'Next slide', 'اذهب إلى شريحة برقمها': 'Go to slide number', 'اكتب رقم الشريحة ثم Enter': 'Type a slide number, then press Enter', 'قائمة الشرائح: انتقال سريع وتخطي': 'Slide list: quick jump and skip', 'المغلف المرح: طارده، ارمه، ووصّله للصندوق': 'Playful envelope: chase it, throw it, and deliver it to the tray', 'أدوات العرض': 'Presentation tools', 'إخفاء الشريط': 'Hide the bar', 'إخفاء الشريط — تبقى الأسهم فقط': 'Hide the bar (only the arrows stay)', 'خروج': 'Exit', 'خروج (Esc)': 'Exit (Esc)', 'إظهار شريط التحكم': 'Show the control bar', 'العرض': 'Show', 'تضمين الأقسام التفصيلية في العرض': 'Include the detailed sections in the show', 'التفاصيل': 'Details', 'تخطي هذه الشريحة في العرض الحالي': 'Skip this slide in the current show', 'تخطي': 'Skip', 'إظهار/إخفاء الملاحظات (N)': 'Show/hide notes (N)', 'ملاحظات': 'Notes', 'ملء الشاشة (F)': 'Full screen (F)', 'الحركة': 'Motion', 'تشغيل تلقائي': 'Autoplay', 'ثواني كل شريحة': 'Seconds per slide', 'أدوات': 'Tools', 'تصغير (−)': 'Zoom out (−)', 'تكبير (+)': 'Zoom in (+)', 'نوع الخط': 'Font family', 'الخط': 'Font', 'مؤشر ليزر (L)': 'Laser pointer (L)', 'الشريط': 'Bar', 'تثبيت الشريط أعلى/أسفل': 'Dock the bar to the top or bottom', 'طيّ الشريط إلى مقبض صغير': 'Collapse the bar into a small handle', 'قفل/إظهار شريط التحكم (H)': 'Lock/show the control bar (H)', 'قفل أو إظهار شريط التحكم': 'Lock or show the control bar', 'فصول العرض': 'Show chapters' };
+  const presI18n = () => { const en = document.documentElement.lang === 'en'; const AR = /[\u0600-\u06FF]/;
+    $$('.pres-bar, .pres-bar *, .pres-fab, .pres-panel, .pres-panel *, .pres-chapters').forEach(el => {
+      ['title', 'aria-label'].forEach(a => { const k = 'ar' + a.replace('-', ''); const v = el.getAttribute && el.getAttribute(a); if (!v) return;
+        if (en) { if (AR.test(v) && PRES_EN[v.trim()]) { el.dataset[k] = v; el.setAttribute(a, PRES_EN[v.trim()]); } } else if (el.dataset[k]) { el.setAttribute(a, el.dataset[k]); delete el.dataset[k]; } });
+      if (el.children.length === 0 && el.tagName !== 'INPUT') { const t = el.textContent.trim();
+        if (en) { if (AR.test(t) && PRES_EN[t]) { el.dataset.artext = el.textContent; el.textContent = PRES_EN[t]; } } else if (el.dataset.artext) { el.textContent = el.dataset.artext; delete el.dataset.artext; } } }); };
+  window.__mfBuildDots = () => { buildDots(); presI18n(); };
   const setBarHidden = h => { document.body.classList.toggle('pres-bar-hidden', h); fab.textContent = h ? '🔒' : '🔓'; try { localStorage.setItem('mfPresBar', h ? 'hidden' : 'shown'); } catch (_) {} };
   fab.addEventListener('click', () => setBarHidden(!document.body.classList.contains('pres-bar-hidden')));
   const panel = document.createElement('div'); panel.className = 'pres-panel'; panel.hidden = true;
@@ -147,7 +157,7 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   const buildPanel = () => { if (panel.hidden) return; panel.replaceChildren(...list.map((s, i) => { const r = document.createElement('div'); r.className = 'pres-row' + (i === idx ? ' on' : '');
     const n = document.createElement('span'); n.className = 'pres-n'; n.textContent = i + 1;
     const t = document.createElement('button'); t.type = 'button'; t.className = 'pres-t'; t.textContent = label(s); t.addEventListener('click', () => go(i));
-    const sk = document.createElement('button'); sk.type = 'button'; sk.className = 'pres-skiprow'; sk.textContent = 'تخطي'; sk.addEventListener('click', () => skipSlide(s));
+    const sk = document.createElement('button'); sk.type = 'button'; sk.className = 'pres-skiprow'; sk.textContent = document.documentElement.lang === 'en' ? 'Skip' : 'تخطي'; sk.addEventListener('click', () => skipSlide(s));
     r.append(n, t, sk); return r; })); };
   const setZoom = d => { pz = Math.max(.6, Math.min(1.8, Math.round((pz + d) * 10) / 10)); if (list[idx]) list[idx].style.zoom = pz === 1 ? '' : pz; };
   const updateAutoBtn = () => { const b = $('[data-a="auto"]', bar); if (b) { b.textContent = autoT ? '⏸' : '⏵'; b.classList.toggle('on', !!autoT); } };
