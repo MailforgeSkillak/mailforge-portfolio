@@ -219,13 +219,13 @@
 
     // problem scenes: scattered-tool cards (muted, tumbling)
     const PROB = [
-      ['WRITE', 'تكتب الرسالة هنا', '#64748B'],
-      ['DESIGN', 'والتصميم في مكان آخر', '#7C6A5A'],
-      ['CONTACTS', 'والعملاء في جدول', '#5A6B7C'],
-      ['RESULTS?', 'وأين النتائج؟', '#8A5A5A']
+      ['WRITE', 'تكتب الرسالة هنا', '#64748B', 'You write the message here'],
+      ['DESIGN', 'والتصميم في مكان آخر', '#7C6A5A', 'The design is somewhere else'],
+      ['CONTACTS', 'والعملاء في جدول', '#5A6B7C', 'Contacts sit in a sheet'],
+      ['RESULTS?', 'وأين النتائج؟', '#8A5A5A', 'And where are the results?']
     ];
     const probCards = PROB.map(p => new THREE.Mesh(new THREE.BoxGeometry(5.6, 3.3, .2),
-      new THREE.MeshPhysicalMaterial({ map: moduleTex(p[0], p[1], '', p[2]), metalness: .1, roughness: .55, clearcoat: .4, transparent: true, emissive: new THREE.Color(p[2]), emissiveIntensity: 0 })));
+      new THREE.MeshPhysicalMaterial({ map: moduleTex(p[0], EN ? p[3] : p[1], '', p[2]), metalness: .1, roughness: .55, clearcoat: .4, transparent: true, emissive: new THREE.Color(p[2]), emissiveIntensity: 0 })));
     const probPos = [[-10, 4.5, -8], [10, 3.5, -10], [-8, -5, -9], [9, -4.5, -7]].map(p => [p[0] * hx, p[1], p[2]]);
 
     const MODS = [
@@ -236,7 +236,7 @@
     ];
     const modMeshes = MODS.map(m => {
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(6.8, 4, .22),
-        new THREE.MeshPhysicalMaterial({ map: moduleTex(m[0], m[1], EN ? m[3] : m[2], m[4]), metalness: .15, roughness: .3, clearcoat: .9, emissive: new THREE.Color(m[4]), emissiveIntensity: .12 }));
+        new THREE.MeshPhysicalMaterial({ map: moduleTex(m[0], EN ? '' : m[1], EN ? m[3] : m[2], m[4]), metalness: .15, roughness: .3, clearcoat: .9, emissive: new THREE.Color(m[4]), emissiveIntensity: .12 }));
       return mesh;
     });
     const modLines = modMeshes.map(m => {
@@ -244,7 +244,7 @@
       return new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x4d7dff, transparent: true, opacity: .5 }));
     });
 
-    const chip1 = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.2, .14), new THREE.MeshBasicMaterial({ map: chipTex('{{الاسم}}', '#22D3EE') }));
+    const chip1 = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.2, .14), new THREE.MeshBasicMaterial({ map: chipTex(EN ? '{{Name}}' : '{{الاسم}}', '#22D3EE') }));
     const chip2 = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.2, .14), new THREE.MeshBasicMaterial({ map: chipTex(EN ? 'Pre-send check ✓' : 'فحص قبل الإرسال ✓', '#10B981') }));
 
     // contact clusters
