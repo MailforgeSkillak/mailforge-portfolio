@@ -53,7 +53,7 @@
         '<div class="pfx-cv-brand">MAILFORGE</div>' +
         '<div class="pfx-cv-by">by SKILLAK</div>' +
         '<div class="pfx-cv-verbs">Create. Manage. Automate. Analyze.</div>' +
-        '<div class="pfx-cv-ar">منصة ذكية متكاملة للتسويق عبر البريد الإلكتروني</div>' +
+        '<div class="pfx-cv-ar">' + (en ? 'An integrated smart platform for email marketing' : 'منصة ذكية متكاملة للتسويق عبر البريد الإلكتروني') + '</div>' +
         '<div class="pfx-cv-finalmsg">One Platform. Every Email. Smarter Marketing.</div>' +
         '<button type="button" class="pfx-cv-start">' + (en ? 'Start the show ▶' : 'ابدأ العرض ▶') + '</button>' +
         '<div class="pfx-cv-hint">' + (en ? 'During the show: chase the envelope ✉️ and throw it into the tray to deliver it' : 'خلال العرض: طارد المغلف ✉️ وارمه نحو الصندوق لتوصيله') + '</div>' +
