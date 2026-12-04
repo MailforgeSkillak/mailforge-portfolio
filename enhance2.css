@@ -263,3 +263,4 @@ body.pres-dock-top .pres-chapters{top:auto;bottom:10px}
 /* presentation mode: keep slide content below the fixed chapter pills (3 Dec, build -30) */
 body.presenting main>section.pres-cur{padding-top:84px!important}
 @media(max-width:700px){body.presenting main>section.pres-cur{padding-top:122px!important}}
+.calc-section .mf-local-note{color:var(--text);font-weight:700;margin-top:6px;border:1px solid var(--cyan);border-radius:12px;padding:8px 14px;display:inline-block;background:rgba(0,166,244,.08)}
