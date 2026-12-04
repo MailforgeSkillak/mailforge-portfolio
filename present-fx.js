@@ -421,14 +421,17 @@
       if (!pet) return;
       const dt = Math.min((t - lastT) / 16.7, 3) || 1; lastT = t;
       if (st.mode === 'chase') {
-        const follow = (t - st.lastMove) < 1600;
-        const tx = follow ? clamp(st.cx - 38, 0, W()) : st.wp[0];
-        const ty = follow ? clamp(st.cy - 24, 0, H()) : st.wp[1];
+        // while the cover is up, park the envelope just below the hint line so it never covers the instruction
+        const cvHint = document.querySelector('.pfx-cover .pfx-cv-hint'), hr = cvHint && cvHint.getBoundingClientRect();
+        const park = hr && hr.width ? [clamp(hr.left + hr.width / 2 - 42, 0, W()), Math.min(hr.bottom + 16, H())] : null;
+        const follow = !park && (t - st.lastMove) < 1600;
+        const tx = follow ? clamp(st.cx - 38, 0, W()) : park ? park[0] : st.wp[0];
+        const ty = follow ? clamp(st.cy - 24, 0, H()) : park ? park[1] : st.wp[1];
         const dx = tx - st.x, dy = ty - st.y, dist = Math.hypot(dx, dy);
         const k = dist > 200 ? .07 : .045;
         st.vx = dx * k * dt; st.vy = dy * k * dt + (dist < 40 ? Math.sin(t / 300) * .5 : 0);
         st.x += st.vx; st.y += st.vy;
-        if (!follow && dist < 14) {
+        if (!follow && !park && dist < 14) {
           if (!st.wpT) { st.wpT = t + 3200 + Math.random() * 2800; burst(st.x + 38, st.y + 22); }
           if (t > st.wpT) { st.wpT = 0; nextWp(); }
         }
