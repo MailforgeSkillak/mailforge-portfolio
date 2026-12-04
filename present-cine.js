@@ -349,7 +349,7 @@
           ctx.save(); ctx.globalAlpha = mk;
           m[4](ctx, mx, my - mh * .16, mobile ? 26 : 34);
           txt(ctx, m[0], mx, my + mh * .22, mobile ? 11 : 13, C.white, 1, 800, 'Arial');
-          txt(ctx, m[1], mx, my + mh * .42, mobile ? 10 : 11.5, '#9cc0ff', 1, 600);
+          if (!EN) txt(ctx, m[1], mx, my + mh * .42, mobile ? 10 : 11.5, '#9cc0ff', 1, 600);
           txt(ctx, EN ? m[3][1] : m[3][0], mx, my + mh / 2 + (mobile ? 11 : 14), mobile ? 9.5 : 10.5, '#7ee7f5', mk, 600, ARFONT);
           ctx.restore();
         });
@@ -394,7 +394,7 @@
           ctx.restore();
         });
         ctx.restore();
-        txt(ctx, rtl ? 'قالب عربي احترافي' : 'Professional English template', CX(), y0 + ch + 24, 14, '#9cc0ff', ca, 600);
+        txt(ctx, rtl ? (EN ? 'Professional Arabic template' : 'قالب عربي احترافي') : 'Professional English template', CX(), y0 + ch + 24, 14, '#9cc0ff', ca, 600);
         ctx.restore();
       } else if (ts < 19) {                             /* SCENE 6 — audience & automation */
         const k = (ts - 16) / 3;
@@ -428,7 +428,7 @@
           ctx.fillStyle = '#16224a'; ctx.beginPath(); ctx.arc(x, y, 13, 0, 7); ctx.fill();
           ctx.strokeStyle = C.cyan; ctx.lineWidth = 1.6; ctx.stroke();
           txt(ctx, labels[i][0], x, y + 32, mobile ? 9 : 11, C.white, 1, 800, 'Arial');
-          txt(ctx, labels[i][1], x, y + 46, mobile ? 9 : 10.5, '#9cc0ff', 1, 600);
+          if (!EN) txt(ctx, labels[i][1], x, y + 46, mobile ? 9 : 10.5, '#9cc0ff', 1, 600);
         });
         ctx.restore();
         // envelopes travel the workflow
