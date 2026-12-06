@@ -53,7 +53,7 @@ const audiences = {
     usecases: ['Course announcements','Payment reminders','Attendance follow-up','Feedback']
   },
   agency: {
-    kicker: 'Expansion segment', index: '02 / 04',
+    kicker: 'B2B segment · Agencies', index: '02 / 04',
     title: 'الوكالة تحتاج مساحة واضحة لكل عميل.',
     desc: 'بدل خلط القوائم والقوالب والحملات، تساعد Agency Workspaces على فصل بيئة كل عميل وإدارة الفريق والصلاحيات من مساحة مركزية.',
     flow: ['عميل A','Workspace','حملات','تقارير','عميل B'],
