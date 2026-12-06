@@ -43,3 +43,6 @@
 .usd-line{display:block;color:#7eabed;font-size:11px;margin:2px 0 8px}.business-card .mf-price{display:flex;gap:6px;align-items:baseline;margin:10px 0 2px}.business-card .mf-price strong{font-size:34px}
 
 html[lang=en] .business-card .featured-flag{left:auto;right:18px}
+/* ---- layout fix 2026-12-06: keep the footer clear of the fixed floating controls ---- */
+body{padding-bottom:84px}
+@media(max-width:760px){body{padding-bottom:96px}}
