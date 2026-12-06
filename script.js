@@ -387,3 +387,57 @@ async function renderCustomGallery(items = []) {
   x && x.addEventListener('click', () => { w.classList.add('mf-cta-min'); try { sessionStorage.setItem(K, '1'); } catch (_) {} });
   o && o.addEventListener('click', () => { w.classList.remove('mf-cta-min'); try { sessionStorage.removeItem(K); } catch (_) {} });
 })();
+/* ---- layout fix 2026-12-06: reveal safety net + sticky header offset (layout only) ---- */
+(function () {
+  var doc = document.documentElement;
+  function stackH() {
+    var h = 0;
+    var a = document.querySelector('.site-header');
+    var b = document.querySelector('.jump-bar');
+    if (a) h += a.getBoundingClientRect().height;
+    if (b) h += b.getBoundingClientRect().height;
+    return Math.round(h);
+  }
+  function setOffset() {
+    var h = stackH();
+    if (!h) return;
+    var px = (h + 16) + 'px';
+    if (doc.style.scrollPaddingTop !== px) doc.style.scrollPaddingTop = px;
+    doc.style.setProperty('--mf-stack', px);
+  }
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 }) : null;
+  var seen = new WeakSet();
+  function scan() {
+    var list = document.querySelectorAll('.reveal:not(.visible)');
+    for (var i = 0; i < list.length; i++) {
+      if (seen.has(list[i])) continue;
+      seen.add(list[i]);
+      if (io) io.observe(list[i]); else list[i].classList.add('visible');
+    }
+    setOffset();
+  }
+  var queued = false;
+  function queue() {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; scan(); }, 60);
+  }
+  scan();
+  try { new MutationObserver(queue).observe(doc, { childList: true, subtree: true }); } catch (err) {}
+  window.addEventListener('load', scan);
+  window.addEventListener('resize', setOffset);
+  window.addEventListener('orientationchange', function () { setTimeout(setOffset, 250); });
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function () { setOffset(); });
+    var hdr = document.querySelector('.site-header');
+    var jb = document.querySelector('.jump-bar');
+    if (hdr) ro.observe(hdr);
+    if (jb) ro.observe(jb);
+  }
+  setTimeout(scan, 900);
+  setTimeout(scan, 2500);
+})();
