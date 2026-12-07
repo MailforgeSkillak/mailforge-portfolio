@@ -53,7 +53,45 @@
   var isEN = function () { return (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0; };
   var t = function (k) { return (isEN() ? L.en : L.ar)[k]; };
 
-  var idx = 0, active = null, openBtn = null;
+  var idx = 0, active = null, openBtn = null, splash = null, splashDone = false;
+
+  function buildSplash() {
+    if (splash) return splash;
+    splash = el('div', 'pfx-cover');
+    splash.innerHTML = '<canvas class="pfx-cine"></canvas>' +
+      '<div class="pfx-cv-final">' +
+        '<img class="pfx-cv-logo" src="assets/mailforge-logo.png" alt="MailForge" width="512" height="512">' +
+        '<div class="pfx-cv-brand">MAILFORGE</div>' +
+        '<div class="pfx-cv-by">by SKILLAK</div>' +
+        '<div class="pfx-cv-verbs">Create. Manage. Automate. Analyze.</div>' +
+        '<div class="pfx-cv-ar">' + (isEN() ? 'An integrated smart platform for email marketing' : 'منصة ذكية متكاملة للتسويق عبر البريد الإلكتروني') + '</div>' +
+        '<div class="pfx-cv-finalmsg">One Platform. Every Email. Smarter Marketing.</div>' +
+      '</div>';
+    return splash;
+  }
+
+  function endSplash() {
+    if (splashDone) return;
+    splashDone = true;
+    if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    document.removeEventListener('keydown', splashKey, true);
+    show(0);
+  }
+  function splashKey(e) { if (e.key === 'Escape') return; e.preventDefault(); endSplash(); }
+  function splashClick() { endSplash(); }
+
+  function playSplash() {
+    splashDone = false;
+    var sp = buildSplash();
+    document.body.appendChild(sp);
+    var cv = sp.querySelector('.pfx-cine');
+    var reveal = function () { sp.classList.add('fin'); setTimeout(endSplash, 2600); };
+    var started = null;
+    try { started = window.__mfCine ? window.__mfCine.play(cv, reveal, reveal) : null; } catch (err) { started = null; }
+    if (!started) { sp.classList.add('fin'); setTimeout(endSplash, 2000); }
+    sp.addEventListener('click', splashClick);
+    document.addEventListener('keydown', splashKey, true);
+  }
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
@@ -112,13 +150,17 @@
     if (openBtn) openBtn.style.display = 'none';
     document.body.appendChild(hud);
     if (!intro.parentNode) document.body.appendChild(intro);
-    show(0);
+    idx = 0; paint();
+    playSplash();
   }
   function close() {
     document.body.classList.remove('pp10-on');
     if (openBtn) openBtn.style.display = '';
     if (active) active.classList.remove('pp10-active');
     if (hud.parentNode) hud.parentNode.removeChild(hud);
+    if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    splashDone = true;
+    document.removeEventListener('keydown', splashKey, true);
     active = null;
   }
   function goTo(i) { if (i >= SLIDES.length) { close(); return; } if (i < 0) i = 0; show(i); }
@@ -128,6 +170,7 @@
   exitB.addEventListener('click', close);
   document.addEventListener('keydown', function (e) {
     if (!document.body.classList.contains('pp10-on')) return;
+    if (!splashDone) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(idx + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(idx - 1); }
     else if (e.key === 'Escape') { close(); }
