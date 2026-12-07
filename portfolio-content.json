@@ -93,5 +93,7 @@
     "animations": true,
     "floatingCta": true,
     "presentButton": true
-  }
+  },
+  "aiDeepTitleMain": "إحدى عشرة أداة AI موصولة بالموديل،",
+  "footerNote": "MailForge — 146+ قالبًا ثنائي اللغة، 11 أداة AI موصولة بالموديل، 4 سيناريوهات أتمتة جاهزة، وربط Gmail وOutlook عبر OAuth 2.0."
 }
