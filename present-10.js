@@ -25,7 +25,6 @@
     { id: 'competition', phase: 3 },
     { id: 'positioning', phase: 3 },
     { id: 'moat', phase: 3 },
-    { id: 'evidence', phase: 3 },
     { id: 'business', phase: 4 },
     { id: 'business-model', phase: 4 },
     { id: 'economics', phase: 4 },
@@ -137,10 +136,12 @@
     var target = resolve(s);
     if (!target) { if (idx < SLIDES.length - 1) return show(idx + 1); return; }
     if (active) active.classList.remove('pp10-active');
+    if (window.__mfPresSlide) window.__mfPresSlide(-1, SLIDES.length);
     if (s.id === '__intro') paintIntro();
     else target.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('visible'); });
     active = target;
     active.classList.add('pp10-active');
+    if (window.__mfPresSlide) window.__mfPresSlide(idx, SLIDES.length);
     active.scrollTop = 0;
     paint();
   }
