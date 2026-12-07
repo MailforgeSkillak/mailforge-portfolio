@@ -131,7 +131,7 @@
   PHASES.forEach(function (p, i) { var b = el('button'); b.type = 'button'; b.title = isEN() ? p.en : p.ar; b.addEventListener('click', function () { goTo(firstOfPhase(i)); }); dots.appendChild(b); });
   hud.appendChild(phaseEl); hud.appendChild(countEl); hud.appendChild(timerEl); hud.appendChild(dots); hud.appendChild(prevB); hud.appendChild(nextB); hud.appendChild(exitB);
   var ctaWrap = el('div', 'pp10-cta-wrap');
-  ctaWrap.style.cssText = 'max-width:1160px;margin:0 auto 26px;display:flex;justify-content:flex-start;position:relative;z-index:3';
+  ctaWrap.style.cssText = 'margin:18px 0 0;display:flex;justify-content:flex-start;position:relative;z-index:3';
   ctaWrap.appendChild(ctaB);
 
   function firstOfPhase(p) { for (var i = 0; i < SLIDES.length; i++) if (SLIDES[i].phase === p) return i; return 0; }
@@ -160,7 +160,10 @@
     active = target;
     active.classList.add('pp10-active');
     if (ctaWrap.parentNode) ctaWrap.parentNode.removeChild(ctaWrap);
-    if (s.id === 'product-tour') target.insertBefore(ctaWrap, target.firstChild);
+    if (s.id === 'product-tour') {
+      var head = target.querySelector('.section-head');
+      if (head) head.appendChild(ctaWrap); else target.insertBefore(ctaWrap, target.firstChild);
+    }
     if (window.__mfPresSlide) window.__mfPresSlide(idx, SLIDES.length);
     active.scrollTop = 0;
     paint();
