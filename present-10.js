@@ -108,6 +108,16 @@
   var hud = el('div', 'pp10-hud');
   var phaseEl = el('div', 'pp10-phase');
   var countEl = el('div', 'pp10-count');
+  var timerEl = el('div', 'pp10-timer', '00:00');
+  timerEl.style.cssText = 'color:#8fa6c8;font:600 12px var(--latin);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:42px;text-align:center';
+  var timerId = null, timerStart = 0;
+  function timerTick() {
+    var s = Math.floor((Date.now() - timerStart) / 1000);
+    if (s < 0) s = 0;
+    var mm = String(Math.floor(s / 60)); if (mm.length < 2) mm = '0' + mm;
+    var ss = String(s % 60); if (ss.length < 2) ss = '0' + ss;
+    timerEl.textContent = mm + ':' + ss;
+  }
   var dots = el('div', 'pp10-dots');
   var prevB = el('button', 'pp10-btn', '‹');
   var nextB = el('button', 'pp10-btn', '›');
@@ -119,9 +129,9 @@
   ctaB.rel = 'noopener noreferrer';
   ctaB.textContent = isEN() ? 'Try the platform now' : '\u062C\u0631\u0651\u0628 \u0627\u0644\u0645\u0646\u0635\u0629 \u0627\u0644\u0622\u0646';
   PHASES.forEach(function (p, i) { var b = el('button'); b.type = 'button'; b.title = isEN() ? p.en : p.ar; b.addEventListener('click', function () { goTo(firstOfPhase(i)); }); dots.appendChild(b); });
-  hud.appendChild(phaseEl); hud.appendChild(countEl); hud.appendChild(dots); hud.appendChild(prevB); hud.appendChild(nextB); hud.appendChild(exitB);
+  hud.appendChild(phaseEl); hud.appendChild(countEl); hud.appendChild(timerEl); hud.appendChild(dots); hud.appendChild(prevB); hud.appendChild(nextB); hud.appendChild(exitB);
   var ctaWrap = el('div', 'pp10-cta-wrap');
-  ctaWrap.style.cssText = 'max-width:1160px;margin:0 auto 18px;display:flex;justify-content:flex-start';
+  ctaWrap.style.cssText = 'max-width:1160px;margin:0 auto 26px;display:flex;justify-content:flex-start;position:relative;z-index:3';
   ctaWrap.appendChild(ctaB);
 
   function firstOfPhase(p) { for (var i = 0; i < SLIDES.length; i++) if (SLIDES[i].phase === p) return i; return 0; }
@@ -288,6 +298,9 @@
     if (openBtn) openBtn.style.display = 'none';
     document.body.appendChild(hud);
     if (!intro.parentNode) document.body.appendChild(intro);
+    timerStart = Date.now(); timerEl.textContent = '00:00';
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(timerTick, 1000);
     if (!plansSlide) plansSlide = buildPlans();
     if (!plansSlide.parentNode) document.body.appendChild(plansSlide);
     renumber();
@@ -300,6 +313,7 @@
     if (openBtn) openBtn.style.display = '';
     if (active) active.classList.remove('pp10-active');
     if (ctaWrap.parentNode) ctaWrap.parentNode.removeChild(ctaWrap);
+    if (timerId) { clearInterval(timerId); timerId = null; }
     if (hud.parentNode) hud.parentNode.removeChild(hud);
     if (plansSlide && plansSlide.parentNode) plansSlide.parentNode.removeChild(plansSlide);
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
