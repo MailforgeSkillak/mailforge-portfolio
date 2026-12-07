@@ -23,7 +23,6 @@
     { id: 'competition', phase: 3 },
     { id: 'positioning', phase: 3 },
     { id: '__plans', phase: 4 },
-    { id: 'business', phase: 4 },
     { id: 'business-model', phase: 4 },
     { id: 'economics', phase: 4 },
     { id: 'roadmap', phase: 4 },
@@ -51,6 +50,7 @@
   var t = function (k) { return (isEN() ? L.en : L.ar)[k]; };
 
   var idx = 0, active = null, openBtn = null, splash = null, splashDone = false, cineStop = null, fsOwned = false;
+  var fsPending = false, openedAt = 0, LAST_KEY = 'mf_pp10_last';
   var plansSlide = null;
 
   function buildSplash() {
@@ -152,6 +152,7 @@
 
   function show(i) {
     idx = Math.max(0, Math.min(SLIDES.length - 1, i));
+    saveIdx();
     var s = SLIDES[idx];
     var target = resolve(s);
     if (!target) { if (idx < SLIDES.length - 1) return show(idx + 1); return; }
@@ -227,7 +228,11 @@
     '#mf-plans-slide .agency-cards .mf-price strong{font-size:32px}' +
     '#mf-plans-slide .agency-cards .business-card p{font-size:10px;min-height:0}' +
     '#mf-plans-slide .agency-cards .business-card ul{margin:12px 0 0}' +
-    '@media(max-width:900px){#mf-plans-slide .business-cards,#mf-plans-slide .agency-cards{grid-template-columns:1fr}}' +
+    '#mf-plans-slide .plans-streams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}' +
+    '#mf-plans-slide .plans-streams>div{background:rgba(145,177,229,.06);border:1px solid rgba(145,177,229,.18);border-radius:14px;padding:14px 16px}' +
+    '#mf-plans-slide .plans-streams b{display:block;font-size:13px;color:#eaf2ff;margin-bottom:6px}' +
+    '#mf-plans-slide .plans-streams span{font-size:11px;line-height:1.75;color:#9fb4d2}' +
+    '@media(max-width:900px){#mf-plans-slide .business-cards,#mf-plans-slide .agency-cards,#mf-plans-slide .plans-streams{grid-template-columns:1fr}}' +
     '</style>';
 
   function planCard(o) {
@@ -274,8 +279,8 @@
         '<div class="section-head plans-head reveal"><div class="eyebrow">SUBSCRIPTION · EGP</div>' +
           '<h2>' + (en ? 'A subscription is recurring, <span>template packs are one-time.</span>'
                        : 'الاشتراك باقة متكررة، <span>والقوالب دفعة واحدة.</span>') + '</h2>' +
-          '<p>' + (en ? 'The plans and prices exactly as the platform shows them in its subscription section. Payment in EGP only, by manual transfer, and admin confirms it.'
-                      : 'الباقات والأسعار كما تعرضها المنصة في قسم الاشتراك. الدفع بالجنيه فقط، يدويًا بالتحويل، وتأكيد الدفع من الإدارة.') + '</p>' +
+          '<p>' + (en ? 'Paid subscription plans offered on the platform in Egyptian pounds, paid manually with admin confirmation. Sold to companies, agencies and training centers, and each client can be managed in a separate workspace, with plans built for multiple workspaces.'
+                      : 'باقات اشتراك مدفوعة معروضة على المنصة بالجنيه المصري، والدفع يدوي بتأكيد من الإدارة. تُباع للشركات والوكالات ومراكز التدريب، ويمكن إدارة كل عميل في مساحة عمل منفصلة، مع باقات مخصّصة لعدة مساحات عمل.') + '</p>' +
         '</div>' +
         '<div class="plans-kinds reveal">' +
           '<span class="plans-kind on">' + (en ? 'Recurring · subscription plans' : 'اشتراك متكرر · الباقات') + '</span>' +
@@ -286,20 +291,39 @@
         '<div class="agency-cards reveal">' + agency.map(function (o) {
           return planCard({ label: o.label, title: o.title, price: o.price, unit: en ? 'EGP / month' : 'ج.م / شهر', line: o.line, ul: agencyUl });
         }).join('') + '</div>' +
+        '<div class="plans-streams reveal">' +
+          '<div><b>' + (en ? 'Platform subscriptions' : 'اشتراكات المنصة') + '</b><span>' +
+            (en ? 'Listed: 200 / 1,080 / 1,920 EGP, and 500 / 750 / 1,300 EGP a month for agencies'
+                : 'معروضة: 200 / 1,080 / 1,920 ج.م، وللوكالات 500 / 750 / 1,300 ج.م شهريًا') + '</span></div>' +
+          '<div><b>' + (en ? 'Template packs' : 'حزم القوالب') + '</b><span>' +
+            (en ? '199 / 399 / 699 EGP, one-time' : '199 / 399 / 699 ج.م، دفعة واحدة') + '</span></div>' +
+          '<div><b>' + (en ? 'Payment method' : 'طريقة الدفع') + '</b><span>' +
+            (en ? 'Manual: InstaPay, Fawry, Orange Cash, Banque Misr' : 'يدوي: إنستاباي، فوري، أورانج كاش، بنك مصر') + '</span></div>' +
+        '</div>' +
       '</div>';
     return s;
   }
 
+  function fauxFs() { document.body.classList.add('pp10-faux'); }
   function enterFullscreen() {
     try {
-      var el = document.documentElement;
-      if (document.fullscreenElement || !el.requestFullscreen) return;
-      var p = el.requestFullscreen({ navigationUI: 'hide' });
-      if (p && p.catch) p.catch(function () {});
-    } catch (err) {}
+      var root = document.documentElement;
+      if (document.fullscreenElement) return;
+      if (!root.requestFullscreen) { fauxFs(); return; }
+      fsPending = true;
+      var p = root.requestFullscreen({ navigationUI: 'hide' });
+      if (p && p.then) p.then(function () { fsPending = false; }, function () { fsPending = false; fauxFs(); });
+      else fsPending = false;
+    } catch (err) { fsPending = false; fauxFs(); }
   }
+  function saveIdx() { try { localStorage.setItem(LAST_KEY, String(idx)); } catch (err) {} }
+  function lastIdx() { try { var v = parseInt(localStorage.getItem(LAST_KEY), 10); return (isFinite(v) && v > 0) ? v : 0; } catch (err) { return 0; } }
   function open() {
     document.body.classList.add('pp10-on');
+    document.body.classList.remove('pp10-faux');
+    openedAt = Date.now();
+    fsOwned = false;
+    fsPending = false;
     enterFullscreen();
     if (openBtn) openBtn.style.display = 'none';
     document.body.appendChild(hud);
@@ -310,11 +334,13 @@
     if (!plansSlide) plansSlide = buildPlans();
     if (!plansSlide.parentNode) document.body.appendChild(plansSlide);
     renumber();
-    idx = 0; paint();
-    playSplash();
+    var resume = lastIdx();
+    if (resume) { splashDone = true; stopCine(); show(resume); }
+    else { idx = 0; paint(); playSplash(); }
   }
   function close() {
     document.body.classList.remove('pp10-on');
+    document.body.classList.remove('pp10-faux');
     if (document.fullscreenElement) { try { document.exitFullscreen().catch(function () {}); } catch (err) {} }
     if (openBtn) openBtn.style.display = '';
     if (active) active.classList.remove('pp10-active');
@@ -331,14 +357,23 @@
   }
   function goTo(i) { if (i >= SLIDES.length) { close(); return; } if (i < 0) i = 0; show(i); }
 
-  // leaving fullscreen (Esc or the browser's own control) closes the deck instead of leaving a half state
+  // leaving fullscreen (Esc or the browser's own control) closes the deck instead of leaving a half state,
+  // but a fullscreen event left over from the previous exit must never close a deck that just opened
   document.addEventListener('fullscreenchange', function () {
-    if (document.fullscreenElement) { fsOwned = true; return; }
-    if (fsOwned) {
-      fsOwned = false;
-      if (document.body.classList.contains('pp10-on')) close();
-    }
+    if (document.fullscreenElement) { fsOwned = true; fsPending = false; return; }
+    if (fsPending) return;
+    if (!document.body.classList.contains('pp10-on')) { fsOwned = false; return; }
+    if (Date.now() - openedAt < 1200) return;
+    if (fsOwned) { fsOwned = false; close(); }
   });
+  document.addEventListener('fullscreenerror', function () { fsPending = false; fauxFs(); });
+  // a click inside the deck is a fresh gesture: if fullscreen did not take on open, take it now
+  document.addEventListener('pointerdown', function () {
+    if (!document.body.classList.contains('pp10-on')) return;
+    if (document.fullscreenElement || fsPending) return;
+    if (Date.now() - openedAt < 400) return;
+    enterFullscreen();
+  }, true);
 
   prevB.addEventListener('click', function () { goTo(idx - 1); });
   nextB.addEventListener('click', function () { goTo(idx + 1); });
