@@ -141,7 +141,8 @@
     b.addEventListener('click', open);
     openBtn = b;
     if (host && host.parentNode) host.parentNode.insertBefore(b, host.nextSibling);
-    else { var c = document.querySelector('.closing-actions'); if (c) c.appendChild(b); }
+    else { var h2 = document.querySelector('.hero-actions'); if (h2) h2.appendChild(b);
+           else { var c = document.querySelector('.closing-actions'); if (c) c.appendChild(b); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addButton); else addButton();
   new MutationObserver(function () { addButton(); }).observe(document.documentElement, { childList: true, subtree: true });
