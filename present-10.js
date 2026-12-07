@@ -134,6 +134,9 @@
   });
 
   function addButton() {
+    Array.prototype.forEach.call(document.querySelectorAll('.present-btn'), function (b) {
+      if (!b.classList.contains('pp10-open')) b.style.display = 'none';
+    });
     if (document.querySelector('.pp10-open')) return;
     var host = document.querySelector('.present-btn');
     var b = el('button', 'pp10-open present-btn', t('open'));
