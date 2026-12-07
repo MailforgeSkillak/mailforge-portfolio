@@ -187,7 +187,8 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
     let at = list.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * .4); go(Math.max(0, at)); document.documentElement.requestFullscreen?.().catch(() => {}); };
   const stop = () => { setAuto(false); setLaser(false); panel.hidden = true; if (combo) combo.style.display = 'none'; document.body.removeAttribute('data-pfont'); document.body.classList.remove('presenting', 'pres-details'); const db = bar.querySelector('[data-a="details"]'); db && db.setAttribute('aria-pressed', 'false'); list.forEach(s => s.classList.remove('pres-cur')); if (lmSnap && window.__mfLmRestore) { window.__mfLmRestore(lmSnap); lmSnap = null; } let back = list[idx]; while (back && (back.tagName !== 'SECTION' || back.classList.contains('lm-hidden') || back.style.display === 'none')) back = back.previousElementSibling; back && back.scrollIntoView(); if (document.fullscreenElement) document.exitFullscreen?.(); };
   const toggleNotes = () => { const on = document.body.classList.toggle('notes-off'); controls.hideAllNotes = on; };
-  pbtn.addEventListener('click', start); $$('[data-start-present]').forEach(b => b.addEventListener('click', start));
+  /* presentation button now owned by present-10.js; this old walkthrough stays unreachable */
+  pbtn.style.display = 'none';
   window.__mfPresNext = () => go(idx + 1, 1); // cover's "start the show" advances to the next slide (user request 3 Dec)
   $('.pres-jump', bar).addEventListener('change', e => { const v = Math.max(1, Math.min(list.length, +e.target.value || 1)); go(v - 1); });
   $('.pres-font', bar).addEventListener('change', e => { const f = e.target.value; if (f) document.body.dataset.pfont = f; else document.body.removeAttribute('data-pfont');
