@@ -277,11 +277,11 @@
     ];
     var agency = [
       { label: en ? 'Agencies · 3 workspaces' : 'وكالات · 3 مساحات', title: en ? '3 workspaces' : '3 مساحات عمل', price: '500',
-        line: en ? 'Or 4,800 EGP for 12 months = 400 EGP a month' : 'أو 4,800 ج.م لمدة 12 شهرًا = 400 ج.م شهريًا' },
+        line: en ? 'Or 4,800 EGP a year = 400 EGP a month' : 'أو 4,800 ج.م لمدة 12 شهرًا = 400 ج.م شهريًا' },
       { label: en ? 'Agencies · 5 workspaces' : 'وكالات · 5 مساحات', title: en ? '5 workspaces' : '5 مساحات عمل', price: '750',
-        line: en ? 'Or 7,200 EGP for 12 months = 600 EGP a month' : 'أو 7,200 ج.م لمدة 12 شهرًا = 600 ج.م شهريًا' },
+        line: en ? 'Or 7,200 EGP a year = 600 EGP a month' : 'أو 7,200 ج.م لمدة 12 شهرًا = 600 ج.م شهريًا' },
       { label: en ? 'Agencies · 10 workspaces' : 'وكالات · 10 مساحات', title: en ? '10 workspaces' : '10 مساحات عمل', price: '1,300',
-        line: en ? 'Or 12,480 EGP for 12 months = 1,040 EGP a month' : 'أو 12,480 ج.م لمدة 12 شهرًا = 1,040 ج.م شهريًا' }
+        line: en ? 'Or 12,480 EGP a year = 1,040 EGP a month' : 'أو 12,480 ج.م لمدة 12 شهرًا = 1,040 ج.م شهريًا' }
     ];
     var s = el('section', 'section deep-section');
     s.id = 'mf-plans-slide';
