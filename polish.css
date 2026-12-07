@@ -46,3 +46,12 @@ html[lang=en] .business-card .featured-flag{left:auto;right:18px}
 /* ---- layout fix 2026-12-06: keep the footer clear of the fixed floating controls ---- */
 body{padding-bottom:84px}
 @media(max-width:760px){body{padding-bottom:96px}}
+
+/* AI provider strip (7 Dec 2026): the verified provider, models and limits, stated plainly */
+.ai-provider{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 30px}
+.aip-card{border:1px solid rgba(129,180,255,.22);border-radius:14px;padding:15px 17px;background:linear-gradient(145deg,rgba(69,126,247,.10),rgba(255,255,255,.02))}
+.aip-card b{display:block;font-size:11px;letter-spacing:.4px;color:#8fb9ff;margin-bottom:7px;font-weight:700}
+.aip-card span{display:block;font-size:12.5px;line-height:1.85;color:#c7d6ec}
+.ai-local-note{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(129,180,255,.22);font-size:11px;color:#9db4d4}
+@media(max-width:900px){.ai-provider{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.ai-provider{grid-template-columns:1fr}}
