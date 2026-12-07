@@ -119,7 +119,10 @@
   ctaB.rel = 'noopener noreferrer';
   ctaB.textContent = isEN() ? 'Try the platform now' : '\u062C\u0631\u0651\u0628 \u0627\u0644\u0645\u0646\u0635\u0629 \u0627\u0644\u0622\u0646';
   PHASES.forEach(function (p, i) { var b = el('button'); b.type = 'button'; b.title = isEN() ? p.en : p.ar; b.addEventListener('click', function () { goTo(firstOfPhase(i)); }); dots.appendChild(b); });
-  hud.appendChild(phaseEl); hud.appendChild(countEl); hud.appendChild(dots); hud.appendChild(ctaB); hud.appendChild(prevB); hud.appendChild(nextB); hud.appendChild(exitB);
+  hud.appendChild(phaseEl); hud.appendChild(countEl); hud.appendChild(dots); hud.appendChild(prevB); hud.appendChild(nextB); hud.appendChild(exitB);
+  var ctaWrap = el('div', 'pp10-cta-wrap');
+  ctaWrap.style.cssText = 'max-width:1160px;margin:0 auto 18px;display:flex;justify-content:flex-start';
+  ctaWrap.appendChild(ctaB);
 
   function firstOfPhase(p) { for (var i = 0; i < SLIDES.length; i++) if (SLIDES[i].phase === p) return i; return 0; }
 
@@ -146,6 +149,8 @@
     else target.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('visible'); });
     active = target;
     active.classList.add('pp10-active');
+    if (ctaWrap.parentNode) ctaWrap.parentNode.removeChild(ctaWrap);
+    if (s.id === 'product-tour') target.insertBefore(ctaWrap, target.firstChild);
     if (window.__mfPresSlide) window.__mfPresSlide(idx, SLIDES.length);
     active.scrollTop = 0;
     paint();
@@ -294,6 +299,7 @@
     if (document.fullscreenElement) { try { document.exitFullscreen().catch(function () {}); } catch (err) {} }
     if (openBtn) openBtn.style.display = '';
     if (active) active.classList.remove('pp10-active');
+    if (ctaWrap.parentNode) ctaWrap.parentNode.removeChild(ctaWrap);
     if (hud.parentNode) hud.parentNode.removeChild(hud);
     if (plansSlide && plansSlide.parentNode) plansSlide.parentNode.removeChild(plansSlide);
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
