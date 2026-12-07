@@ -137,7 +137,7 @@
   ['#ddStage', '#ldStage'].forEach(s => { const el = $(s); el && dio.observe(el); });
 
   // ---------- jump bar ----------
-  const jumps = [['story', 'القصة', 'Story'], ['audience', 'القطاعات', 'Sectors'], ['catalog', 'مميزات المنصة', 'Features'], ['ai', 'الأدوات', 'Tools'], ['highlights', 'تفاصيل تقنية', 'Highlights'], ['cost-reference', 'التكلفة', 'Cost'], ['template-store', 'متجر القوالب', 'Templates'], ['roadmap', 'خارطة الطريق', 'Roadmap']];
+  const jumps = [['story', 'المشكلة', 'Problem'], ['market', 'السوق', 'Market'], ['platform', 'المنصة', 'Platform'], ['ai', 'الأدوات', 'Tools'], ['business', 'التسعير', 'Pricing'], ['business-model', 'البزنس موديل', 'Business model'], ['evidence', 'الأدلة', 'Evidence'], ['risks', 'المخاطر', 'Risks'], ['roadmap', 'خارطة الطريق', 'Roadmap']]
   const jb = document.createElement('nav'); jb.className = 'jump-bar'; jb.setAttribute('aria-label', 'انتقال سريع');
   jb.innerHTML = jumps.map(j => `<a href="#${j[0]}" data-en="${j[2]}">${j[1]}</a>`).join('');
   const hdr = $('.site-header'); hdr?.after(jb);
