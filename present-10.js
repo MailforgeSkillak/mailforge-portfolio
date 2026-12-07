@@ -6,7 +6,6 @@
   'use strict';
   var SLIDES = [
     { id: '__hero', phase: 0 },
-    { id: '__intro', phase: 0 },
     { id: 'story', phase: 0 },
     { id: 'problem-deep', phase: 0 },
     { id: 'market', phase: 0 },
