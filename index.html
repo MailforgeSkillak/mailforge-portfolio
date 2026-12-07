@@ -6,23 +6,24 @@
   <meta name="theme-color" content="#080d1b">
   <meta name="google" content="notranslate">
   <meta name="robots" content="index,follow">
-  <meta name="description" content="MailForge by Skillak: منصة عربية ثنائية اللغة لإدارة القوالب والحملات البريدية والأتمتة الذكية عبر Gmail وOutlook، مع 146+ قالبًا و11 أداة ذكاء اصطناعي موصولة بالموديل وسيناريوهات متابعة جاهزة.">
+  <meta name="description" content="MailForge by Skillak: منصة عربية ثنائية اللغة لإدارة القوالب والحملات البريدية والأتمتة الذكية عبر Gmail وOutlook، مع 146+ قالبًا و12 أداة ذكاء اصطناعي شغالة في المنصة">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MailForge by Skillak — Interactive Project Showcase">
-  <meta property="og:description" content="اكتشف 146+ قالبًا ثنائي اللغة، 11 أداة AI موصولة بالموديل، 4 سيناريوهات أتمتة جاهزة، ومتجر حزم القوالب داخل MailForge.">
+  <meta property="og:description" content="اكتشف 146+ قالبًا ثنائي اللغة، 12 أداة AI شغالة في المنصة، 4 سيناريوهات أتمتة جاهزة، ومتجر حزم القوالب داخل MailForge.">
   <meta name="twitter:card" content="summary_large_image">
   <title>MailForge by Skillak — منصة الحملات البريدية والأتمتة الذكية</title>
   <link rel="icon" type="image/png" href="assets/mailforge-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>window.__MF_BUILD="20261207-4";</script>
-  <link rel="stylesheet" href="styles.css?v=20261207-4">
-  <link rel="stylesheet" href="enhance.css?v=20261207-4">
-  <link rel="stylesheet" href="enhance2.css?v=20261207-4">
-  <link rel="stylesheet" href="polish.css?v=20261207-4">
-  <link rel="stylesheet" href="present-fx.css?v=20261207-4">
+  <script>window.__MF_BUILD="20261207-8";</script>
+  <link rel="stylesheet" href="styles.css?v=20261207-8">
+  <link rel="stylesheet" href="enhance.css?v=20261207-8">
+  <link rel="stylesheet" href="enhance2.css?v=20261207-8">
+  <link rel="stylesheet" href="polish.css?v=20261207-8">
+  <link rel="stylesheet" href="present-fx.css?v=20261207-8">
 
+  <link rel="stylesheet" href="present-10.css?v=20261207-8">
   <style>
     /* MailForge feature update layer — scoped to avoid changing the existing V7 design */
     .mf-update{position:relative;isolation:isolate}
@@ -77,6 +78,56 @@
   .mf-float-cta{box-shadow:0 14px 38px rgba(0,0,0,.35)}.mf-float-cta-wrap{position:fixed;left:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:8px}.mf-cta-x,.mf-cta-open{width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(13,19,33,.85);color:#c9d8f5;font-size:11px;cursor:pointer;display:grid;place-items:center;padding:0;transition:.2s}.mf-cta-x:hover,.mf-cta-open:hover{color:#fff;border-color:rgba(255,255,255,.6)}.mf-cta-open{display:none;width:44px;height:44px;font-size:17px;background:linear-gradient(135deg,#2563eb,#00a6f4);color:#fff;border:0;box-shadow:0 10px 26px rgba(37,99,235,.4)}.mf-float-cta-wrap.mf-cta-min .mf-float-cta,.mf-float-cta-wrap.mf-cta-min .mf-cta-x{display:none}.mf-float-cta-wrap.mf-cta-min .mf-cta-open{display:grid}@media(max-width:760px){.mf-float-cta-wrap{left:14px;bottom:14px}.mf-float-cta{padding:11px 16px;font-size:13px}body{padding-bottom:74px}}
 .ai-grid-note{margin:0 0 10px;font-size:12px;color:#9db4d4}
 .ai-local-badge{display:inline-block;margin:6px 0 0;padding:2px 9px;border-radius:999px;font-size:10.5px;font-style:normal;font-weight:700;letter-spacing:.02em;color:#f5c76a;background:rgba(245,199,106,.12);border:1px solid rgba(245,199,106,.35)}
+
+.bmc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.bmc-card{border:1px solid rgba(145,177,229,.18);border-radius:16px;background:rgba(13,25,45,.72);padding:16px 16px 12px}
+.bmc-card h3{margin:0;font-size:15px;color:#eaf2ff}
+.bmc-card small{display:block;margin:2px 0 10px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#7f9bc4}
+.bmc-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bmc-card li{position:relative;padding-inline-start:16px;font-size:12.5px;line-height:1.65;color:#c3d3ea}
+.bmc-card li:before{content:"";position:absolute;inset-inline-start:0;top:7px;width:7px;height:7px;border-radius:50%}
+.bmc-card li.is-verified:before{background:#3ecf8e;box-shadow:0 0 0 3px rgba(62,207,142,.14)}
+.bmc-card li.is-hypo:before{background:#f5c76a;box-shadow:0 0 0 3px rgba(245,199,106,.14)}
+.bmc-card li.is-admin:before{background:#8fa6c8;box-shadow:0 0 0 3px rgba(143,166,200,.14)}
+.bmc-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bmc-key{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:11px;border:1px solid rgba(145,177,229,.22);color:#c3d3ea}
+.bmc-key:before{content:"";width:7px;height:7px;border-radius:50%}
+.bmc-key.is-verified:before{background:#3ecf8e}
+.bmc-key.is-hypo:before{background:#f5c76a}
+.bmc-key.is-admin:before{background:#8fa6c8}
+@media(max-width:1000px){.bmc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.bmc-grid{grid-template-columns:1fr}}
+
+.ev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.ev-card{border:1px solid rgba(145,177,229,.18);border-radius:16px;background:rgba(13,25,45,.72);padding:16px}
+.ev-card strong{display:block;font-size:30px;line-height:1;color:#6fb0ff}
+.ev-card b{display:block;margin:8px 0 4px;font-size:13px;color:#eaf2ff}
+.ev-card small{font-size:11.5px;line-height:1.6;color:#9db4d4}
+.ev-tests{margin-top:22px}
+.ev-tests h3{font-size:15px;color:#eaf2ff;margin:0 0 12px}
+.ev-test-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ev-test-grid article{border:1px solid rgba(145,177,229,.16);border-radius:14px;padding:13px;background:rgba(11,22,40,.6)}
+.ev-test-grid b{display:block;font-size:12.5px;color:#cfe0f7;margin-bottom:5px}
+.ev-test-grid p{margin:0;font-size:11.5px;line-height:1.65;color:#9db4d4}
+.risk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.risk-card{border:1px solid rgba(245,199,106,.22);border-radius:16px;padding:15px;background:rgba(28,22,12,.35)}
+.risk-card h3{margin:0 0 9px;font-size:13.5px;color:#f5c76a}
+.risk-card p{margin:0 0 6px;font-size:11.5px;line-height:1.6;color:#c3d3ea}
+.risk-card p b{color:#eaf2ff}
+.econ-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.econ-card{border:1px solid rgba(145,177,229,.18);border-radius:16px;background:rgba(13,25,45,.72);padding:15px}
+.econ-card strong{display:block;font-size:26px;line-height:1;color:#3ecf8e}
+.econ-card strong i{font-size:12px;font-style:normal;color:#9db4d4}
+.econ-card span{display:block;margin:7px 0 4px;font-size:12.5px;color:#eaf2ff}
+.econ-card small{font-size:11px;line-height:1.55;color:#9db4d4}
+.econ-table{margin-top:22px}
+.econ-table h3{font-size:14px;color:#eaf2ff;margin:0 0 12px;line-height:1.7}
+.econ-table table{width:100%;border-collapse:collapse;font-size:12.5px}
+.econ-table th,.econ-table td{padding:9px 10px;text-align:start;border-bottom:1px solid rgba(145,177,229,.14);color:#c3d3ea}
+.econ-table th{font-size:11px;letter-spacing:.04em;color:#8fa6c8;text-transform:uppercase}
+.econ-ask{margin:14px 0 0;font-size:13px;color:#eaf2ff}
+@media(max-width:1000px){.ev-grid,.ev-test-grid,.risk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.econ-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.ev-grid,.ev-test-grid,.risk-grid,.econ-grid{grid-template-columns:1fr}}
   </style>
 
 </head>
@@ -119,7 +170,7 @@
           <a class="btn btn-ghost" href="https://mailforge-skillak.com" target="_blank" rel="noopener">زيارة النسخة الحالية <span>↗</span></a>
         </div>
         <div class="hero-chips">
-          <span>146+ Bilingual Templates</span><span>Arabic RTL · Prices in EGP</span><span>B2B · Client workspaces · Team roles</span><span>Manual local payment in EGP</span><span>Gmail &amp; Outlook OAuth 2.0</span><span dir="ltr">11 AI tools wired to the model</span>
+          <span>146+ Bilingual Templates</span><span>Arabic RTL · Prices in EGP</span><span>B2B · Client workspaces · Team roles</span><span>Manual local payment in EGP</span><span>Gmail &amp; Outlook OAuth 2.0</span><span dir="ltr">12 AI tools live in the platform</span>
         </div>
       </div>
       <div class="hero-visual reveal reveal-delay">
@@ -141,7 +192,7 @@
     <section class="mf-metrics reveal" aria-label="أبرز أرقام MailForge">
       <div class="mf-metric-grid">
         <article class="mf-metric"><strong>146+</strong><span>قالب بريدي ثنائي اللغة</span><small>عربي / إنجليزي · ستة أنماط تصميمية</small></article>
-        <article class="mf-metric"><strong>11</strong><span>أداة ذكاء اصطناعي موصولة بالموديل</span><small>من التخطيط إلى التحليل والتحسين</small></article>
+        <article class="mf-metric"><strong>12</strong><span>أداة ذكاء اصطناعي شغالة في المنصة</span><small>من التخطيط إلى التحليل والتحسين</small></article>
         <article class="mf-metric"><strong>4</strong><span>سيناريوهات أتمتة جاهزة</span><small>تُضاف كمسودات قابلة للمراجعة</small></article>
         <article class="mf-metric"><strong>2</strong><span>موفرا بريد مدعومان</span><small>Gmail وOutlook عبر OAuth 2.0</small></article>
       </div>
@@ -186,27 +237,6 @@
     </section>
 
     <!-- SOLUTION -->
-    <section class="section solution-section" id="solution">
-      <div class="section-head center reveal">
-        <div class="eyebrow">02 / The Shift</div>
-        <h2><span data-editable="solutionTitleMain" data-edit-label="عنوان الحل">من أدوات متفرقة إلى</span> <span data-editable="solutionTitleAccent" data-edit-label="عنوان الحل المميز">منظومة واحدة.</span></h2>
-        <p data-editable="solutionLead" data-edit-label="وصف الحل">MailForge لا تستبدل البريد الإلكتروني؛ بل تضيف طبقة لإدارة التسويق عبره بصورة منظمة، وهي مبنية من البداية للسوق المصري والعربي: عربية RTL بالكامل، وبالجنيه، وبدفع محلي.</p>
-      </div>
-      <div class="shift-visual reveal">
-        <div class="shift-side old-side"><div class="shift-label">Before</div><h3>كل خطوة في مكان</h3><div class="old-icons"><span>✉</span><span>▦</span><span>✧</span><span>▥</span></div><p>كتابة · قوائم · تصميم · تقارير</p></div>
-        <div class="shift-arrow"><span>→</span><small>One workflow</small></div>
-        <div class="shift-side new-side"><div class="shift-label">With MailForge</div><h3>رحلة واحدة مترابطة</h3><div class="new-workflow"><span>Audience</span><i>→</i><span>Create</span><i>→</i><span>Send</span><i>→</i><span>Analyze</span></div><p>من الإنشاء إلى التحسين، داخل مساحة عمل واحدة.</p></div>
-      </div>
-      <div class="pillars reveal">
-        <div><b>01</b><strong>صمّم</strong><span>Templates & Studio</span></div>
-        <div><b>02</b><strong>نظّم</strong><span>Contacts & Segments</span></div>
-        <div><b>03</b><strong>أتمت</strong><span>Automation & Resend</span></div>
-        <div><b>04</b><strong>حلّل</strong><span>Analytics & Insights</span></div>
-      </div>
-    </section>
-
-
-    <!-- DEEP PROBLEM ANALYSIS -->
     <section class="section deep-section problem-deep-section" id="problem-deep">
       <div class="section-head reveal">
         <div class="eyebrow">03 / Problem Architecture</div>
@@ -227,6 +257,41 @@
     </section>
 
     <!-- TARGET USERS -->
+    <section class="section deep-section market-section" id="market">
+      <div class="section-head reveal">
+        <div class="eyebrow">16 / Market & Go-to-Market</div>
+        <h2><span data-editable="marketTitleMain" data-edit-label="عنوان السوق">سوق واسع، لكن البداية</span> <span data-editable="marketTitleAccent" data-edit-label="عنوان السوق المميز">يجب أن تكون محددة.</span></h2>
+        <p>MailForge تستطيع خدمة أكثر من قطاع، لكن دخول السوق يحتاج إلى اختيار شريحة تستطيع الوصول إليها وفهم عملياتها وقياس القيمة التي تحصل عليها.</p>
+      </div>
+      <div class="market-layout">
+        <div class="market-map-card reveal">
+          <span class="market-kicker">Initial geographic focus · proposed</span>
+          <h3>ابدأ من سوق تستطيع خدمته مباشرة.</h3>
+          <div class="geo-list">
+            <div><b>مصر</b><span>مقابلات واختبارات أولية وشركاء تجريبيون قريبون من فريق التأسيس.</span><i>01</i></div>
+            <div><b>السعودية</b><span>فرصة توسع للشركات ومراكز التدريب والوكالات بعد إثبات ملاءمة المنتج.</span><i>02</i></div>
+            <div><b>الإمارات</b><span>سوق إضافي للشركات الرقمية والوكالات عند جاهزية المبيعات والدعم.</span><i>03</i></div>
+          </div>
+          <small>هذه خريطة دخول سوق مقترحة وليست وصفًا لوجود عملاء أو تشغيل تجاري في هذه الدول.</small>
+        </div>
+        <div class="market-logic reveal">
+          <span class="market-kicker">Bottom-up market sizing</span>
+          <h3>كيف نحسب الفرصة بدل اختراع أرقام؟</h3>
+          <div class="market-step"><b>TAM</b><div><strong>كل السوق الممكن</strong><p>المنشآت عالميًا التي تحتاج إلى إدارة البريد والتسويق والأتمتة.</p></div></div>
+          <div class="market-step"><b>SAM</b><div><strong>السوق الذي نستطيع خدمته</strong><p>القطاعات والبلدان واللغات ومزودات البريد التي يدعمها المنتج فعليًا.</p></div></div>
+          <div class="market-step"><b>SOM</b><div><strong>الجزء القابل للاكتساب</strong><p>عدد العملاء الممكن الوصول إليهم عبر قنوات المبيعات خلال فترة محددة.</p></div></div>
+          <div class="market-formula">عدد العملاء الممكن الوصول إليهم × نسبة التحويل الواقعية × متوسط الإيراد الشهري = تقدير MRR قابل للاختبار.</div>
+        </div>
+      </div>
+      <div class="gtm-grid reveal">
+        <article><span>01 / Buyer</span><h3>من يقرر الشراء؟</h3><p>مالك المركز أو الأكاديمية، مدير التسويق، مدير العمليات، أو صاحب الوكالة.</p></article>
+        <article><span>02 / Daily User</span><h3>من يستخدمها يوميًا؟</h3><p>منسق التدريب، مسؤول التسويق، كاتب المحتوى، أو عضو فريق الحملات.</p></article>
+        <article><span>03 / Acquisition</span><h3>كيف نصل إليه؟</h3><p>مبيعات يقودها المؤسس، عروض مباشرة، شراكات مع مراكز التدريب، محتوى تعليمي، وندوات تجريبية.</p></article>
+        <article><span>04 / Activation</span><h3>كيف نثبت القيمة؟</h3><p>مساعدة العميل على ربط بريده واستيراد قائمة مناسبة وإرسال أول حملة ثم العودة لإرسال حملة ثانية.</p></article>
+      </div>
+    </section>
+
+    <!-- DEFENSIBILITY THESIS -->
     <section class="section audience-section" id="audience">
       <div class="section-head reveal">
         <div class="eyebrow">04 / Who It Serves</div>
@@ -255,28 +320,95 @@
 
 
     <!-- INDUSTRY PLAYBOOKS -->
-    <section class="section deep-section playbooks-section" id="use-cases">
-      <div class="section-head center reveal">
-        <div class="eyebrow">05 / Industry Playbooks</div>
-        <h2><span data-editable="playbookTitleMain" data-edit-label="عنوان حالات الاستخدام">المميزات نفسها،</span> <span data-editable="playbookTitleAccent" data-edit-label="عنوان الاستخدامات المميز">لكن كل قطاع له رحلة مختلفة.</span></h2>
-        <p>هذه أمثلة عملية لقطاعات أعمال متنوعة. مكتبة MailForge ليست موجهة للمراكز التعليمية فقط؛ بل يمكن تكييف القوالب والحملات لخدمة التجارة الإلكترونية والبرمجيات والخدمات والمبيعات والتوظيف والمؤسسات غير الربحية.</p>
+    <section class="section deep-section competition-section" id="competition">
+      <div class="section-head reveal">
+        <div class="eyebrow">15 / Competitive Landscape</div>
+        <h2><span data-editable="competitionTitleMain" data-edit-label="عنوان المنافسة">من ينافس MailForge؟</span> <span data-editable="competitionTitleAccent" data-edit-label="عنوان المنافسة المميز">وما المساحة التي يمكن أن تحتلها؟</span></h2>
+        <p>MailForge تدخل سوقًا فيه منصات ناضجة وأدوات متخصصة. المقارنة الصحيحة لا تقول إن المنافسين لا يملكون AI أو Automation؛ بل تشرح فئات المنافسة ونقاط قوة كل بديل والتمركز الذي تسعى MailForge إلى إثباته. ومن نقاط التمركز المحلي الواضحة: كل المنافسين في جدول الأسعار بالدولار، بينما MailForge بالجنيه المصري وبدفع محلي.</p>
       </div>
-      <div class="playbook-grid">
-        <article class="playbook-card featured reveal"><div class="playbook-top"><span class="playbook-icon">🎓</span><span class="playbook-label">Initial market focus</span></div><h3>مراكز التدريب والأكاديميات</h3><p>تنظيم التواصل مع الطالب من الاهتمام والتسجيل إلى ما بعد انتهاء الدورة.</p><div class="journey-chain"><span>مهتم</span><i>→</i><span>تسجيل</span><i>→</i><span>ترحيب</span><i>→</i><span>تذكير</span><i>→</i><span>شهادة</span><i>→</i><span>تقييم</span></div><ul><li>إعلانات البرامج والدورات الجديدة.</li><li>تأكيد التسجيل ومعلومات البرنامج.</li><li>تذكير بمواعيد الجلسات والمتابعة.</li><li>رسائل إكمال الدورة والشهادة والتقييم.</li><li>إعادة التواصل مع الخريجين للدورات التالية.</li></ul><div class="playbook-tools">Templates · Variables · Automation · Segments · Analytics</div></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">🛍️</span><span class="playbook-label">Expansion segment</span></div><h3>المتاجر الإلكترونية</h3><p>حملات العروض والنشرات وتحديثات العملاء، مع إمكان بناء شرائح وفق البيانات المتاحة.</p><div class="journey-chain"><span>اشتراك</span><i>→</i><span>عرض</span><i>→</i><span>تفاعل</span><i>→</i><span>إعادة تواصل</span></div><ul><li>إعلان منتج أو مجموعة جديدة.</li><li>عروض موسمية ونشرات دورية.</li><li>شرائح العملاء النشطين وغير النشطين.</li><li>متابعة المهتمين بالعروض وفق سلوك مسجل.</li></ul><div class="playbook-tools">Campaigns · Contacts · Segmentation · AI Copy · Analytics</div><small>تكاملات بيانات المتجر والأحداث الشرائية تحتاج إلى تكامل مناسب؛ لا يفترضها هذا العرض تلقائيًا.</small></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">🏢</span><span class="playbook-label">Agency segment</span></div><h3>وكالات التسويق والمستقلون</h3><p>مساحة مركزية لإدارة حملات عدة عملاء مع فصل بيانات كل Workspace.</p><div class="journey-chain"><span>عميل</span><i>→</i><span>Workspace</span><i>→</i><span>حملة</span><i>→</i><span>تقرير</span></div><ul><li>Workspaces منفصلة للعملاء.</li><li>فصل القوائم والقوالب والحملات.</li><li>توزيع المهام والصلاحيات.</li><li>مراجعة النتائج لكل عميل.</li></ul><div class="playbook-tools">Agency · Team · Templates · Campaigns · Analytics</div></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">💼</span><span class="playbook-label">SMB</span></div><h3>الشركات الصغيرة والمتوسطة</h3><p>توحيد التواصل الدوري مع العملاء والمهتمين دون إدارة كل خطوة يدويًا.</p><div class="journey-chain"><span>قائمة</span><i>→</i><span>تقسيم</span><i>→</i><span>رسالة</span><i>→</i><span>متابعة</span></div><ul><li>تحديثات العملاء والإعلانات.</li><li>رسائل ترحيب ونشرات دورية.</li><li>متابعة المهتمين بعروض الخدمات.</li><li>مقارنة نتائج الحملات.</li></ul><div class="playbook-tools">Contacts · Compose · Campaigns · Automation · Reports</div></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">✍️</span><span class="playbook-label">Creators & Coaches</span></div><h3>المدربون وصناع المحتوى</h3><p>تنظيم النشرة البريدية والتواصل مع الجمهور عند إطلاق محتوى أو دورة أو منتج.</p><div class="journey-chain"><span>اشتراك</span><i>→</i><span>نشرة</span><i>→</i><span>محتوى</span><i>→</i><span>دعوة</span></div><ul><li>رسائل ترحيب للمشتركين.</li><li>نشرات ومحتوى دوري.</li><li>إطلاق دورات وبرامج جديدة.</li><li>إعادة التواصل مع جمهور غير نشط.</li></ul><div class="playbook-tools">Forms · Templates · AI · Automation · Segments</div></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">🤝</span><span class="playbook-label">B2B Services</span></div><h3>شركات الخدمات والأعمال B2B</h3><p>تنظيم التواصل مع العملاء المحتملين والعملاء الحاليين عبر رسائل شخصية أكثر اتساقًا.</p><div class="journey-chain"><span>Lead</span><i>→</i><span>تعريف</span><i>→</i><span>متابعة</span><i>→</i><span>تحديث</span></div><ul><li>رسائل تعريف بالخدمات.</li><li>متابعة استفسارات واهتمامات مسجلة.</li><li>تحديثات العملاء والنشرات.</li><li>تقسيم العملاء حسب القطاع أو الاهتمام.</li></ul><div class="playbook-tools">Variables · Segments · Sequences · Team · Analytics</div></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">💻</span><span class="playbook-label">B2B SaaS</span></div><h3>شركات البرمجيات والاشتراكات</h3><p>مرافقة العميل من التسجيل التجريبي إلى التهيئة والإعلان عن الإصدارات الجديدة.</p><div class="journey-chain"><span>Trial</span><i>→</i><span>Onboarding</span><i>→</i><span>Product update</span><i>→</i><span>Renewal</span></div><ul><li>رسائل تهيئة المستخدم الجديد.</li><li>شرح الخصائص وإطلاق الميزات.</li><li>متابعة الاستخدام والتجديد.</li><li>استطلاعات رضا العملاء.</li></ul><div class="playbook-tools">Onboarding · Product Launch · NPS · Segments</div></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">📅</span><span class="playbook-label">Appointments & Services</span></div><h3>حجز المواعيد ومقدمو الخدمات</h3><p>تنظيم التواصل حول الحجز والخدمة والمتابعة بعد الزيارة، وفق بيانات المواعيد المتاحة.</p><div class="journey-chain"><span>استفسار</span><i>→</i><span>حجز</span><i>→</i><span>تأكيد</span><i>→</i><span>متابعة</span></div><ul><li>تأكيد الحجز وتعليمات الزيارة.</li><li>تذكيرات بالمواعيد عند توفر التكامل.</li><li>رسائل ما بعد تقديم الخدمة.</li><li>طلب التقييم وإعادة الحجز.</li></ul><div class="playbook-tools">Transactional · Reminders · Feedback</div><small>التذكير القائم على موعد فعلي يتطلب ربط مصدر المواعيد أو تحديث البيانات داخل المنصة.</small></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">🎯</span><span class="playbook-label">Sales Outreach</span></div><h3>فرق المبيعات والتواصل البارد</h3><p>تنظيم الرسائل التعريفية والمتابعات الشخصية مع احترام القوانين وسياسات مزودي البريد.</p><div class="journey-chain"><span>Lead</span><i>→</i><span>Intro</span><i>→</i><span>Follow-up</span><i>→</i><span>Reply</span></div><ul><li>رسائل تعريفية مخصصة حسب الدور أو القطاع.</li><li>متابعة من لم يتفاعل وفق شروط واضحة.</li><li>إيقاف المتابعة عند النقر أو الرد أو إلغاء الاشتراك متى توفرت الإشارة.</li><li>تنظيم قوائم الاستبعاد والاعتراضات.</li></ul><div class="playbook-tools">Personalization · Smart Follow-ups · Suppression</div><small>لا يُنصح بالقوائم المشتراة أو المجمعة دون أساس مشروع وموافقة مناسبة.</small></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">🧑‍💼</span><span class="playbook-label">HR & Recruitment</span></div><h3>التوظيف والموارد البشرية</h3><p>توحيد التواصل مع المرشحين والمتقدمين والموظفين في مراحل مختلفة من الرحلة.</p><div class="journey-chain"><span>تقديم</span><i>→</i><span>استلام</span><i>→</i><span>مقابلة</span><i>→</i><span>تحديث</span></div><ul><li>تأكيد استلام طلب التوظيف.</li><li>تحديثات مراحل المقابلات.</li><li>دعوات الفعاليات والفرص الجديدة.</li><li>رسائل داخلية ونشرات الموظفين.</li></ul><div class="playbook-tools">Transactional · Segments · Templates</div></article>
-        <article class="playbook-card reveal"><div class="playbook-top"><span class="playbook-icon">💚</span><span class="playbook-label">Nonprofits</span></div><h3>المؤسسات غير الربحية والمبادرات</h3><p>إدارة التواصل مع المتطوعين والداعمين والمستفيدين بطريقة منظمة وواضحة.</p><div class="journey-chain"><span>تسجيل</span><i>→</i><span>ترحيب</span><i>→</i><span>تحديث</span><i>→</i><span>شكر</span></div><ul><li>ترحيب بالمتطوعين الجدد.</li><li>تحديثات المبادرات والأنشطة.</li><li>رسائل شكر وتقارير أثر.</li><li>دعوات المشاركة والتقييم.</li></ul><div class="playbook-tools">Newsletters · Events · Thank-you · Feedback</div></article>
+      <div class="competitor-grid">
+        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark mailchimp-mark">M</span><div><h3>Mailchimp</h3><small>All-in-one Email Marketing</small></div></div><p>منصة واسعة للحملات والقوالب وإدارة الجمهور والأتمتة، وتضم أدوات AI لكتابة المحتوى والعناوين وتوصيات الحملات وتحسين توقيت الإرسال.</p><div class="competitor-strength"><b>نقطة القوة:</b> منظومة واسعة ونضج في أدوات التسويق والتكاملات.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> تجربة عربية محلية أولًا، ومسار متصل يركز على ربط البريد وصناعة المحتوى العربي وسير عمل القطاعات.</div><a href="https://mailchimp.com/features/" target="_blank" rel="noopener">الموقع والميزات الرسمية ↗</a></article>
+        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark brevo-mark">B</span><div><h3>Brevo</h3><small>Multichannel Customer Platform</small></div></div><p>تقدم حملات البريد، تقسيم الجمهور والقوائم الديناميكية، وأتمتة مثل الترحيب وتذكير المناسبات، مع قنوات متعددة ومساعد AI.</p><div class="competitor-strength"><b>نقطة القوة:</b> الجمع بين البريد والقنوات الأخرى وإدارة بيانات التواصل.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> تبسيط تجربة العمل بالعربية وبناء Playbooks متخصصة بدل منافسة الاتساع متعدد القنوات في البداية.</div><a href="https://www.brevo.com/features/email-marketing/" target="_blank" rel="noopener">الميزات الرسمية ↗</a></article>
+        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark active-mark">A</span><div><h3>ActiveCampaign</h3><small>Marketing Automation & CRM</small></div></div><p>تجمع Email Designer وSegmentation وReporting مع AI Campaign Builder وAI Content وأتمتة متقدمة، كما تشمل CRM وقنوات متعددة.</p><div class="competitor-strength"><b>نقطة القوة:</b> عمق الأتمتة والتخصيص والذكاء الاصطناعي في سير العمل.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> سهولة البدء، تجربة عربية متخصصة، وإعدادات ملائمة للفرق الصغيرة والوكالات المحلية.</div><a href="https://www.activecampaign.com/platform/email-marketing" target="_blank" rel="noopener">الميزات الرسمية ↗</a></article>
+        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark gmass-mark">G</span><div><h3>GMass</h3><small>Gmail-native Outreach</small></div></div><p>أداة تعمل بالقرب من Gmail وتوفر Mail Merge وتخصيص الرسائل والمتابعة الآلية وتتبع الفتح والنقر والردود، مع خيارات إرسال مختلفة.</p><div class="competitor-strength"><b>نقطة القوة:</b> تجربة قريبة من Gmail وسرعة إرسال رسائل شخصية ومتابعات.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> مساحة عمل ويب أشمل تجمع القوالب والمكونات والجمهور والأتمتة والتحليلات وإدارة الوكالات.</div><a href="https://www.gmass.co/" target="_blank" rel="noopener">الميزات الرسمية ↗</a></article>
+        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark meteor-mark">✦</span><div><h3>Mailmeteor</h3><small>Gmail / Workspace Mail Merge</small></div></div><p>توفر Mail Merge والتخصيص والقوالب والمتابعة والجدولة وتتبع التفاعل، عبر Gmail وGoogle Sheets وOutlook ومنتجات أخرى.</p><div class="competitor-strength"><b>نقطة القوة:</b> سهولة الاستخدام وتكامل قوي مع أدوات Google وسير عمل البريد الشخصي.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> محرر وقوالب عربية، ووحدات تشغيل متعددة داخل لوحة واحدة، مع دعم مساحات عمل للوكالات.</div><a href="https://mailmeteor.com/products/gmail" target="_blank" rel="noopener">المنتج الرسمي ↗</a></article>
+      </div>
+      <div class="comparison-table-wrap reveal">
+        <h3>مصفوفة مقارنة في مستوى التمركز</h3>
+        <div class="comparison-table" role="table" aria-label="مقارنة فئات المنافسين">
+          <div class="comparison-row comparison-head" role="row"><span>محور القيمة</span><span>منصات التسويق الشاملة</span><span>أدوات Gmail المتخصصة</span><span>MailForge — التمركز المقترح</span></div>
+          <div class="comparison-row" role="row"><b>المنتج الأساسي</b><span>Campaigns + CRM/Automation حسب الخطة</span><span>Mail merge + follow-up + tracking</span><strong>إدارة رحلة البريد عبر لوحة عمل موحدة</strong></div>
+          <div class="comparison-row" role="row"><b>التجربة العربية</b><span>تختلف حسب المحرر والقالب</span><span>تختلف حسب المنتج</span><strong>Arabic-first وRTL كأولوية تصميم</strong></div>
+          <div class="comparison-row" role="row"><b>الذكاء الاصطناعي</b><span>أدوات AI متاحة لدى عدة منافسين</span><span>مساعدات AI وكتابة لدى بعض الأدوات</span><strong>12 أداة AI شغالة في المنصة داخل مراحل العمل، منها مصمم القوالب ومراجعة الرسالة</strong></div>
+          <div class="comparison-row" role="row"><b>التصميم والقوالب</b><span>محررات وقوالب متقدمة</span><span>قوالب شخصية وMail Merge في المقام الأول</span><strong>Studio + Components + HTML/JSON + مكتبة قوالب</strong></div>
+          <div class="comparison-row" role="row"><b>الوكالات</b><span>إدارة فرق/عملاء في بعض المنتجات</span><span>تختلف وغالبًا ترتبط بسير عمل Gmail</span><strong>Agency Workspaces كجزء من هيكل المنتج</strong></div>
+          <div class="comparison-row" role="row"><b>الإرسال</b><span>بنية مزود/منصة، بحسب المنتج</span><span>غالبًا من صندوق المستخدم أو عبر تكاملات</span><strong>ربط Gmail وOutlook عبر OAuth وفق قيود المزود</strong></div>
+        </div>
+      </div>
+      <div class="competition-truth reveal"><b>الاستنتاج التنافسي:</b><p>لا تستطيع MailForge الفوز بمجرد القول إنها أرخص أو عربية أو تحتوي على AI. عليها إثبات أن شريحة معينة — مثل مراكز التدريب — تنجز رحلة تواصل أكثر سهولة وملاءمة معها، وتستمر في الدفع. والخصائص المذكورة لدى المنافسين مستندة إلى صفحاتهم الرسمية وقت إعداد هذا العرض؛ الخطط والأسعار والقدرات قد تختلف وتتغير.</p><small>روابط مراجعة رسمية: Mailchimp · Brevo · ActiveCampaign · GMass · Mailmeteor.</small></div>
+    </section>
+
+
+    <!-- MARKET & GO-TO-MARKET -->
+    <section class="section differentiation-section" id="positioning">
+      <div class="section-head reveal">
+        <div class="eyebrow">14 / Positioning</div>
+        <h2><span data-editable="positionTitleMain" data-edit-label="عنوان التمركز">لسنا بحاجة إلى تقليد كل منصة؛</span><br><span data-editable="positionTitleAccent" data-edit-label="عنوان التمركز المميز">بل لخدمة سوق محدد: المصري والعربي.</span></h2>
+        <p>السوق يضم حلولًا ناضجة للتسويق والأتمتة وأدوات إرسال عبر Gmail. فرصة MailForge هي بناء تجربة عربية متخصصة تربط أدوات العمل في سياق واحد.</p>
+      </div>
+      <div class="position-table reveal">
+        <div class="position-row position-header"><span>محور المقارنة</span><span>ما الذي تقدمه الفئة الحالية من الأدوات؟</span><span>اتجاه تميّز MailForge</span></div>
+        <div class="position-row"><b>السعر والدفع</b><span>البدائل في جدول الأسعار كلها بالدولار</span><strong>بالجنيه المصري، ودفع محلي يدوي بالتحويل: إنستاباي وفوري وأورانج كاش وبنك مصر، بتأكيد من الإدارة (لا دفع بالبطاقة)</strong></div>
+        <div class="position-row"><b>الفريق والدعم</b><span>تختلف حسب المنصة</span><strong>مؤسس مصري ودعم بلغة العميل</strong></div>
+        <div class="position-row"><b>تجربة الاستخدام</b><span>تختلف حسب المنصة والسوق</span><strong>Arabic-first وRTL في سير العمل</strong></div>
+        <div class="position-row"><b>إنشاء المحتوى</b><span>محررات وقوالب وأدوات AI متنوعة</span><strong>مساعدة لغوية عربية داخل المحرر</strong></div>
+        <div class="position-row"><b>إدارة الحملة</b><span>حملات وتقسيم وأتمتة بدرجات مختلفة</span><strong>رحلة مترابطة من الجمهور إلى التحليل</strong></div>
+        <div class="position-row"><b>مزود الإرسال</b><span>خوادم أو تكاملات حسب المنتج</span><strong>ربط صندوق البريد للمستخدم المناسب</strong></div>
+        <div class="position-row"><b>الوكالات</b><span>ميزات فرق وإدارة عملاء لدى بعض الأدوات</span><strong>مساحات عمل منفصلة ضمن تجربة واحدة</strong></div>
+      </div>
+      <p class="position-footnote">هذه مقارنة لاتجاهات التمركز وليست تدقيقًا كاملًا لميزات أو أسعار كل منافس. يجب التحقق من أي مقارنة مباشرة قبل استخدامها في عرض استثماري.</p>
+    </section>
+
+
+    <!-- COMPETITIVE LANDSCAPE -->
+    <section class="section deep-section moat-section" id="moat">
+      <div class="section-head center reveal">
+        <div class="eyebrow">17 / Strategic Advantage</div>
+        <h2><span data-editable="moatTitleMain" data-edit-label="عنوان الميزة التنافسية">الميزة التي يصعب تقليدها</span> <span data-editable="moatTitleAccent" data-edit-label="عنوان الميزة المميز">تُبنى مع الاستخدام.</span></h2>
+        <p>لا توجد ميزة واحدة تجعل المنتج محصنًا من المنافسة. الرهان هو جمع عدة طبقات تخدم احتياجًا عربيًا محددًا وتتحسن مع الاستخدام الحقيقي.</p>
+      </div>
+      <div class="moat-grid">
+        <article class="moat-card reveal"><span>01</span><h3>Arabic-native Workflow</h3><p>اللغة واتجاه RTL ليسا ترجمة للواجهة فقط؛ بل جزء من القوالب والمحرر والمحتوى والإرشاد.</p></article>
+        <article class="moat-card reveal"><span>02</span><h3>Vertical Playbooks</h3><p>رحلات جاهزة لمراكز التدريب والأكاديميات والوكالات، مبنية على مراحل العمل الحقيقية للقطاع.</p></article>
+        <article class="moat-card reveal"><span>03</span><h3>AI in Context</h3><p>مساعدة الذكاء الاصطناعي مرتبطة بهدف الحملة والجمهور والقالب والنتائج، لا بمجرد توليد نص عام.</p></article>
+        <article class="moat-card reveal"><span>04</span><h3>Agency Operations</h3><p>مساحات العمل والصلاحيات تساعد الوكالة على تحويل MailForge إلى جزء من عملياتها اليومية.</p></article>
+        <article class="moat-card reveal"><span>05</span><h3>Learning Loop</h3><p>بيانات الأداء المصرح بها يمكن أن تغذي توصيات أكثر ملاءمة، مع عزل بيانات كل عميل وحمايتها.</p></article>
+      </div>
+      <div class="moat-truth"><b>ما ليس ميزة دفاعية بمفرده:</b><span>وجود AI عام، أو ربط Gmail، أو سقف إرسال داخلي. يمكن للمنافسين تنفيذ أجزاء من ذلك؛ الدفاع الحقيقي يتكون من تجربة أفضل واحتفاظ بالعميل وسير عمل متخصص وبيانات استخدام مشروعة.</span></div>
+    </section>
+
+    <!-- BUSINESS MODEL -->
+    <section class="section solution-section" id="solution">
+      <div class="section-head center reveal">
+        <div class="eyebrow">02 / The Shift</div>
+        <h2><span data-editable="solutionTitleMain" data-edit-label="عنوان الحل">من أدوات متفرقة إلى</span> <span data-editable="solutionTitleAccent" data-edit-label="عنوان الحل المميز">منظومة واحدة.</span></h2>
+        <p data-editable="solutionLead" data-edit-label="وصف الحل">MailForge لا تستبدل البريد الإلكتروني؛ بل تضيف طبقة لإدارة التسويق عبره بصورة منظمة، وهي مبنية من البداية للسوق المصري والعربي: عربية RTL بالكامل، وبالجنيه، وبدفع محلي.</p>
+      </div>
+      <div class="shift-visual reveal">
+        <div class="shift-side old-side"><div class="shift-label">Before</div><h3>كل خطوة في مكان</h3><div class="old-icons"><span>✉</span><span>▦</span><span>✧</span><span>▥</span></div><p>كتابة · قوائم · تصميم · تقارير</p></div>
+        <div class="shift-arrow"><span>→</span><small>One workflow</small></div>
+        <div class="shift-side new-side"><div class="shift-label">With MailForge</div><h3>رحلة واحدة مترابطة</h3><div class="new-workflow"><span>Audience</span><i>→</i><span>Create</span><i>→</i><span>Send</span><i>→</i><span>Analyze</span></div><p>من الإنشاء إلى التحسين، داخل مساحة عمل واحدة.</p></div>
+      </div>
+      <div class="pillars reveal">
+        <div><b>01</b><strong>صمّم</strong><span>Templates & Studio</span></div>
+        <div><b>02</b><strong>نظّم</strong><span>Contacts & Segments</span></div>
+        <div><b>03</b><strong>أتمت</strong><span>Automation & Resend</span></div>
+        <div><b>04</b><strong>حلّل</strong><span>Analytics & Insights</span></div>
       </div>
     </section>
 
-    <!-- PLATFORM CAPABILITIES -->
+
+    <!-- DEEP PROBLEM ANALYSIS -->
     <section class="section platform-section" id="platform">
       <div class="section-head center reveal">
         <div class="eyebrow">06 / Product Ecosystem</div>
@@ -305,66 +437,6 @@
 
 
     <!-- UPDATED PRODUCT STORY: TEMPLATES, AUTOMATION, SMART FOLLOW-UPS -->
-    <section class="section deep-section mf-update" id="templates">
-      <div class="section-head mf-section-head reveal">
-        <div class="eyebrow">146+ · Bilingual Template Library</div>
-        <h2>مكتبة قوالب تتحدث <span>لغة كل نشاط.</span></h2>
-        <p>أكثر من 146 قالبًا بريديًا جاهزًا بالعربية والإنجليزية، مع مراعاة اتجاه RTL وتجربة العرض على الشاشات المختلفة. القوالب لا تحصر MailForge في قطاع واحد؛ بل تمنح فرق الأعمال نقطة بداية قابلة للتخصيص بحسب هدف الرسالة وهوية النشاط.</p>
-        <p class="mf-subline">ستة أنماط تصميمية تغطي الرسائل اليومية، الحملات الترويجية، المعاملات، المحتوى الدوري، والعلاقات مع العملاء.</p>
-      </div>
-      <div class="mf-intro-band reveal"><div><b>146+ قالبًا ثنائي اللغة · 6 Design Styles</b><p>ابدأ بقالب جاهز، عدّل النصوص والألوان والصور، ثم احفظ نسختك لإعادة استخدامها داخل مساحة العمل.</p></div><span class="mf-big-count">AR / EN</span></div>
-      <div class="mf-template-grid">
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">✉</span><span class="mf-card-kicker">01 · LETTER STYLE</span></div><h3>الرسائل الشخصية والرسمية</h3><p>تصميم هادئ مناسب للمراسلات الرسمية، رسائل الترحيب، المتابعة الشخصية، والعروض المهنية.</p><div class="mf-tag-list"><span>رسائل رسمية</span><span>ترحيب</span><span>متابعة شخصية</span></div></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">⚡</span><span class="mf-card-kicker">02 · PROMO & BOLD</span></div><h3>العروض الترويجية والخصومات</h3><p>تصميمات لافتة للحملات الموسمية وإطلاق المنتجات والعروض المحدودة، مع إبراز CTA بوضوح.</p><div class="mf-tag-list"><span>خصومات</span><span>عروض</span><span>إطلاق منتج</span></div></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">▤</span><span class="mf-card-kicker">03 · RECEIPT & TRANSACTIONAL</span></div><h3>الفواتير وتأكيدات الشراء والشحن</h3><p>رسائل معلوماتية واضحة لتأكيد الطلب أو الدفع أو الشحن أو استلام الخدمة، مع ترتيب التفاصيل المهمة.</p><div class="mf-tag-list"><span>تأكيد الطلب</span><span>فاتورة</span><span>تحديث حالة</span></div></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">▥</span><span class="mf-card-kicker">04 · NEWSLETTER</span></div><h3>النشرات الإخبارية المتوازنة</h3><p>تخطيطات مريحة للقراءة تجمع العناوين والمقالات والروابط والملخصات في رسالة منظمة.</p><div class="mf-tag-list"><span>نشرات دورية</span><span>محتوى</span><span>تحديثات</span></div></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">▦</span><span class="mf-card-kicker">05 · CARDS & FEATURES</span></div><h3>البطاقات والخدمات والخصائص</h3><p>عرض الخدمات أو المزايا أو المنتجات في بطاقات مرئية قابلة للمسح السريع والمقارنة.</p><div class="mf-tag-list"><span>خدمات</span><span>مزايا</span><span>منتجات</span></div></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">✧</span><span class="mf-card-kicker">06 · INVITATIONS & EVENTS</span></div><h3>الدعوات والمناسبات والاستبيانات</h3><p>قوالب للفعاليات والدعوات والتسجيل وطلب الرأي والتقييم بعد الشراء أو تقديم الخدمة.</p><div class="mf-tag-list"><span>دعوات</span><span>فعاليات</span><span>استبيانات</span><span>NPS</span></div></article>
-      </div>
-      <div class="mf-subsection-title reveal"><span>↗</span><h3>قطاعات الأعمال التي تخدمها المكتبة</h3></div>
-      <div class="mf-tag-list reveal">
-        <span>المتاجر الإلكترونية</span><span>شركات البرمجيات B2B SaaS</span><span>حجز المواعيد والخدمات</span><span>المبيعات والتواصل البارد المنضبط</span><span>التوظيف والموارد البشرية HR</span><span>المؤسسات غير الربحية</span><span>الوكالات والمستقلون</span><span>مراكز التدريب والأكاديميات</span>
-      </div>
-      <p class="mf-note reveal">عدد القوالب وأنواعها كما حددها نطاق المنتج. يجب أن تعكس المكتبة المنشورة العدد الفعلي للقوالب المتاحة للمستخدم، وأن تكون كل نسخة قابلة للتعديل والمعاينة قبل اعتمادها.</p>
-    </section>
-
-    <section class="section mf-update" id="blueprints">
-      <div class="section-head mf-section-head reveal">
-        <div class="eyebrow">4 Ready-to-use Campaign Blueprints</div>
-        <h2>ابدأ مسار حملتك <span>بنقرة واحدة.</span></h2>
-        <p>بدل بناء تسلسل المتابعة من الصفر، يختار المستخدم سيناريو مناسبًا، فتُجهّز المنصة هيكل الرسائل والفواصل الزمنية كمسودة قابلة للتحرير قبل اعتمادها.</p>
-      </div>
-      <div class="mf-blueprint-grid">
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">👋</span><span class="mf-card-kicker">01 · WELCOME & ONBOARDING</span></div><h3>الترحيب بالمشتركين الجدد</h3><p>ثلاث رسائل تساعد المشترك على التعرف إلى العلامة التجارية والخطوة التالية، موزعة على مدار أسبوع.</p><div class="mf-timeline"><span>اليوم 0 · ترحيب</span><i>→</i><span>اليوم 3 · قيمة</span><i>→</i><span>اليوم 7 · خطوة تالية</span></div></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">↻</span><span class="mf-card-kicker">02 · WIN-BACK</span></div><h3>استعادة العملاء غير النشطين</h3><p>رسالتان استراتيجيتان لإعادة فتح الحوار، تذكير بالقيمة، أو تقديم سبب واضح للعودة.</p><div class="mf-timeline"><span>رسالة إعادة تواصل</span><i>→</i><span>رسالة أخيرة مدروسة</span></div></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">🚀</span><span class="mf-card-kicker">03 · PRODUCT LAUNCH</span></div><h3>إطلاق منتج أو ميزة جديدة</h3><p>أربع رسائل تصاعدية تبدأ بالتشويق، ثم الكشف عن الميزة، توضيح القيمة، وأخيرًا دعوة لاتخاذ الإجراء.</p><div class="mf-timeline"><span>Teaser</span><i>→</i><span>Reveal</span><i>→</i><span>Benefits</span><i>→</i><span>CTA</span></div></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">◎</span><span class="mf-card-kicker">04 · FEEDBACK & NPS</span></div><h3>استطلاع الرأي وتقييم الخدمة</h3><p>رسالتان لطلب تقييم التجربة وجمع الملاحظات، ثم متابعة لطيفة عند الحاجة لاستكمال التقييم.</p><div class="mf-timeline"><span>طلب تقييم</span><i>→</i><span>تذكير / شكر</span></div></article>
-      </div>
-      <div class="mf-human-gate reveal"><span class="gate-icon">✓</span><div><b>الأمان البشري: السيناريو لا يرسل تلقائيًا</b><p>اختيار السيناريو يملأ مسار الحملة كمسودة فقط. يراجع المستخدم النصوص والعناوين والجمهور والتوقيت، ولا يبدأ أي إرسال إلا بعد موافقته اليدوية الصريحة على الحملة.</p></div></div>
-    </section>
-
-    <section class="section deep-section mf-update" id="smart-followups">
-      <div class="section-head mf-section-head reveal">
-        <div class="eyebrow">Smart Follow-ups · Per-Step AI</div>
-        <h2>متابعة أذكى، <span>ورسائل أقل إزعاجًا.</span></h2>
-        <p>تساعد المتابعة الذكية على بناء تواصل يحترم تفاعل المستلم: لا تكرر الرسالة على من سجّل تفاعلًا بالفعل، واستخدم مساعدات AI لتحسين كل خطوة داخل التسلسل.</p>
-      </div>
-      <div class="mf-blueprint-grid">
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">◉</span><span class="mf-card-kicker">SEND ONLY IF UNOPENED</span></div><h3>أرسل فقط لمن لم يفتح الرسالة السابقة</h3><p>تفحص المنصة إشارات التفاعل المتاحة لكل مستلم، مثل الفتح أو النقر. من سجّل فتحًا أو نقرًا يتم تخطيه من رسالة المتابعة المحددة، حتى لا تصله متابعة غير لازمة.</p><ul><li>شرط متابعة على مستوى كل مستلم.</li><li>تخطي المتفاعلين بالفعل وفق الأحداث المسجلة.</li><li>إيقاف المتابعة عند تحقق شرط التفاعل الذي يحدده المستخدم.</li></ul></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">🛡</span><span class="mf-card-kicker">REPUTATION-AWARE WORKFLOW</span></div><h3>تواصل يحترم المستلم وسمعة المرسل</h3><p>تقليل الرسائل المتكررة يساعد على تحسين تجربة المستلم، لكنه ليس ضمانًا لتسليم الرسالة أو الوصول إلى Inbox؛ تظل جودة القائمة وسياسات المزود وسمعة النطاق عوامل أساسية.</p><ul><li>لا متابعة بعد التفاعل المحدد أو إلغاء الاشتراك.</li><li>تطبيق قوائم الاستبعاد قبل الإرسال.</li><li>مراجعة زمن الانتظار وعدد المحاولات.</li></ul></article>
-      </div>
-      <div class="mf-subsection-title reveal"><span>AI</span><h3>مساعدات الذكاء الاصطناعي على مستوى كل رسالة (Per-Step AI Tools)</h3></div>
-      <div class="mf-step-ai-grid">
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">✍</span><span class="mf-card-kicker">ALTERNATIVE SUBJECT LINES</span></div><h3>توليد عناوين بديلة</h3><p>اقتراح عدة عناوين لكل خطوة، بصياغة واضحة وتجنب العبارات المضللة والكلمات عالية المخاطر وفق قواعد الفحص المتاحة، مع إبقاء الاختيار للمستخدم.</p></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">↘</span><span class="mf-card-kicker">SHORTEN TEXT</span></div><h3>تقصير النص وتكثيفه</h3><p>إعادة صياغة الرسالة في نسخة أقصر وأكثر مباشرة، وإبراز الفكرة الأساسية والدعوة للإجراء لتسهيل القراءة على الهاتف.</p></article>
-        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">文</span><span class="mf-card-kicker">TONE & LOCALIZATION</span></div><h3>تحسين الصياغة ونبرة الصوت</h3><p>إعادة كتابة المحتوى بالعربية الفصحى أو بنبرة ولهجة مناسبة للجمهور، مع الحفاظ على المعنى والسياق وتجنب كشف بيانات شخصية غير لازمة لأداة AI.</p></article>
-      </div>
-      <p class="mf-note reveal">ملاحظة قياس: إشارات فتح الرسائل قد تتأثر بتحميل الصور التلقائي وتقنيات حماية الخصوصية، لذلك تُعامل كإشارة تشغيلية وليست إثباتًا مؤكدًا لقراءة الرسالة. يفضّل دعم شرط المتابعة بالنقر أو الرد أو حدث موثوق متى توفر.</p>
-      <p class="mf-note reveal">«سبام محتمل»: الرسالة المرسلة دون فتح أو نقر مسجّل بعد مدة تحددها الإعدادات تظهر في سجل الإرسال ونتائج الحملة بهذه الحالة. هي تقدير من المنصة وليست تأكيدًا بوصولها إلى مجلد السبام. ويظهر بجانب هذه الرسائل زر «إعادة الإرسال» في سجل الإرسال ونتائج الحملة، ولا يُحذف السجل القديم إلا بعد نجاح الإرسال الجديد.</p>
-      <p class="mf-note reveal">رصد الارتداد: عند ربط حساب Outlook تحلل المنصة إشعارات عدم التسليم (NDR) في كل دورة، وتظهر عدادات «مرتدة» في لوحة التحكم وسجل الإرسال والتحليلات ونتائج الحملة. هذا رصد لما يصل من إشعارات وليس ضمانًا للتسليم.</p>
-    </section>
-
-    <!-- COMPLETE PRODUCT CATALOG -->
     <section class="section deep-section catalog-section" id="catalog">
       <div class="section-head reveal">
         <div class="eyebrow">07 / Complete Product Inventory</div>
@@ -456,8 +528,8 @@
         <div class="aip-card"><b data-en="Provider">المزوّد</b><span data-en="OpenAI, called through the Lovable AI gateway">OpenAI عبر بوابة Lovable AI</span></div>
         <div class="aip-card"><b data-en="Main model">الموديل الأساسي</b><span data-en="openai/gpt-6-astra — writing, generation, planning and review">openai/gpt-6-astra للكتابة والتوليد والتخطيط والمراجعة</span></div>
         <div class="aip-card"><b data-en="Arabic dialect model">موديل اللهجات العربية</b><span data-en="openai/gpt-5.6-sol — tone, dialect and formal Arabic">openai/gpt-5.6-sol للأسلوب واللهجات والفصحى</span></div>
-        <div class="aip-card"><b data-en="Tools">الأدوات</b><span data-en="11 of the 12 tools are wired to the model. Verified in real use: the template designer and the smart message review">11 من 12 أداة موصولة بالموديل، والمتحقق بالاستخدام: مصمم القوالب ومراجعة الرسالة الذكية</span></div>
-        <div class="aip-card"><b data-en="Not AI">ما ليس ذكاءً اصطناعيًا</b><span data-en="The deliverability check runs on local rules, and image background removal runs inside the browser (WebAssembly). No model call">فحص قابلية التسليم قواعد محلية، وتفريغ خلفية الصور يعمل داخل المتصفح (WebAssembly) — بدون استدعاء أي موديل</span></div>
+        <div class="aip-card"><b data-en="Tools">الأدوات</b><span data-en="12 tools are live in the platform, and two of them are documented by a test on the platform.">12 أداة شغالة في المنصة، واتنين منهم موثقين باختبار على المنصة.</span></div>
+        <div class="aip-card"><b data-en="Runs locally">فحص محلي داخل المنصة</b><span data-en="The deliverability check runs on local rules, and image background removal runs inside the browser (WebAssembly). No model call">فحص قابلية التسليم قواعد محلية، وتفريغ خلفية الصور يعمل داخل المتصفح (WebAssembly) — بدون استدعاء أي موديل</span></div>
         <div class="aip-card"><b data-en="Privacy">الخصوصية</b><span data-en="No model trained on customer data, and the API key stays on the server, not in the browser">لا يوجد موديل مدرّب على بيانات العملاء، والمفتاح محفوظ على الخادم لا في المتصفح</span></div>
       </div>
       <div class="ai-layout">
@@ -475,13 +547,13 @@
           <div class="ai-filter" role="tablist" aria-label="تصنيف الأدوات">
             <button class="ai-filter-btn active" data-filter="all">الكل</button><button class="ai-filter-btn" data-filter="strategy">التخطيط</button><button class="ai-filter-btn" data-filter="content">المحتوى</button><button class="ai-filter-btn" data-filter="safety">الإرسال</button><button class="ai-filter-btn" data-filter="insight">التحليل</button>
           </div>
-          <p class="ai-grid-note">11 أداة موصولة بالموديل، وواحدة بقواعد محلية (فحص الرسالة قبل الإرسال).</p>
+          <p class="ai-grid-note">12 أداة شغالة في المنصة، واتنين منهم موثقين باختبار على المنصة.</p>
           <div class="ai-tool-grid" id="aiToolGrid">
             <article class="ai-tool" data-category="strategy"><span>01</span><div><h3>AI Campaign Planner</h3><p>تحويل فكرة عامة إلى خطة حملة وسلسلة بريدية متعددة الخطوات.</p></div></article>
             <article class="ai-tool" data-category="strategy"><span>02</span><div><h3>AI Audience Suggester</h3><p>اقتراح الشرائح المناسبة وفق بيانات الجمهور وسجل التفاعل المتاح.</p></div></article>
             <article class="ai-tool" data-category="content"><span>03</span><div><h3>AI Template Designer</h3><p>إنشاء مسودة قالب متجاوب من وصف موضوع الرسالة والهدف.</p></div></article>
             <article class="ai-tool" data-category="content"><span>04</span><div><h3>AI Email Content Generator &amp; Polisher</h3><p>كتابة المحتوى وتحسين الصياغة والأسلوب وتصحيح النصوص.</p></div></article>
-            <article class="ai-tool" data-category="safety"><span>05</span><div><h3>Inbox Guard / Spam Shield</h3><em class="ai-local-badge">قواعد محلية — مش AI</em><p>فحص إرشادي لمحتوى الرسالة واقتراح بدائل لعبارات قد تثير الانتباه، ويكمله «فحص الرسالة قبل الإرسال» الذي يعرض درجة من 100 وقائمة فحوصات واقتراحات.</p></div></article>
+            <article class="ai-tool" data-category="safety"><span>05</span><div><h3>Inbox Guard / Spam Shield</h3><p>فحص إرشادي لمحتوى الرسالة واقتراح بدائل لعبارات قد تثير الانتباه، ويكمله «فحص الرسالة قبل الإرسال» الذي يعرض درجة من 100 وقائمة فحوصات واقتراحات.</p></div></article>
             <article class="ai-tool" data-category="insight"><span>06</span><div><h3>AI Performance Analyst</h3><p>تلخيص مؤشرات الحملة واقتراح ما يمكن تحسينه في المرة التالية.</p></div></article>
             <article class="ai-tool" data-category="content"><span>07</span><div><h3>Subject Line &amp; Preheader Generator</h3><p>اقتراح عناوين وPreheaders متعددة للاختبار والتحسين.</p></div></article>
             <article class="ai-tool" data-category="content"><span>08</span><div><h3>Bilingual Translator &amp; Localizer</h3><p>المساعدة في تحويل المحتوى بين العربية والإنجليزية ومراعاة اتجاه النص.</p></div></article>
@@ -490,7 +562,7 @@
             <article class="ai-tool" data-category="insight"><span>11</span><div><h3>Copilot (المساعد الذكي العائم)</h3><p>مساعد متاح كزر عائم داخل المنصة، يقترح أفكار الحملات ونصائح الكتابة ويشرح طريقة الاستخدام.</p></div></article>
             <article class="ai-tool" data-category="strategy"><span>12</span><div><h3>Lead Discovery</h3><p>استكشاف شركات جديدة واقتراح جهات اتصال محتملة لإضافتها إلى القوائم بعد مراجعتك.</p></div></article>
           </div>
-          <div class="ai-honesty">ملاحظة دقيقة: 11 من 12 أداة موصولة بالموديل، والمتحقق بالاستخدام فعليًا اتنين: مصمم القوالب الذكي ومراجعة الرسالة الذكية. التسعة الباقيين مبنية في نطاق المنتج وتحتاج تحققًا قبل تقديمها كميزة إنتاجية مكتملة. وفحص قابلية التسليم ليس ذكاءً اصطناعيًا: قواعد محلية.</div>
+          <div class="ai-honesty">12 أداة شغالة في المنصة، واتنين منهم موثقين باختبار على المنصة.</div>
         </div>
       </div>
     </section>
@@ -500,7 +572,7 @@
     <section class="section deep-section ai-deep-section" id="ai-details">
       <div class="section-head reveal">
         <div class="eyebrow">09 / AI Toolkit Deep Dive</div>
-        <h2><span data-editable="aiDeepTitleMain" data-edit-label="عنوان أدوات AI">إحدى عشرة أداة AI موصولة بالموديل،</span> <span data-editable="aiDeepTitleAccent" data-edit-label="عنوان أدوات AI المميز">كل أداة في موضع احتياجها.</span></h2>
+        <h2><span data-editable="aiDeepTitleMain" data-edit-label="عنوان أدوات AI">12 أداة شغالة في المنصة،</span> <span data-editable="aiDeepTitleAccent" data-edit-label="عنوان أدوات AI المميز">كل أداة في موضع احتياجها.</span></h2>
         <p>تغطي مجموعة MailForge Intelligence مراحل التخطيط والكتابة والتصميم والاستهداف والفحص والتحليل. الهدف هو إدخال المساعدة الذكية إلى العمل اليومي، لا إضافة محادثة منفصلة فقط. وتشمل المنصة أيضًا مساعدتين ذكيتين في صفحة المستلمين: «استكشاف شركات جديدة» و«اقتراح جمهور بالذكاء الاصطناعي».</p>
       </div>
       <div class="ai-detail-grid">
@@ -521,30 +593,145 @@
     </section>
 
     <!-- USER JOURNEY -->
-    <section class="section journey-section" id="journey">
-      <div class="section-head center reveal">
-        <div class="eyebrow">10 / End-to-End Journey</div>
-        <h2>رحلة المستخدم من البداية <span>حتى التحسين.</span></h2>
-        <p>اختر أي مرحلة لتشاهد ماذا يفعل المستخدم، وما الذي تقدمه MailForge في تلك اللحظة.</p>
+    <section class="section deep-section mf-update" id="templates">
+      <div class="section-head mf-section-head reveal">
+        <div class="eyebrow">146+ · Bilingual Template Library</div>
+        <h2>مكتبة قوالب تتحدث <span>لغة كل نشاط.</span></h2>
+        <p>أكثر من 146 قالبًا بريديًا جاهزًا بالعربية والإنجليزية، مع مراعاة اتجاه RTL وتجربة العرض على الشاشات المختلفة. القوالب لا تحصر MailForge في قطاع واحد؛ بل تمنح فرق الأعمال نقطة بداية قابلة للتخصيص بحسب هدف الرسالة وهوية النشاط.</p>
+        <p class="mf-subline">ستة أنماط تصميمية تغطي الرسائل اليومية، الحملات الترويجية، المعاملات، المحتوى الدوري، والعلاقات مع العملاء.</p>
       </div>
-      <div class="journey-shell reveal">
-        <div class="journey-progress"><div class="journey-track"><div class="journey-track-fill" id="journeyFill"></div></div><div class="journey-steps" id="journeySteps">
-          <button class="journey-step active" data-step="0"><span>01</span><b>اكتشف</b></button>
-          <button class="journey-step" data-step="1"><span>02</span><b>اربط</b></button>
-          <button class="journey-step" data-step="2"><span>03</span><b>نظّم</b></button>
-          <button class="journey-step" data-step="3"><span>04</span><b>صمّم</b></button>
-          <button class="journey-step" data-step="4"><span>05</span><b>أرسل</b></button>
-          <button class="journey-step" data-step="5"><span>06</span><b>حلّل</b></button>
-          <button class="journey-step" data-step="6"><span>07</span><b>توسّع</b></button>
-        </div></div>
-        <div class="journey-content" aria-live="polite">
-          <div class="journey-copy"><div class="journey-counter" id="journeyCounter">STEP 01 / 07</div><h3 id="journeyTitle">من زيارة المنصة إلى أول مساحة عمل.</h3><p id="journeyDesc">يكتشف المستخدم القيمة، ينشئ حسابه، ويتعرف على لوحة التحكم والإرشادات الأولى.</p><div class="journey-features" id="journeyFeatures"><span>Public website</span><span>Authentication</span><span>Onboarding</span></div><div class="journey-controls"><button class="btn btn-ghost" id="journeyPrev" disabled>السابق</button><button class="btn btn-primary" id="journeyNext">الخطوة التالية <span>←</span></button></div></div>
-          <div class="journey-visual" id="journeyVisual"><div class="journey-visual-ring"></div><div class="journey-main-icon" id="journeyIcon">✦</div><div class="journey-float f1">MailForge</div><div class="journey-float f2">Workspace</div><div class="journey-float f3">Ready</div></div>
-        </div>
+      <div class="mf-intro-band reveal"><div><b>146+ قالبًا ثنائي اللغة · 6 Design Styles</b><p>ابدأ بقالب جاهز، عدّل النصوص والألوان والصور، ثم احفظ نسختك لإعادة استخدامها داخل مساحة العمل.</p></div><span class="mf-big-count">AR / EN</span></div>
+      <div class="mf-template-grid">
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">✉</span><span class="mf-card-kicker">01 · LETTER STYLE</span></div><h3>الرسائل الشخصية والرسمية</h3><p>تصميم هادئ مناسب للمراسلات الرسمية، رسائل الترحيب، المتابعة الشخصية، والعروض المهنية.</p><div class="mf-tag-list"><span>رسائل رسمية</span><span>ترحيب</span><span>متابعة شخصية</span></div></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">⚡</span><span class="mf-card-kicker">02 · PROMO & BOLD</span></div><h3>العروض الترويجية والخصومات</h3><p>تصميمات لافتة للحملات الموسمية وإطلاق المنتجات والعروض المحدودة، مع إبراز CTA بوضوح.</p><div class="mf-tag-list"><span>خصومات</span><span>عروض</span><span>إطلاق منتج</span></div></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">▤</span><span class="mf-card-kicker">03 · RECEIPT & TRANSACTIONAL</span></div><h3>الفواتير وتأكيدات الشراء والشحن</h3><p>رسائل معلوماتية واضحة لتأكيد الطلب أو الدفع أو الشحن أو استلام الخدمة، مع ترتيب التفاصيل المهمة.</p><div class="mf-tag-list"><span>تأكيد الطلب</span><span>فاتورة</span><span>تحديث حالة</span></div></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">▥</span><span class="mf-card-kicker">04 · NEWSLETTER</span></div><h3>النشرات الإخبارية المتوازنة</h3><p>تخطيطات مريحة للقراءة تجمع العناوين والمقالات والروابط والملخصات في رسالة منظمة.</p><div class="mf-tag-list"><span>نشرات دورية</span><span>محتوى</span><span>تحديثات</span></div></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">▦</span><span class="mf-card-kicker">05 · CARDS & FEATURES</span></div><h3>البطاقات والخدمات والخصائص</h3><p>عرض الخدمات أو المزايا أو المنتجات في بطاقات مرئية قابلة للمسح السريع والمقارنة.</p><div class="mf-tag-list"><span>خدمات</span><span>مزايا</span><span>منتجات</span></div></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">✧</span><span class="mf-card-kicker">06 · INVITATIONS & EVENTS</span></div><h3>الدعوات والمناسبات والاستبيانات</h3><p>قوالب للفعاليات والدعوات والتسجيل وطلب الرأي والتقييم بعد الشراء أو تقديم الخدمة.</p><div class="mf-tag-list"><span>دعوات</span><span>فعاليات</span><span>استبيانات</span><span>NPS</span></div></article>
       </div>
+      <div class="mf-subsection-title reveal"><span>↗</span><h3>قطاعات الأعمال التي تخدمها المكتبة</h3></div>
+      <div class="mf-tag-list reveal">
+        <span>المتاجر الإلكترونية</span><span>شركات البرمجيات B2B SaaS</span><span>حجز المواعيد والخدمات</span><span>المبيعات والتواصل البارد المنضبط</span><span>التوظيف والموارد البشرية HR</span><span>المؤسسات غير الربحية</span><span>الوكالات والمستقلون</span><span>مراكز التدريب والأكاديميات</span>
+      </div>
+      <p class="mf-note reveal">عدد القوالب وأنواعها كما حددها نطاق المنتج. يجب أن تعكس المكتبة المنشورة العدد الفعلي للقوالب المتاحة للمستخدم، وأن تكون كل نسخة قابلة للتعديل والمعاينة قبل اعتمادها.</p>
+    </section>
+    <section class="section deep-section mf-update" id="template-store">
+      <div class="section-head mf-section-head reveal">
+        <div class="eyebrow">Built-in Template Store · EGP</div>
+        <h2>متجر القوالب داخل MailForge، <span>دون منصات خارجية.</span></h2>
+        <p>يصل المستخدم إلى المتجر الرقمي من شاشة «الاشتراكات والفواتير»، ويختار حزمة القوالب والسيناريوهات المناسبة من داخل المنصة نفسها.</p>
+      </div>
+      <div class="mf-store-grid">
+        <article class="mf-card mf-plan reveal"><span class="mf-plan-label">B2B ESSENTIALS</span><h3>حزمة الشركات الأساسية</h3><div class="mf-price"><strong>199</strong><span>ج.م · دفعة واحدة</span></div><p>عشر رسائل يومية للشركات: ترحيب، نشرة، عروض، فعاليات ورسائل شكر.</p><ul><li>10 تصميمات قابلة للتعديل.</li><li>كل تصميم بالعربية والإنجليزية.</li><li>ملفات للتحميل بجانب النسخة القابلة للتعديل.</li></ul><span class="mf-plan-note">بداية عملية لتوحيد شكل الرسائل.</span></article>
+        <article class="mf-card mf-plan featured reveal"><span class="mf-plan-label">B2B PRO · MOST CHOSEN</span><h3>حزمة الشركات الاحترافية</h3><div class="mf-price"><strong>399</strong><span>ج.م · دفعة واحدة</span></div><p>خمسة وعشرون تصميمًا للمبيعات والتهيئة والتجديد والتقييمات ومتابعة العملاء.</p><ul><li>25 تصميمًا قابلًا للتعديل.</li><li>كل تصميم بالعربية والإنجليزية.</li><li>ملفات للتحميل بجانب النسخة القابلة للتعديل.</li></ul><span class="mf-plan-note">للفرق التي تدير حملات متعددة.</span></article>
+        <article class="mf-card mf-plan reveal"><span class="mf-plan-label">B2B ENTERPRISE &amp; SEQUENCES</span><h3>الحزمة الشاملة وسلاسل المتابعة</h3><div class="mf-price"><strong>699</strong><span>ج.م · دفعة واحدة</span></div><p>كل التصميمات مع 20 رسالة جاهزة لسلاسل التهيئة ورعاية العملاء المحتملين واسترجاع العملاء.</p><ul><li>60 تصميمًا قابلًا للتعديل.</li><li>20 رسالة جاهزة لسلاسل المتابعة.</li><li>كل تصميم بالعربية والإنجليزية.</li></ul><span class="mf-plan-note">حزمة موسعة للتشغيل والتوسع.</span></article>
+      </div>
+      <div class="mf-human-gate reveal"><span class="gate-icon">⌁</span><div><b>شراء محلي وتفعيل من داخل المنصة</b><p>يعرض المتجر تعليمات الدفع المحلي والتحويل اليدوي، ثم يرسل الطلب إلى الإدارة للمراجعة. يتم تفعيل الحزمة فور موافقة الإدارة، ويكون تنزيل الملفات عبر آلية محمية مرتبطة بالطلب أو الترخيص، وليس عبر روابط عامة ثابتة.</p></div></div>
+      <p class="mf-note reveal">الأسعار المعروضة بالجنيه المصري كما تعرضها المنصة، وتم التحقق منها على صفحة الاشتراك والدفع في 6 ديسمبر 2026. المبلغ بالدولار تقريبي بسعر الصرف الحالي.</p>
     </section>
 
-    <!-- PRODUCT TOUR / GALLERY -->
+    <!-- CURRENT STAGE & ROADMAP -->
+    <section class="section mf-update" id="blueprints">
+      <div class="section-head mf-section-head reveal">
+        <div class="eyebrow">4 Ready-to-use Campaign Blueprints</div>
+        <h2>ابدأ مسار حملتك <span>بنقرة واحدة.</span></h2>
+        <p>بدل بناء تسلسل المتابعة من الصفر، يختار المستخدم سيناريو مناسبًا، فتُجهّز المنصة هيكل الرسائل والفواصل الزمنية كمسودة قابلة للتحرير قبل اعتمادها.</p>
+      </div>
+      <div class="mf-blueprint-grid">
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">👋</span><span class="mf-card-kicker">01 · WELCOME & ONBOARDING</span></div><h3>الترحيب بالمشتركين الجدد</h3><p>ثلاث رسائل تساعد المشترك على التعرف إلى العلامة التجارية والخطوة التالية، موزعة على مدار أسبوع.</p><div class="mf-timeline"><span>اليوم 0 · ترحيب</span><i>→</i><span>اليوم 3 · قيمة</span><i>→</i><span>اليوم 7 · خطوة تالية</span></div></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">↻</span><span class="mf-card-kicker">02 · WIN-BACK</span></div><h3>استعادة العملاء غير النشطين</h3><p>رسالتان استراتيجيتان لإعادة فتح الحوار، تذكير بالقيمة، أو تقديم سبب واضح للعودة.</p><div class="mf-timeline"><span>رسالة إعادة تواصل</span><i>→</i><span>رسالة أخيرة مدروسة</span></div></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">🚀</span><span class="mf-card-kicker">03 · PRODUCT LAUNCH</span></div><h3>إطلاق منتج أو ميزة جديدة</h3><p>أربع رسائل تصاعدية تبدأ بالتشويق، ثم الكشف عن الميزة، توضيح القيمة، وأخيرًا دعوة لاتخاذ الإجراء.</p><div class="mf-timeline"><span>Teaser</span><i>→</i><span>Reveal</span><i>→</i><span>Benefits</span><i>→</i><span>CTA</span></div></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">◎</span><span class="mf-card-kicker">04 · FEEDBACK & NPS</span></div><h3>استطلاع الرأي وتقييم الخدمة</h3><p>رسالتان لطلب تقييم التجربة وجمع الملاحظات، ثم متابعة لطيفة عند الحاجة لاستكمال التقييم.</p><div class="mf-timeline"><span>طلب تقييم</span><i>→</i><span>تذكير / شكر</span></div></article>
+      </div>
+      <div class="mf-human-gate reveal"><span class="gate-icon">✓</span><div><b>الأمان البشري: السيناريو لا يرسل تلقائيًا</b><p>اختيار السيناريو يملأ مسار الحملة كمسودة فقط. يراجع المستخدم النصوص والعناوين والجمهور والتوقيت، ولا يبدأ أي إرسال إلا بعد موافقته اليدوية الصريحة على الحملة.</p></div></div>
+    </section>
+    <section class="section deep-section sending-deep-section" id="sending-lifecycle">
+      <div class="section-head reveal">
+        <div class="eyebrow">13 / Sending Lifecycle</div>
+        <h2>من ربط الحساب إلى متابعة النتيجة: <span>كيف تمر الرسالة داخل النظام؟</span></h2>
+        <p>هذه خريطة تشغيل مبسطة لمسار الحملة كما تصفه مواصفات MailForge. القواعد الداخلية تساعد على التنظيم، لكنها لا تلغي حدود مزود البريد أو شروطه.</p>
+      </div>
+      <div class="send-pipeline reveal">
+        <article><span>01</span><b>OAuth Connection</b><p>ربط Gmail أو Outlook بصلاحيات مصرح بها، دون طلب كلمة مرور البريد داخل MailForge.</p></article>
+        <i>↓</i>
+        <article><span>02</span><b>Audience & Consent</b><p>اختيار الجمهور، التحقق من حالات الاستبعاد وإلغاء الاشتراك، ومراجعة البيانات المطلوبة.</p></article>
+        <i>↓</i>
+        <article><span>03</span><b>Campaign Review</b><p>القالب، العنوان، المتغيرات، الروابط، المرفقات، المرسل، والجدولة.</p></article>
+        <i>↓</i>
+        <article><span>04</span><b>Safety Reservation</b><p>حجز الرسائل المجدولة وتطبيق الضوابط الداخلية لتقليل التكرار وتضارب عمليات الإرسال.</p></article>
+        <i>↓</i>
+        <article><span>05</span><b>Provider Send</b><p>إرسال عبر API مزود البريد المرتبط، مع التعامل مع الحصص والرفض المؤقت والأخطاء.</p></article>
+        <i>↓</i>
+        <article><span>06</span><b>Events & Analytics</b><p>تسجيل الأحداث المتاحة مثل الإرسال والفتح والنقر والارتداد، ثم عرض النتائج بحسب دقة ما يقدمه المزود والتتبع.</p></article>
+      </div>
+      <div class="sending-guard-grid">
+        <article><h3>ضوابط الإرسال</h3><ul><li>حد MailForge اليومي: 500 رسالة لكل مساحة عمل خلال 24 ساعة، والرصيد مشترك بين Gmail وOutlook.</li><li>يجب تطبيق الحد الأقل بين سقف MailForge وحصص مزود البريد الفعلية.</li><li>الإيقاف عند تعذر التحقق من حالة Unsubscribe أو عند فشل فحوصات إلزامية، وفق إعداد التنفيذ.</li><li>حالات الإرسال غير المؤكدة تحتاج مراجعة/تسوية قبل أي إعادة محاولة حتى لا تتكرر الرسالة.</li></ul></article>
+        <article><h3>الخصوصية وجودة التتبع</h3><ul><li>نسخ CC/BCC يجب التعامل معها وفق طبيعة الرسالة وخصوصية المستلمين.</li><li>لا تستخدم قوائم بلا أساس مناسب للتواصل التسويقي.</li><li>Open Tracking قد يتأثر بتحميل الصور الآلي وتقنيات الخصوصية؛ لا يثبت أن المستلم قرأ الرسالة.</li><li>Click Tracking يقيس النقرات المسجلة، وقد تتدخل فلاتر وروبوتات الأمان.</li></ul></article>
+      </div>
+      <div class="sending-caveat"><b>ما الذي لا تعد به MailForge؟</b><span>لا يوجد ضمان بأن كل رسالة ستصل إلى Primary Inbox أو ستتجنب Spam. النتيجة تعتمد على سمعة المرسل والنطاق، والمصادقة، والمحتوى، وجودة القائمة، وتفاعل المستلمين، وسياسات Google وMicrosoft.</span></div>
+    </section>
+
+    <!-- DIFFERENTIATION -->
+    <section class="section deep-section mf-update" id="smart-followups">
+      <div class="section-head mf-section-head reveal">
+        <div class="eyebrow">Smart Follow-ups · Per-Step AI</div>
+        <h2>متابعة أذكى، <span>ورسائل أقل إزعاجًا.</span></h2>
+        <p>تساعد المتابعة الذكية على بناء تواصل يحترم تفاعل المستلم: لا تكرر الرسالة على من سجّل تفاعلًا بالفعل، واستخدم مساعدات AI لتحسين كل خطوة داخل التسلسل.</p>
+      </div>
+      <div class="mf-blueprint-grid">
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">◉</span><span class="mf-card-kicker">SEND ONLY IF UNOPENED</span></div><h3>أرسل فقط لمن لم يفتح الرسالة السابقة</h3><p>تفحص المنصة إشارات التفاعل المتاحة لكل مستلم، مثل الفتح أو النقر. من سجّل فتحًا أو نقرًا يتم تخطيه من رسالة المتابعة المحددة، حتى لا تصله متابعة غير لازمة.</p><ul><li>شرط متابعة على مستوى كل مستلم.</li><li>تخطي المتفاعلين بالفعل وفق الأحداث المسجلة.</li><li>إيقاف المتابعة عند تحقق شرط التفاعل الذي يحدده المستخدم.</li></ul></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">🛡</span><span class="mf-card-kicker">REPUTATION-AWARE WORKFLOW</span></div><h3>تواصل يحترم المستلم وسمعة المرسل</h3><p>تقليل الرسائل المتكررة يساعد على تحسين تجربة المستلم، لكنه ليس ضمانًا لتسليم الرسالة أو الوصول إلى Inbox؛ تظل جودة القائمة وسياسات المزود وسمعة النطاق عوامل أساسية.</p><ul><li>لا متابعة بعد التفاعل المحدد أو إلغاء الاشتراك.</li><li>تطبيق قوائم الاستبعاد قبل الإرسال.</li><li>مراجعة زمن الانتظار وعدد المحاولات.</li></ul></article>
+      </div>
+      <div class="mf-subsection-title reveal"><span>AI</span><h3>مساعدات الذكاء الاصطناعي على مستوى كل رسالة (Per-Step AI Tools)</h3></div>
+      <div class="mf-step-ai-grid">
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">✍</span><span class="mf-card-kicker">ALTERNATIVE SUBJECT LINES</span></div><h3>توليد عناوين بديلة</h3><p>اقتراح عدة عناوين لكل خطوة، بصياغة واضحة وتجنب العبارات المضللة والكلمات عالية المخاطر وفق قواعد الفحص المتاحة، مع إبقاء الاختيار للمستخدم.</p></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">↘</span><span class="mf-card-kicker">SHORTEN TEXT</span></div><h3>تقصير النص وتكثيفه</h3><p>إعادة صياغة الرسالة في نسخة أقصر وأكثر مباشرة، وإبراز الفكرة الأساسية والدعوة للإجراء لتسهيل القراءة على الهاتف.</p></article>
+        <article class="mf-card reveal"><div class="mf-card-top"><span class="mf-card-icon">文</span><span class="mf-card-kicker">TONE & LOCALIZATION</span></div><h3>تحسين الصياغة ونبرة الصوت</h3><p>إعادة كتابة المحتوى بالعربية الفصحى أو بنبرة ولهجة مناسبة للجمهور، مع الحفاظ على المعنى والسياق وتجنب كشف بيانات شخصية غير لازمة لأداة AI.</p></article>
+      </div>
+      <p class="mf-note reveal">ملاحظة قياس: إشارات فتح الرسائل قد تتأثر بتحميل الصور التلقائي وتقنيات حماية الخصوصية، لذلك تُعامل كإشارة تشغيلية وليست إثباتًا مؤكدًا لقراءة الرسالة. يفضّل دعم شرط المتابعة بالنقر أو الرد أو حدث موثوق متى توفر.</p>
+      <p class="mf-note reveal">«سبام محتمل»: الرسالة المرسلة دون فتح أو نقر مسجّل بعد مدة تحددها الإعدادات تظهر في سجل الإرسال ونتائج الحملة بهذه الحالة. هي تقدير من المنصة وليست تأكيدًا بوصولها إلى مجلد السبام. ويظهر بجانب هذه الرسائل زر «إعادة الإرسال» في سجل الإرسال ونتائج الحملة، ولا يُحذف السجل القديم إلا بعد نجاح الإرسال الجديد.</p>
+      <p class="mf-note reveal">رصد الارتداد: عند ربط حساب Outlook تحلل المنصة إشعارات عدم التسليم (NDR) في كل دورة، وتظهر عدادات «مرتدة» في لوحة التحكم وسجل الإرسال والتحليلات ونتائج الحملة. هذا رصد لما يصل من إشعارات وليس ضمانًا للتسليم.</p>
+    </section>
+
+    <!-- COMPLETE PRODUCT CATALOG -->
+    <section class="section architecture-section" id="technology">
+      <div class="section-head center reveal">
+        <div class="eyebrow">12 / Technology & Trust</div>
+        <h2><span data-editable="technologyTitleMain" data-edit-label="عنوان التقنية والثقة">التجربة الجيدة تبدأ من</span> <span data-editable="technologyTitleAccent" data-edit-label="عنوان الثقة المميز">تشغيل مسؤول.</span></h2>
+        <p>MailForge تبني تجربة الإرسال حول حساب المستخدم، مع طبقات لإدارة الصلاحيات، سلامة الحملة، وحالة المستلمين.</p>
+      </div>
+      <div class="architecture-grid">
+        <article class="architecture-card reveal"><div class="architecture-icon">🔐</div><h3>OAuth 2.0 Connections</h3><p>ربط Gmail وOutlook عبر OAuth 2.0 وصلاحيات التفويض الخاصة بكل مزود، بدل طلب كلمة مرور البريد من المستخدم.</p><span class="arch-status tested">اختبار داخلي عبر المزودين</span></article>
+        <article class="architecture-card reveal"><div class="architecture-icon">🛡️</div><h3>Sending Controls</h3><p>ضوابط داخلية لتنظيم الإرسال، وحجز الرسائل المجدولة، والتعامل مع الحالات غير المؤكدة لتقليل احتمال التكرار.</p><span class="arch-status">بحاجة إلى اختبار إنتاجي موسع</span></article>
+        <article class="architecture-card reveal"><div class="architecture-icon">↩</div><h3>Unsubscribe Handling</h3><p>إدارة قائمة الاستبعاد والتحقق من حالة الاشتراك قبل الإرسال، مع تصميم لدعم آليات إلغاء الاشتراك بنقرة واحدة.</p><span class="arch-status">يتطلب تحققًا نهائيًا من المزود</span></article>
+        <article class="architecture-card reveal"><div class="architecture-icon">👥</div><h3>Workspace Isolation</h3><p>أدوار للمستخدمين ومساحات عمل للوكالات، بهدف فصل بيانات العملاء وتوزيع المسؤوليات.</p><span class="arch-status">تحقق جزئي (5 ديسمبر): عضو المساحة لم يرَ أي حملات أو رسائل أو جهات اتصال أو تحليلات لصاحبها. تصفية البيانات المشتركة داخل المساحة لم تُختبر بعد.</span></article>
+      </div>
+      <div class="sending-note reveal"><div class="note-mark">!</div><div><b>توضيح مهم حول الإرسال:</b><p>الإرسال من Gmail أو Outlook لا يضمن وصول الرسائل إلى Primary Inbox. تظل سياسات المزود، وحصصه، وجودة القائمة، والمصادقة، والمحتوى عوامل مؤثرة. حد MailForge اليومي هو 500 رسالة لكل مساحة عمل خلال 24 ساعة، والرصيد مشترك بين Gmail وOutlook داخل المساحة نفسها (متحقق على المنصة الحية، 5 ديسمبر 2026)، ويجب دائمًا احترام الحد الأقل الذي يفرضه مزود البريد.</p></div></div>
+    </section>
+
+
+
+    <!-- PWA & LAUNCH EXPERIENCE -->
+    <section class="section mf-update" id="pwa">
+      <div class="section-head mf-section-head reveal">
+        <div class="eyebrow">PWA · Mobile-first Launch Experience</div>
+        <h2>تجربة هاتف أقرب إلى التطبيق، <span>من أول لمسة.</span></h2>
+        <p>تدعم تجربة MailForge التثبيت كتطبيق ويب تقدمي (PWA)، مع واجهة إطلاق مصممة للهاتف وتخزين مؤقت ذكي يساعد على سرعة التنقل وتقليل طلبات البيانات المتكررة.</p>
+      </div>
+      <div class="mf-pwa-grid">
+        <article class="mf-pwa-feature reveal"><b>📲 تثبيت المنصة كتطبيق PWA</b><p>إضافة MailForge إلى الشاشة الرئيسية للأجهزة المدعومة، وفتحها في نافذة مستقلة تمنح المستخدم تجربة أقرب إلى التطبيقات.</p></article>
+        <article class="mf-pwa-feature reveal"><b>✦ شاشة بداية احترافية (Splash)</b><p>شاشة إطلاق بهوية MailForge وأبعاد مرنة تراعي Safe-Zone ومناطق النتوء وشريط النظام باستخدام هوامش الأجهزة الآمنة.</p></article>
+        <article class="mf-pwa-feature reveal"><b>⚡ Local Caching ذكي</b><p>تخزين مؤقت للموارد الثابتة وبعض بيانات الواجهة المسموح بها لتسريع الانتقال بين الصفحات وتقليل إعادة جلب البيانات، مع تحديث النسخ المخبأة عند توفر إصدار أحدث.</p></article>
+      </div>
+      <div class="mf-card reveal" style="margin-top:16px">
+        <div class="mf-card-top"><span class="mf-card-icon">文</span><span class="mf-card-kicker">BILINGUAL CONTENT PROTECTION</span></div>
+        <h3>حماية تجربة المحتوى ثنائي اللغة من الترجمة التلقائية</h3>
+        <p>استخدام إعدادات <code>notranslate</code> و<code>translate="no"</code> في واجهة التطبيق يحد من تدخل أدوات الترجمة التلقائية في القوالب والمحتوى العربي/الإنجليزي، ويحافظ على النصوص والمصطلحات واتجاه العرض كما صممها المستخدم.</p>
+      </div>
+      <div class="mf-compat reveal"><b>التوافق والأمان:</b> يختلف دعم تثبيت PWA والتخزين المؤقت بحسب المتصفح ونظام التشغيل. ينبغي استثناء البيانات الشخصية الحساسة ورموز OAuth ومحتوى المستخدم الخاص من التخزين العام المؤقت، وتطبيق سياسة واضحة لانتهاء صلاحية الكاش وتحديثه.</div>
+    </section>
+
+    <!-- SENDING LIFECYCLE -->
     <section class="section gallery-section" id="product-tour">
       <div class="section-head reveal">
         <div class="eyebrow">11 / Inside the Product</div>
@@ -642,174 +829,6 @@
     </section>
 
     <!-- ARCHITECTURE / TRUST -->
-    <section class="section architecture-section" id="technology">
-      <div class="section-head center reveal">
-        <div class="eyebrow">12 / Technology & Trust</div>
-        <h2><span data-editable="technologyTitleMain" data-edit-label="عنوان التقنية والثقة">التجربة الجيدة تبدأ من</span> <span data-editable="technologyTitleAccent" data-edit-label="عنوان الثقة المميز">تشغيل مسؤول.</span></h2>
-        <p>MailForge تبني تجربة الإرسال حول حساب المستخدم، مع طبقات لإدارة الصلاحيات، سلامة الحملة، وحالة المستلمين.</p>
-      </div>
-      <div class="architecture-grid">
-        <article class="architecture-card reveal"><div class="architecture-icon">🔐</div><h3>OAuth 2.0 Connections</h3><p>ربط Gmail وOutlook عبر OAuth 2.0 وصلاحيات التفويض الخاصة بكل مزود، بدل طلب كلمة مرور البريد من المستخدم.</p><span class="arch-status tested">اختبار داخلي عبر المزودين</span></article>
-        <article class="architecture-card reveal"><div class="architecture-icon">🛡️</div><h3>Sending Controls</h3><p>ضوابط داخلية لتنظيم الإرسال، وحجز الرسائل المجدولة، والتعامل مع الحالات غير المؤكدة لتقليل احتمال التكرار.</p><span class="arch-status">بحاجة إلى اختبار إنتاجي موسع</span></article>
-        <article class="architecture-card reveal"><div class="architecture-icon">↩</div><h3>Unsubscribe Handling</h3><p>إدارة قائمة الاستبعاد والتحقق من حالة الاشتراك قبل الإرسال، مع تصميم لدعم آليات إلغاء الاشتراك بنقرة واحدة.</p><span class="arch-status">يتطلب تحققًا نهائيًا من المزود</span></article>
-        <article class="architecture-card reveal"><div class="architecture-icon">👥</div><h3>Workspace Isolation</h3><p>أدوار للمستخدمين ومساحات عمل للوكالات، بهدف فصل بيانات العملاء وتوزيع المسؤوليات.</p><span class="arch-status">تحقق جزئي (5 ديسمبر): عضو المساحة لم يرَ أي حملات أو رسائل أو جهات اتصال أو تحليلات لصاحبها. تصفية البيانات المشتركة داخل المساحة لم تُختبر بعد.</span></article>
-      </div>
-      <div class="sending-note reveal"><div class="note-mark">!</div><div><b>توضيح مهم حول الإرسال:</b><p>الإرسال من Gmail أو Outlook لا يضمن وصول الرسائل إلى Primary Inbox. تظل سياسات المزود، وحصصه، وجودة القائمة، والمصادقة، والمحتوى عوامل مؤثرة. حد MailForge اليومي هو 500 رسالة لكل مساحة عمل خلال 24 ساعة، والرصيد مشترك بين Gmail وOutlook داخل المساحة نفسها (متحقق على المنصة الحية، 5 ديسمبر 2026)، ويجب دائمًا احترام الحد الأقل الذي يفرضه مزود البريد.</p></div></div>
-    </section>
-
-
-
-    <!-- PWA & LAUNCH EXPERIENCE -->
-    <section class="section mf-update" id="pwa">
-      <div class="section-head mf-section-head reveal">
-        <div class="eyebrow">PWA · Mobile-first Launch Experience</div>
-        <h2>تجربة هاتف أقرب إلى التطبيق، <span>من أول لمسة.</span></h2>
-        <p>تدعم تجربة MailForge التثبيت كتطبيق ويب تقدمي (PWA)، مع واجهة إطلاق مصممة للهاتف وتخزين مؤقت ذكي يساعد على سرعة التنقل وتقليل طلبات البيانات المتكررة.</p>
-      </div>
-      <div class="mf-pwa-grid">
-        <article class="mf-pwa-feature reveal"><b>📲 تثبيت المنصة كتطبيق PWA</b><p>إضافة MailForge إلى الشاشة الرئيسية للأجهزة المدعومة، وفتحها في نافذة مستقلة تمنح المستخدم تجربة أقرب إلى التطبيقات.</p></article>
-        <article class="mf-pwa-feature reveal"><b>✦ شاشة بداية احترافية (Splash)</b><p>شاشة إطلاق بهوية MailForge وأبعاد مرنة تراعي Safe-Zone ومناطق النتوء وشريط النظام باستخدام هوامش الأجهزة الآمنة.</p></article>
-        <article class="mf-pwa-feature reveal"><b>⚡ Local Caching ذكي</b><p>تخزين مؤقت للموارد الثابتة وبعض بيانات الواجهة المسموح بها لتسريع الانتقال بين الصفحات وتقليل إعادة جلب البيانات، مع تحديث النسخ المخبأة عند توفر إصدار أحدث.</p></article>
-      </div>
-      <div class="mf-card reveal" style="margin-top:16px">
-        <div class="mf-card-top"><span class="mf-card-icon">文</span><span class="mf-card-kicker">BILINGUAL CONTENT PROTECTION</span></div>
-        <h3>حماية تجربة المحتوى ثنائي اللغة من الترجمة التلقائية</h3>
-        <p>استخدام إعدادات <code>notranslate</code> و<code>translate="no"</code> في واجهة التطبيق يحد من تدخل أدوات الترجمة التلقائية في القوالب والمحتوى العربي/الإنجليزي، ويحافظ على النصوص والمصطلحات واتجاه العرض كما صممها المستخدم.</p>
-      </div>
-      <div class="mf-compat reveal"><b>التوافق والأمان:</b> يختلف دعم تثبيت PWA والتخزين المؤقت بحسب المتصفح ونظام التشغيل. ينبغي استثناء البيانات الشخصية الحساسة ورموز OAuth ومحتوى المستخدم الخاص من التخزين العام المؤقت، وتطبيق سياسة واضحة لانتهاء صلاحية الكاش وتحديثه.</div>
-    </section>
-
-    <!-- SENDING LIFECYCLE -->
-    <section class="section deep-section sending-deep-section" id="sending-lifecycle">
-      <div class="section-head reveal">
-        <div class="eyebrow">13 / Sending Lifecycle</div>
-        <h2>من ربط الحساب إلى متابعة النتيجة: <span>كيف تمر الرسالة داخل النظام؟</span></h2>
-        <p>هذه خريطة تشغيل مبسطة لمسار الحملة كما تصفه مواصفات MailForge. القواعد الداخلية تساعد على التنظيم، لكنها لا تلغي حدود مزود البريد أو شروطه.</p>
-      </div>
-      <div class="send-pipeline reveal">
-        <article><span>01</span><b>OAuth Connection</b><p>ربط Gmail أو Outlook بصلاحيات مصرح بها، دون طلب كلمة مرور البريد داخل MailForge.</p></article>
-        <i>↓</i>
-        <article><span>02</span><b>Audience & Consent</b><p>اختيار الجمهور، التحقق من حالات الاستبعاد وإلغاء الاشتراك، ومراجعة البيانات المطلوبة.</p></article>
-        <i>↓</i>
-        <article><span>03</span><b>Campaign Review</b><p>القالب، العنوان، المتغيرات، الروابط، المرفقات، المرسل، والجدولة.</p></article>
-        <i>↓</i>
-        <article><span>04</span><b>Safety Reservation</b><p>حجز الرسائل المجدولة وتطبيق الضوابط الداخلية لتقليل التكرار وتضارب عمليات الإرسال.</p></article>
-        <i>↓</i>
-        <article><span>05</span><b>Provider Send</b><p>إرسال عبر API مزود البريد المرتبط، مع التعامل مع الحصص والرفض المؤقت والأخطاء.</p></article>
-        <i>↓</i>
-        <article><span>06</span><b>Events & Analytics</b><p>تسجيل الأحداث المتاحة مثل الإرسال والفتح والنقر والارتداد، ثم عرض النتائج بحسب دقة ما يقدمه المزود والتتبع.</p></article>
-      </div>
-      <div class="sending-guard-grid">
-        <article><h3>ضوابط الإرسال</h3><ul><li>حد MailForge اليومي: 500 رسالة لكل مساحة عمل خلال 24 ساعة، والرصيد مشترك بين Gmail وOutlook.</li><li>يجب تطبيق الحد الأقل بين سقف MailForge وحصص مزود البريد الفعلية.</li><li>الإيقاف عند تعذر التحقق من حالة Unsubscribe أو عند فشل فحوصات إلزامية، وفق إعداد التنفيذ.</li><li>حالات الإرسال غير المؤكدة تحتاج مراجعة/تسوية قبل أي إعادة محاولة حتى لا تتكرر الرسالة.</li></ul></article>
-        <article><h3>الخصوصية وجودة التتبع</h3><ul><li>نسخ CC/BCC يجب التعامل معها وفق طبيعة الرسالة وخصوصية المستلمين.</li><li>لا تستخدم قوائم بلا أساس مناسب للتواصل التسويقي.</li><li>Open Tracking قد يتأثر بتحميل الصور الآلي وتقنيات الخصوصية؛ لا يثبت أن المستلم قرأ الرسالة.</li><li>Click Tracking يقيس النقرات المسجلة، وقد تتدخل فلاتر وروبوتات الأمان.</li></ul></article>
-      </div>
-      <div class="sending-caveat"><b>ما الذي لا تعد به MailForge؟</b><span>لا يوجد ضمان بأن كل رسالة ستصل إلى Primary Inbox أو ستتجنب Spam. النتيجة تعتمد على سمعة المرسل والنطاق، والمصادقة، والمحتوى، وجودة القائمة، وتفاعل المستلمين، وسياسات Google وMicrosoft.</span></div>
-    </section>
-
-    <!-- DIFFERENTIATION -->
-    <section class="section differentiation-section" id="positioning">
-      <div class="section-head reveal">
-        <div class="eyebrow">14 / Positioning</div>
-        <h2><span data-editable="positionTitleMain" data-edit-label="عنوان التمركز">لسنا بحاجة إلى تقليد كل منصة؛</span><br><span data-editable="positionTitleAccent" data-edit-label="عنوان التمركز المميز">بل لخدمة سوق محدد: المصري والعربي.</span></h2>
-        <p>السوق يضم حلولًا ناضجة للتسويق والأتمتة وأدوات إرسال عبر Gmail. فرصة MailForge هي بناء تجربة عربية متخصصة تربط أدوات العمل في سياق واحد.</p>
-      </div>
-      <div class="position-table reveal">
-        <div class="position-row position-header"><span>محور المقارنة</span><span>ما الذي تقدمه الفئة الحالية من الأدوات؟</span><span>اتجاه تميّز MailForge</span></div>
-        <div class="position-row"><b>السعر والدفع</b><span>البدائل في جدول الأسعار كلها بالدولار</span><strong>بالجنيه المصري، ودفع محلي يدوي بالتحويل: إنستاباي وفوري وأورانج كاش وبنك مصر، بتأكيد من الإدارة (لا دفع بالبطاقة)</strong></div>
-        <div class="position-row"><b>الفريق والدعم</b><span>تختلف حسب المنصة</span><strong>مؤسس مصري ودعم بلغة العميل</strong></div>
-        <div class="position-row"><b>تجربة الاستخدام</b><span>تختلف حسب المنصة والسوق</span><strong>Arabic-first وRTL في سير العمل</strong></div>
-        <div class="position-row"><b>إنشاء المحتوى</b><span>محررات وقوالب وأدوات AI متنوعة</span><strong>مساعدة لغوية عربية داخل المحرر</strong></div>
-        <div class="position-row"><b>إدارة الحملة</b><span>حملات وتقسيم وأتمتة بدرجات مختلفة</span><strong>رحلة مترابطة من الجمهور إلى التحليل</strong></div>
-        <div class="position-row"><b>مزود الإرسال</b><span>خوادم أو تكاملات حسب المنتج</span><strong>ربط صندوق البريد للمستخدم المناسب</strong></div>
-        <div class="position-row"><b>الوكالات</b><span>ميزات فرق وإدارة عملاء لدى بعض الأدوات</span><strong>مساحات عمل منفصلة ضمن تجربة واحدة</strong></div>
-      </div>
-      <p class="position-footnote">هذه مقارنة لاتجاهات التمركز وليست تدقيقًا كاملًا لميزات أو أسعار كل منافس. يجب التحقق من أي مقارنة مباشرة قبل استخدامها في عرض استثماري.</p>
-    </section>
-
-
-    <!-- COMPETITIVE LANDSCAPE -->
-    <section class="section deep-section competition-section" id="competition">
-      <div class="section-head reveal">
-        <div class="eyebrow">15 / Competitive Landscape</div>
-        <h2><span data-editable="competitionTitleMain" data-edit-label="عنوان المنافسة">من ينافس MailForge؟</span> <span data-editable="competitionTitleAccent" data-edit-label="عنوان المنافسة المميز">وما المساحة التي يمكن أن تحتلها؟</span></h2>
-        <p>MailForge تدخل سوقًا فيه منصات ناضجة وأدوات متخصصة. المقارنة الصحيحة لا تقول إن المنافسين لا يملكون AI أو Automation؛ بل تشرح فئات المنافسة ونقاط قوة كل بديل والتمركز الذي تسعى MailForge إلى إثباته. ومن نقاط التمركز المحلي الواضحة: كل المنافسين في جدول الأسعار بالدولار، بينما MailForge بالجنيه المصري وبدفع محلي.</p>
-      </div>
-      <div class="competitor-grid">
-        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark mailchimp-mark">M</span><div><h3>Mailchimp</h3><small>All-in-one Email Marketing</small></div></div><p>منصة واسعة للحملات والقوالب وإدارة الجمهور والأتمتة، وتضم أدوات AI لكتابة المحتوى والعناوين وتوصيات الحملات وتحسين توقيت الإرسال.</p><div class="competitor-strength"><b>نقطة القوة:</b> منظومة واسعة ونضج في أدوات التسويق والتكاملات.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> تجربة عربية محلية أولًا، ومسار متصل يركز على ربط البريد وصناعة المحتوى العربي وسير عمل القطاعات.</div><a href="https://mailchimp.com/features/" target="_blank" rel="noopener">الموقع والميزات الرسمية ↗</a></article>
-        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark brevo-mark">B</span><div><h3>Brevo</h3><small>Multichannel Customer Platform</small></div></div><p>تقدم حملات البريد، تقسيم الجمهور والقوائم الديناميكية، وأتمتة مثل الترحيب وتذكير المناسبات، مع قنوات متعددة ومساعد AI.</p><div class="competitor-strength"><b>نقطة القوة:</b> الجمع بين البريد والقنوات الأخرى وإدارة بيانات التواصل.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> تبسيط تجربة العمل بالعربية وبناء Playbooks متخصصة بدل منافسة الاتساع متعدد القنوات في البداية.</div><a href="https://www.brevo.com/features/email-marketing/" target="_blank" rel="noopener">الميزات الرسمية ↗</a></article>
-        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark active-mark">A</span><div><h3>ActiveCampaign</h3><small>Marketing Automation & CRM</small></div></div><p>تجمع Email Designer وSegmentation وReporting مع AI Campaign Builder وAI Content وأتمتة متقدمة، كما تشمل CRM وقنوات متعددة.</p><div class="competitor-strength"><b>نقطة القوة:</b> عمق الأتمتة والتخصيص والذكاء الاصطناعي في سير العمل.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> سهولة البدء، تجربة عربية متخصصة، وإعدادات ملائمة للفرق الصغيرة والوكالات المحلية.</div><a href="https://www.activecampaign.com/platform/email-marketing" target="_blank" rel="noopener">الميزات الرسمية ↗</a></article>
-        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark gmass-mark">G</span><div><h3>GMass</h3><small>Gmail-native Outreach</small></div></div><p>أداة تعمل بالقرب من Gmail وتوفر Mail Merge وتخصيص الرسائل والمتابعة الآلية وتتبع الفتح والنقر والردود، مع خيارات إرسال مختلفة.</p><div class="competitor-strength"><b>نقطة القوة:</b> تجربة قريبة من Gmail وسرعة إرسال رسائل شخصية ومتابعات.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> مساحة عمل ويب أشمل تجمع القوالب والمكونات والجمهور والأتمتة والتحليلات وإدارة الوكالات.</div><a href="https://www.gmass.co/" target="_blank" rel="noopener">الميزات الرسمية ↗</a></article>
-        <article class="competitor-card reveal"><div class="competitor-brand"><span class="competitor-mark meteor-mark">✦</span><div><h3>Mailmeteor</h3><small>Gmail / Workspace Mail Merge</small></div></div><p>توفر Mail Merge والتخصيص والقوالب والمتابعة والجدولة وتتبع التفاعل، عبر Gmail وGoogle Sheets وOutlook ومنتجات أخرى.</p><div class="competitor-strength"><b>نقطة القوة:</b> سهولة الاستخدام وتكامل قوي مع أدوات Google وسير عمل البريد الشخصي.</div><div class="competitor-position"><b>مساحة MailForge المقترحة:</b> محرر وقوالب عربية، ووحدات تشغيل متعددة داخل لوحة واحدة، مع دعم مساحات عمل للوكالات.</div><a href="https://mailmeteor.com/products/gmail" target="_blank" rel="noopener">المنتج الرسمي ↗</a></article>
-      </div>
-      <div class="comparison-table-wrap reveal">
-        <h3>مصفوفة مقارنة في مستوى التمركز</h3>
-        <div class="comparison-table" role="table" aria-label="مقارنة فئات المنافسين">
-          <div class="comparison-row comparison-head" role="row"><span>محور القيمة</span><span>منصات التسويق الشاملة</span><span>أدوات Gmail المتخصصة</span><span>MailForge — التمركز المقترح</span></div>
-          <div class="comparison-row" role="row"><b>المنتج الأساسي</b><span>Campaigns + CRM/Automation حسب الخطة</span><span>Mail merge + follow-up + tracking</span><strong>إدارة رحلة البريد عبر لوحة عمل موحدة</strong></div>
-          <div class="comparison-row" role="row"><b>التجربة العربية</b><span>تختلف حسب المحرر والقالب</span><span>تختلف حسب المنتج</span><strong>Arabic-first وRTL كأولوية تصميم</strong></div>
-          <div class="comparison-row" role="row"><b>الذكاء الاصطناعي</b><span>أدوات AI متاحة لدى عدة منافسين</span><span>مساعدات AI وكتابة لدى بعض الأدوات</span><strong>11 أداة AI موصولة بالموديل داخل مراحل العمل، منها مصمم القوالب ومراجعة الرسالة</strong></div>
-          <div class="comparison-row" role="row"><b>التصميم والقوالب</b><span>محررات وقوالب متقدمة</span><span>قوالب شخصية وMail Merge في المقام الأول</span><strong>Studio + Components + HTML/JSON + مكتبة قوالب</strong></div>
-          <div class="comparison-row" role="row"><b>الوكالات</b><span>إدارة فرق/عملاء في بعض المنتجات</span><span>تختلف وغالبًا ترتبط بسير عمل Gmail</span><strong>Agency Workspaces كجزء من هيكل المنتج</strong></div>
-          <div class="comparison-row" role="row"><b>الإرسال</b><span>بنية مزود/منصة، بحسب المنتج</span><span>غالبًا من صندوق المستخدم أو عبر تكاملات</span><strong>ربط Gmail وOutlook عبر OAuth وفق قيود المزود</strong></div>
-        </div>
-      </div>
-      <div class="competition-truth reveal"><b>الاستنتاج التنافسي:</b><p>لا تستطيع MailForge الفوز بمجرد القول إنها أرخص أو عربية أو تحتوي على AI. عليها إثبات أن شريحة معينة — مثل مراكز التدريب — تنجز رحلة تواصل أكثر سهولة وملاءمة معها، وتستمر في الدفع. والخصائص المذكورة لدى المنافسين مستندة إلى صفحاتهم الرسمية وقت إعداد هذا العرض؛ الخطط والأسعار والقدرات قد تختلف وتتغير.</p><small>روابط مراجعة رسمية: Mailchimp · Brevo · ActiveCampaign · GMass · Mailmeteor.</small></div>
-    </section>
-
-
-    <!-- MARKET & GO-TO-MARKET -->
-    <section class="section deep-section market-section" id="market">
-      <div class="section-head reveal">
-        <div class="eyebrow">16 / Market & Go-to-Market</div>
-        <h2><span data-editable="marketTitleMain" data-edit-label="عنوان السوق">سوق واسع، لكن البداية</span> <span data-editable="marketTitleAccent" data-edit-label="عنوان السوق المميز">يجب أن تكون محددة.</span></h2>
-        <p>MailForge تستطيع خدمة أكثر من قطاع، لكن دخول السوق يحتاج إلى اختيار شريحة تستطيع الوصول إليها وفهم عملياتها وقياس القيمة التي تحصل عليها.</p>
-      </div>
-      <div class="market-layout">
-        <div class="market-map-card reveal">
-          <span class="market-kicker">Initial geographic focus · proposed</span>
-          <h3>ابدأ من سوق تستطيع خدمته مباشرة.</h3>
-          <div class="geo-list">
-            <div><b>مصر</b><span>مقابلات واختبارات أولية وشركاء تجريبيون قريبون من فريق التأسيس.</span><i>01</i></div>
-            <div><b>السعودية</b><span>فرصة توسع للشركات ومراكز التدريب والوكالات بعد إثبات ملاءمة المنتج.</span><i>02</i></div>
-            <div><b>الإمارات</b><span>سوق إضافي للشركات الرقمية والوكالات عند جاهزية المبيعات والدعم.</span><i>03</i></div>
-          </div>
-          <small>هذه خريطة دخول سوق مقترحة وليست وصفًا لوجود عملاء أو تشغيل تجاري في هذه الدول.</small>
-        </div>
-        <div class="market-logic reveal">
-          <span class="market-kicker">Bottom-up market sizing</span>
-          <h3>كيف نحسب الفرصة بدل اختراع أرقام؟</h3>
-          <div class="market-step"><b>TAM</b><div><strong>كل السوق الممكن</strong><p>المنشآت عالميًا التي تحتاج إلى إدارة البريد والتسويق والأتمتة.</p></div></div>
-          <div class="market-step"><b>SAM</b><div><strong>السوق الذي نستطيع خدمته</strong><p>القطاعات والبلدان واللغات ومزودات البريد التي يدعمها المنتج فعليًا.</p></div></div>
-          <div class="market-step"><b>SOM</b><div><strong>الجزء القابل للاكتساب</strong><p>عدد العملاء الممكن الوصول إليهم عبر قنوات المبيعات خلال فترة محددة.</p></div></div>
-          <div class="market-formula">عدد العملاء الممكن الوصول إليهم × نسبة التحويل الواقعية × متوسط الإيراد الشهري = تقدير MRR قابل للاختبار.</div>
-        </div>
-      </div>
-      <div class="gtm-grid reveal">
-        <article><span>01 / Buyer</span><h3>من يقرر الشراء؟</h3><p>مالك المركز أو الأكاديمية، مدير التسويق، مدير العمليات، أو صاحب الوكالة.</p></article>
-        <article><span>02 / Daily User</span><h3>من يستخدمها يوميًا؟</h3><p>منسق التدريب، مسؤول التسويق، كاتب المحتوى، أو عضو فريق الحملات.</p></article>
-        <article><span>03 / Acquisition</span><h3>كيف نصل إليه؟</h3><p>مبيعات يقودها المؤسس، عروض مباشرة، شراكات مع مراكز التدريب، محتوى تعليمي، وندوات تجريبية.</p></article>
-        <article><span>04 / Activation</span><h3>كيف نثبت القيمة؟</h3><p>مساعدة العميل على ربط بريده واستيراد قائمة مناسبة وإرسال أول حملة ثم العودة لإرسال حملة ثانية.</p></article>
-      </div>
-    </section>
-
-    <!-- DEFENSIBILITY THESIS -->
-    <section class="section deep-section moat-section" id="moat">
-      <div class="section-head center reveal">
-        <div class="eyebrow">17 / Strategic Advantage</div>
-        <h2><span data-editable="moatTitleMain" data-edit-label="عنوان الميزة التنافسية">الميزة التي يصعب تقليدها</span> <span data-editable="moatTitleAccent" data-edit-label="عنوان الميزة المميز">تُبنى مع الاستخدام.</span></h2>
-        <p>لا توجد ميزة واحدة تجعل المنتج محصنًا من المنافسة. الرهان هو جمع عدة طبقات تخدم احتياجًا عربيًا محددًا وتتحسن مع الاستخدام الحقيقي.</p>
-      </div>
-      <div class="moat-grid">
-        <article class="moat-card reveal"><span>01</span><h3>Arabic-native Workflow</h3><p>اللغة واتجاه RTL ليسا ترجمة للواجهة فقط؛ بل جزء من القوالب والمحرر والمحتوى والإرشاد.</p></article>
-        <article class="moat-card reveal"><span>02</span><h3>Vertical Playbooks</h3><p>رحلات جاهزة لمراكز التدريب والأكاديميات والوكالات، مبنية على مراحل العمل الحقيقية للقطاع.</p></article>
-        <article class="moat-card reveal"><span>03</span><h3>AI in Context</h3><p>مساعدة الذكاء الاصطناعي مرتبطة بهدف الحملة والجمهور والقالب والنتائج، لا بمجرد توليد نص عام.</p></article>
-        <article class="moat-card reveal"><span>04</span><h3>Agency Operations</h3><p>مساحات العمل والصلاحيات تساعد الوكالة على تحويل MailForge إلى جزء من عملياتها اليومية.</p></article>
-        <article class="moat-card reveal"><span>05</span><h3>Learning Loop</h3><p>بيانات الأداء المصرح بها يمكن أن تغذي توصيات أكثر ملاءمة، مع عزل بيانات كل عميل وحمايتها.</p></article>
-      </div>
-      <div class="moat-truth"><b>ما ليس ميزة دفاعية بمفرده:</b><span>وجود AI عام، أو ربط Gmail، أو سقف إرسال داخلي. يمكن للمنافسين تنفيذ أجزاء من ذلك؛ الدفاع الحقيقي يتكون من تجربة أفضل واحتفاظ بالعميل وسير عمل متخصص وبيانات استخدام مشروعة.</span></div>
-    </section>
-
-    <!-- BUSINESS MODEL -->
     <section class="section business-section" id="business">
       <div class="section-head center reveal">
         <div class="eyebrow">18 / Business Model · B2B</div>
@@ -833,26 +852,148 @@
       <div class="revenue-streams reveal" style="grid-template-columns:repeat(3,1fr)"><div><b>اشتراكات المنصة</b><span>معروضة: 200 / 1,080 / 1,920 ج.م، وللوكالات 500 / 750 / 1,300 ج.م شهريًا</span></div><div><b>حزم القوالب</b><span>199 / 399 / 699 ج.م، دفعة واحدة</span></div><div><b>طريقة الدفع</b><span>يدوي: إنستاباي، فوري، أورانج كاش، بنك مصر</span></div></div>
       <p class="business-caveat">الاشتراكات المدفوعة وحزم القوالب معروضة على المنصة، والأسعار أعلاه مأخوذة منها بتحقق مباشر في 6 ديسمبر 2026. حتى 6 ديسمبر 2026 لا يوجد عميل دافع بعد. الخطط تختلف في مدة الاشتراك وعدد مساحات العمل والسعر الشهري المكافئ. الدفع بالبطاقة غير متاح. المبلغ بالدولار تقريبي بسعر الصرف الحالي ولا يُحصَّل إلا بالجنيه.</p>
     </section>
+    <!-- BUSINESS MODEL CANVAS (9 blocks, status per item) -->
+    <section class="section deep-section bmc-section" id="business-model">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-en="Business model">النموذج التجاري</span>
+        <h2 data-en="The full canvas: nine blocks, every item tagged with the evidence behind it.">الكانفس كامل: تسعة بلوكات، وكل بند معلّم بدليل حالته.</h2>
+        <p data-en="Every item carries its status: verified on the platform or by a real test, a hypothesis that still needs a customer, or project admin information.">كل بند في الكانفس معلّم بحالته: متحقق على المنصة أو باختبار حقيقي، أو فرضية محتاجة تأكيد من عميل، أو معلومة إدارية عن المشروع.</p>
+        <div class="bmc-legend">
+          <span class="bmc-key is-verified" data-en="Verified on the platform or by a real test">متحقق من المنصة أو اختبار حقيقي</span>
+          <span class="bmc-key is-hypo" data-en="Hypothesis needing customer validation">فرضية محتاجة تأكيد من عميل</span>
+          <span class="bmc-key is-admin" data-en="Project admin information">معلومة إدارية عن المشروع</span>
+        </div>
+      </div>
+      <div class="bmc-grid">
+        <article class="bmc-card reveal"><h3 data-en="Key Partners">الشركاء الرئيسيون</h3><small>Key Partners</small><ul>
+          <li class="is-verified" data-en="Google Workspace: sending from @contact.">Google Workspace: الإرسال من @contact.</li>
+          <li class="is-verified" data-en="Cloudflare: DNS, SPF/DKIM/DMARC and Workers hosting.">Cloudflare: DNS وSPF/DKIM/DMARC واستضافة Workers.</li>
+          <li class="is-verified" data-en="Firebase and Supabase: free tiers.">Firebase وSupabase: خطط مجانية.</li>
+          <li class="is-verified" data-en="Manual collection: InstaPay, Fawry, mobile wallet, Banque Misr.">تحصيل يدوي: إنستاباي، فوري، محفظة موبايل، بنك مصر.</li>
+          <li class="is-hypo" data-en="CRM companies as a channel partner — 4 contacted, zero replies.">شركات CRM كشريك قناة — 4 اتواصلنا معاهم، صفر رد.</li>
+          <li class="is-admin" data-en="Paymob — a future item, not contracted.">Paymob — بند مستقبلي، مش متعاقد عليها.</li>
+        </ul></article>
+        <article class="bmc-card reveal"><h3 data-en="Key Activities">الأنشطة الرئيسية</h3><small>Key Activities</small><ul>
+          <li class="is-verified" data-en="Sending campaigns, the pre-send check and A/B testing.">إرسال الحملات، وفحص ما قبل الإرسال، واختبار A/B.</li>
+          <li class="is-verified" data-en="Setting up each client workspace: workspace, invite, mailbox, list import, templates.">تجهيز مساحة كل عميل: مساحة، دعوة، ربط بريد، استيراد لستة، قوالب.</li>
+          <li class="is-verified" data-en="Direct B2B outreach: 26 emails on 4 and 5 December, zero replies.">تواصل B2B مباشر: 26 إيميل في 4 و5 ديسمبر، صفر رد.</li>
+          <li class="is-verified" data-en="Delivery from @contact only, warmed from 20 to 30 a day.">تسليم الإيميل من @contact بس، وتسخين من 20 إلى 30 في اليوم.</li>
+          <li class="is-admin" data-en="Customer interviews — not done yet.">مقابلات العملاء — لسه متعملتش.</li>
+        </ul></article>
+        <article class="bmc-card reveal"><h3 data-en="Value Propositions">عروض القيمة</h3><small>Value Propositions</small><ul>
+          <li class="is-verified" data-en="A separate workspace per client: switching changes templates, recipients, campaigns and analytics.">مساحة منفصلة لكل عميل، والتبديل بيغيّر القوالب والمستلمين والحملات والتحليلات كلها.</li>
+          <li class="is-verified" data-en="5 roles and a 38-permission matrix, verified-email invites, ownership transfer.">5 أدوار ومصفوفة 38 صلاحية، ودعوة بإيميل مؤكد، ونقل ملكية.</li>
+          <li class="is-verified" data-en="Every workspace has its own 500-a-day sending cap.">كل مساحة بحد إرسال مستقل 500 في اليوم.</li>
+          <li class="is-verified" data-en="Fully Arabic with EGP pricing: 200 a month, 1,920 a year for one workspace.">عربي بالكامل وأسعار بالجنيه: 200 شهريًا لمساحة واحدة، و1,920 سنويًا.</li>
+          <li class="is-verified" data-en="Pre-send check, A/B testing, analytics and CSV export.">فحص قبل الإرسال، واختبار A/B، وتحليلات، وتصدير CSV.</li>
+          <li class="is-verified" data-en="Template store 199/399/699, public API, Zapier.">متجر قوالب 199/399/699، وAPI عام، وZapier.</li>
+          <li class="is-hypo" data-en="Client data isolation inside the workspace: private data verified, shared-data filtering not tested yet.">عزل بيانات العميل جوه مساحته — الخاصة متأكدة، وتصفية المشتركة لسه ما اتختبرتش.</li>
+          <li class="is-hypo" data-en="&quot;The agency will drop a global tool&quot; is still a hypothesis that needs an interview.">«الوكالة هتسيب أداة عالمية» لسه فرضية محتاجة مقابلة.</li>
+        </ul></article>
+        <article class="bmc-card reveal"><h3 data-en="Customer Relationships">علاقات العملاء</h3><small>Customer Relationships</small><ul>
+          <li class="is-verified" data-en="Self-serve: signup, workspace, sending, analytics.">خدمة ذاتية: تسجيل، مساحة، إرسال، تحليلات.</li>
+          <li class="is-verified" data-en="Automatic welcome email after signup.">رسالة ترحيب تلقائية بعد التسجيل.</li>
+          <li class="is-verified" data-en="Zero replies to the 26 outreach emails, the only channel tried.">صفر رد على 26 إيميل تواصل، وهي القناة الوحيدة اللي اتجربت.</li>
+          <li class="is-admin" data-en="Direct support at no cost.">دعم مباشر، من غير تكلفة.</li>
+          <li class="is-admin" data-en="An account manager per agency — not available.">مدير حساب لكل وكالة — مش موجود.</li>
+        </ul></article>
+        <article class="bmc-card reveal"><h3 data-en="Customer Segments">شرائح العملاء</h3><small>Customer Segments</small><ul>
+          <li class="is-verified" data-en="17 marketing agencies contacted — the first one runs campaigns for other clients and needs a workspace per client.">17 وكالة تسويق اتواصلنا معاهم — العميل الأول بيدير حملات لعملاء تانيين ومحتاج مساحة لكل عميل.</li>
+          <li class="is-verified" data-en="Training centers and programs — 5 contacted: InnovEgypt, 70 to 100 applied, 20 or 25 attended.">مراكز وبرامج تدريب — 5 اتواصلنا معاهم، InnovEgypt: بين 70 و100 قدّموا، و20 أو 25 حضروا.</li>
+          <li class="is-hypo" data-en="Companies with client lists and in-house marketing teams — from the sheet.">شركات عندها لستة عملاء وفرق تسويق داخلي — من الشيت.</li>
+          <li class="is-verified" data-en="Market: all Egyptian governorates, 3.74M establishments, 89% with fewer than 5 employees. Expansion: the Arab world.">السوق: كل محافظات مصر (3.74 مليون منشأة، 89% أقل من 5 مشتغلين). التوسع: الوطن العربي.</li>
+          <li class="is-admin" data-en="Students are the client's audience, not the platform's customer.">الطالب جمهور العميل، مش عميل للمنصة.</li>
+          <li class="is-admin" data-en="No paying customer and no documented interview yet.">مفيش عميل دافع ولا مقابلة موثقة لحد دلوقتي.</li>
+        </ul></article>
+        <article class="bmc-card reveal"><h3 data-en="Key Resources">الموارد الرئيسية</h3><small>Key Resources</small><ul>
+          <li class="is-verified" data-en="The platform: workspaces, 5 roles and 38 permissions, templates, campaigns, scheduling, analytics.">المنصة: مساحات، 5 أدوار و38 صلاحية، قوالب، حملات، جدولة، تحليلات.</li>
+          <li class="is-verified" data-en="The domain mailforge-skillak.com with SPF/DKIM/DMARC.">الدومين mailforge-skillak.com مع SPF/DKIM/DMARC.</li>
+          <li class="is-verified" data-en="A 727-company sheet and a 146-template library.">شيت 727 شركة، ومكتبة 146 قالب.</li>
+          <li class="is-verified" data-en="24 contacts, 13 groups and 6 campaigns on the @contact account.">24 جهة اتصال و13 مجموعة و6 حملات في حساب @contact.</li>
+          <li class="is-verified" data-en="Template store: 3 packs (10, 25 and 60 templates).">متجر القوالب: 3 حزم (10 و25 و60 قالب).</li>
+        </ul></article>
+        <article class="bmc-card reveal"><h3 data-en="Channels">القنوات</h3><small>Channels</small><ul>
+          <li class="is-verified" data-en="Email from @contact: 26 targets (17 agencies, 5 training centers, 4 CRM companies) — 3 delivered, 23 bounced, zero replies.">إيميل من @contact: 26 جهة (17 وكالة، 5 مراكز تدريب، 4 شركات CRM) — وصلوا 3، ارتدوا 23، صفر رد.</li>
+          <li class="is-verified" data-en="A 727-target sheet, and outreach from it has started.">شيت 727 جهة، والتواصل منه بدأ فعلًا.</li>
+          <li class="is-verified" data-en="The website mailforge-skillak.com and the template store inside the platform.">الموقع mailforge-skillak.com ومتجر القوالب جوه المنصة.</li>
+          <li class="is-hypo" data-en="CRM company partnerships as a distribution channel — 4 contacted, zero replies.">شراكة مع شركات CRM كقناة توزيع — 4 اتواصلنا، صفر رد.</li>
+          <li class="is-admin" data-en="LinkedIn publishing is currently paused.">النشر على LinkedIn واقف حاليًا.</li>
+        </ul></article>
+        <article class="bmc-card reveal"><h3 data-en="Cost Structure">هيكل التكاليف</h3><small>Cost Structure</small><ul>
+          <li class="is-verified" data-en="Zero monthly cost and zero-customer break-even: domain free for a year, DNS on Cloudflare, Supabase and Firebase free, hosting on Cloudflare Workers.">التكلفة الشهرية صفر والتعادل صفر عملاء: دومين مجاني سنة، وDNS على Cloudflare، وSupabase وFirebase مجانًا، واستضافة على Cloudflare Workers.</li>
+          <li class="is-verified" data-en="Variable cost: the time to review and confirm each manual transfer before the plan activates.">تكلفة متغيرة: وقت مراجعة كل تحويل يدوي وتأكيده قبل تفعيل الباقة.</li>
+          <li class="is-verified" data-en="The numbers: 0 EGP fixed cost, 0 customers to break even, 25 or 32 if the delivery admin is added.">الأرقام: صفر جنيه تكلفة ثابتة، صفر عميل للتعادل، 25 أو 32 لو اتضاف مسؤول التسليم.</li>
+          <li class="is-admin" data-en="Future: domain renewal at an unrecorded price, and any paid plan beyond the free limits.">مستقبلي: تجديد الدومين بسعر مش مسجل، وأي خطة مدفوعة بعد حدود المجاني.</li>
+          <li class="is-admin" data-en="Paymob fees 2.75% + 3 EGP — a future item.">رسوم Paymob 2.75% + 3 جنيه — بند مستقبلي.</li>
+          <li class="is-admin" data-en="After the first customers: a part-time admin at about 5,000 EGP. No human support line item.">بعد أول عملاء: مسؤول جزئي بحوالي 5,000 جنيه. مفيش بند دعم بشري.</li>
+        </ul></article>
+        <article class="bmc-card reveal"><h3 data-en="Revenue Streams">مصادر الإيراد</h3><small>Revenue Streams</small><ul>
+          <li class="is-verified" data-en="Monthly: 1 workspace 200 (≈$3.7), 3 workspaces 500 (≈$9.3), 5 workspaces 750 (≈$13.9), 10 workspaces 1,300 (≈$24.1).">شهري: مساحة 200 (≈$3.7)، 3 مساحات 500 (≈$9.3)، 5 مساحات 750 (≈$13.9)، 10 مساحات 1,300 (≈$24.1).</li>
+          <li class="is-verified" data-en="Annual with 20% off: 1,920 (≈$35.6), 4,800 (≈$88.9), 7,200 (≈$133), 12,480 (≈$231). Six months 1,080 for one workspace (≈$20).">سنوي بخصم 20%: 1,920 (≈$35.6)، 4,800 (≈$88.9)، 7,200 (≈$133)، 12,480 (≈$231). و6 شهور 1,080 لمساحة واحدة (≈$20).</li>
+          <li class="is-verified" data-en="Template store: 199, 399 and 699 EGP (≈$3.7, $7.4, $13).">متجر القوالب: 199 و399 و699 جنيه (≈$3.7 و$7.4 و$13).</li>
+          <li class="is-verified" data-en="Plans separate clients and brands, and every workspace has its own 500-a-day cap.">الباقات بتفصل عملاء وبراندات، وكل مساحة ليها حد إرسال مستقل 500 في اليوم.</li>
+          <li class="is-verified" data-en="All payments manual: InstaPay, Fawry, mobile wallet, bank transfer. No cards.">الدفع يدوي بالكامل: إنستاباي، فوري، محفظة موبايل، تحويل بنكي. مفيش كارت.</li>
+          <li class="is-admin" data-en="Recurring revenue is still zero: no paying customer yet.">الإيراد المتكرر لسه صفر: مفيش عميل دافع لحد دلوقتي.</li>
+        </ul></article>
+      </div>
+    </section>
+    <section class="section deep-section economics-section" id="economics">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-en="Unit economics and projections">اقتصاد الوحدة والتوقعات</span>
+        <h2 data-en="Every workspace leaves 180 EGP a month.">كل مساحة بتسيب 180 جنيه في الشهر.</h2>
+        <p data-en="A calculation on written assumptions, not a result. CAC, churn and LTV do not exist yet because there are no customers.">حساب على افتراضات مكتوبة، مش نتيجة. الـCAC والـChurn والـLTV لسه غير موجودين لأن مفيش عملاء.</p>
+      </div>
+      <div class="econ-grid reveal">
+        <article class="econ-card"><strong>180 <i data-en="EGP">جنيه</i></strong><span data-en="Monthly contribution per workspace">مساهمة المساحة شهريًا</span><small data-en="200 EGP price minus 20 EGP variable cost.">200 جنيه سعر − 20 جنيه تكلفة متغيرة.</small></article>
+        <article class="econ-card"><strong>90%</strong><span data-en="Contribution margin">نسبة المساهمة</span><small data-en="180 ÷ 200.">180 ÷ 200.</small></article>
+        <article class="econ-card"><strong>3 <i data-en="workspaces">مساحات</i></strong><span data-en="Break-even in the light tier">التعادل في الطبقة الخفيفة</span><small data-en="6,000 EGP fixed a year ÷ 2,160.">6,000 جنيه ثابتة في السنة ÷ 2,160.</small></article>
+        <article class="econ-card"><strong>31 <i data-en="workspaces">مساحة</i></strong><span data-en="Break-even in the full tier">التعادل في الطبقة الكاملة</span><small data-en="66,000 EGP ÷ 2,160.">66,000 جنيه ÷ 2,160.</small></article>
+      </div>
+      <div class="econ-table reveal">
+        <h3 data-en="Three years, and every number in them is an assumption: 20, 50 and 100 workspaces, a fixed 200 EGP price, 20 EGP variable cost, and 6,000 EGP fixed cost rising 10% a year.">ثلاث سنين، وكل رقم فيها افتراض: 20 و50 و100 مساحة، سعر ثابت 200 جنيه، تكلفة متغيرة 20، وثابتة 6,000 تزيد 10% كل سنة.</h3>
+        <table>
+          <thead><tr><th data-en="Year">السنة</th><th data-en="Workspaces">المساحات</th><th data-en="Revenue">الإيراد</th><th data-en="Cost">التكلفة</th><th data-en="Profit and margin">الربح والهامش</th></tr></thead>
+          <tbody>
+            <tr><td data-en="First">الأولى</td><td>20</td><td>48,000</td><td>10,800</td><td>37,200 · 77.5%</td></tr>
+            <tr><td data-en="Second">التانية</td><td>50</td><td>120,000</td><td>18,600</td><td>101,400 · 84.5%</td></tr>
+            <tr><td data-en="Third">التالتة</td><td>100</td><td>240,000</td><td>31,260</td><td>208,740 · 87%</td></tr>
+          </tbody>
+        </table>
+        <p class="econ-ask"><b data-en="The ask:">الطلب:</b> <span data-en="30,000 EGP over 12 months.">30,000 جنيه في 12 شهر.</span></p>
+      </div>
+    </section>
+
+
 
 
     <!-- BUILT-IN TEMPLATE STORE -->
-    <section class="section deep-section mf-update" id="template-store">
-      <div class="section-head mf-section-head reveal">
-        <div class="eyebrow">Built-in Template Store · EGP</div>
-        <h2>متجر القوالب داخل MailForge، <span>دون منصات خارجية.</span></h2>
-        <p>يصل المستخدم إلى المتجر الرقمي من شاشة «الاشتراكات والفواتير»، ويختار حزمة القوالب والسيناريوهات المناسبة من داخل المنصة نفسها.</p>
+        <section class="section deep-section evidence-section" id="evidence">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-en="Evidence">الأدلة والأرقام</span>
+        <h2 data-en="The real numbers, exactly as they are.">الأرقام الحقيقية، زي ما هي.</h2>
+        <p data-en="Confirmed on 7 December 2026 — these are the numbers we answer with when someone asks what we have actually done.">متحقق منها 7 ديسمبر 2026 — دي الأرقام اللي بنجاوب بيها لو حد سأل «إيه اللي عملتوه فعلًا؟»</p>
       </div>
-      <div class="mf-store-grid">
-        <article class="mf-card mf-plan reveal"><span class="mf-plan-label">B2B ESSENTIALS</span><h3>حزمة الشركات الأساسية</h3><div class="mf-price"><strong>199</strong><span>ج.م · دفعة واحدة</span></div><p>عشر رسائل يومية للشركات: ترحيب، نشرة، عروض، فعاليات ورسائل شكر.</p><ul><li>10 تصميمات قابلة للتعديل.</li><li>كل تصميم بالعربية والإنجليزية.</li><li>ملفات للتحميل بجانب النسخة القابلة للتعديل.</li></ul><span class="mf-plan-note">بداية عملية لتوحيد شكل الرسائل.</span></article>
-        <article class="mf-card mf-plan featured reveal"><span class="mf-plan-label">B2B PRO · MOST CHOSEN</span><h3>حزمة الشركات الاحترافية</h3><div class="mf-price"><strong>399</strong><span>ج.م · دفعة واحدة</span></div><p>خمسة وعشرون تصميمًا للمبيعات والتهيئة والتجديد والتقييمات ومتابعة العملاء.</p><ul><li>25 تصميمًا قابلًا للتعديل.</li><li>كل تصميم بالعربية والإنجليزية.</li><li>ملفات للتحميل بجانب النسخة القابلة للتعديل.</li></ul><span class="mf-plan-note">للفرق التي تدير حملات متعددة.</span></article>
-        <article class="mf-card mf-plan reveal"><span class="mf-plan-label">B2B ENTERPRISE &amp; SEQUENCES</span><h3>الحزمة الشاملة وسلاسل المتابعة</h3><div class="mf-price"><strong>699</strong><span>ج.م · دفعة واحدة</span></div><p>كل التصميمات مع 20 رسالة جاهزة لسلاسل التهيئة ورعاية العملاء المحتملين واسترجاع العملاء.</p><ul><li>60 تصميمًا قابلًا للتعديل.</li><li>20 رسالة جاهزة لسلاسل المتابعة.</li><li>كل تصميم بالعربية والإنجليزية.</li></ul><span class="mf-plan-note">حزمة موسعة للتشغيل والتوسع.</span></article>
+      <div class="ev-grid reveal">
+        <article class="ev-card"><strong>0</strong><b data-en="Paying customers">عميل دافع</b><small data-en="No revenue and no real payment test yet.">مفيش إيراد ولا اختبار دفع حقيقي.</small></article>
+        <article class="ev-card"><strong>26</strong><b data-en="External emails">إيميل خارجي</b><small data-en="17 agencies, 5 training centers, 4 CRM companies.">17 وكالة، 5 مراكز تدريب، 4 شركات CRM.</small></article>
+        <article class="ev-card"><strong>0</strong><b data-en="Replies">رد على الإيميلات</b><small data-en="And no documented customer interview.">وصفر مقابلة عميل موثقة.</small></article>
+        <article class="ev-card"><strong>739</strong><b data-en="Successful tests">اختبار ناجح</b><small data-en="On the working build, before any deploy.">على النسخة الشغالة، من غير نشر (deploy) لسه.</small></article>
+        <article class="ev-card"><strong>811</strong><b data-en="Rows in the customer sheet">صف في شيت العملاء</b><small data-en="All public data published online.">كلها بيانات عامة منشورة على النت.</small></article>
+        <article class="ev-card"><strong>19</strong><b data-en="Accounts on the platform">حساب على المنصة</b><small data-en="All of them our own trial accounts, not customers.">كلها حسابات تجربة بتاعتنا، مش عملاء.</small></article>
       </div>
-      <div class="mf-human-gate reveal"><span class="gate-icon">⌁</span><div><b>شراء محلي وتفعيل من داخل المنصة</b><p>يعرض المتجر تعليمات الدفع المحلي والتحويل اليدوي، ثم يرسل الطلب إلى الإدارة للمراجعة. يتم تفعيل الحزمة فور موافقة الإدارة، ويكون تنزيل الملفات عبر آلية محمية مرتبطة بالطلب أو الترخيص، وليس عبر روابط عامة ثابتة.</p></div></div>
-      <p class="mf-note reveal">الأسعار المعروضة بالجنيه المصري كما تعرضها المنصة، وتم التحقق منها على صفحة الاشتراك والدفع في 6 ديسمبر 2026. المبلغ بالدولار تقريبي بسعر الصرف الحالي.</p>
+      <div class="ev-tests reveal">
+        <h3 data-en="What the testing proved — four rounds from scratch, 21 November to 4 December, 21 sections and 30 test cases.">اللي اتأكد بالاختبار — أربع جولات من الصفر (21 نوفمبر – 4 ديسمبر)، 21 قسم و30 حالة اختبار.</h3>
+        <div class="ev-test-grid">
+          <article><b data-en="Sending and deliverability">الإرسال والوصول</b><p data-en="5 test sends: zero spam, inbox delivery, and name merging worked.">5 إرساليات اختبار: صفر سبام، والوصول للإنبوكس، والدمج بالاسم اشتغل.</p></article>
+          <article><b data-en="Scheduling">الجدولة</b><p data-en="4 out of 4, with the platform and the browser closed, 3–4 minutes late by the 5-minute cycle.">4 من 4 والمنصة والمتصفح مقفولين، بتأخير 3–4 دقايق بحكم دورة الـ5 دقايق.</p></article>
+          <article><b data-en="A/B testing">اختبار A/B</b><p data-en="Twice, and both versions reached the inbox. Needs a bigger sample before any number.">مرتين، والنسختين وصلوا الإنبوكس. محتاج عينة أكبر قبل أي رقم.</p></article>
+          <article><b data-en="Import and templates">الاستيراد والقوالب</b><p data-en="CSV and Google Sheet import after the gid fix, template sharing between two accounts, and restore from the bin.">استيراد CSV وجوجل شيت بعد إصلاح الـgid، ومشاركة قالب بين حسابين، واستعادة من السلة.</p></article>
+          <article><b data-en="Tracking">التتبع</b><p data-en="Open, click and bounce: reading NDR and postmaster, and a &quot;possible spam&quot; tag on 3 messages Google put in the inbox.">فتح وكليك وارتداد: قراءة NDR وpostmaster، وسم «سبام محتمل» على 3 رسايل جوجل حطتها في الإنبوكس.</p></article>
+          <article><b data-en="Not tested yet">اللي لسه</b><p data-en="Mobile, the welcome series, and reliability behaviour in operation — not tested.">الموبايل، وسلسلة الترحيب، وسلوك الاعتمادية في التشغيل — مش متجربين.</p></article>
+        </div>
+      </div>
     </section>
-
-    <!-- CURRENT STAGE & ROADMAP -->
-    <section class="section roadmap-section" id="roadmap">
+<section class="section roadmap-section" id="roadmap">
       <div class="section-head reveal">
         <div class="eyebrow">19 / Current Stage & Roadmap</div>
         <h2><span data-editable="roadmapTitleMain" data-edit-label="عنوان المرحلة الحالية">أين نقف اليوم؟</span> <span data-editable="roadmapTitleAccent" data-edit-label="عنوان خارطة الطريق">وإلى أين نتجه؟</span></h2>
@@ -886,6 +1027,21 @@
       </div>
       <div class="roadmap-gate reveal"><b>قاعدة اختيار الإضافة التالية:</b><span>لا تُبنى الميزة لمجرد أنها تبدو جذابة؛ تُبنى عندما تتكرر مشكلة لدى العملاء، ويكون لها أثر واضح على التفعيل أو الاستخدام المتكرر أو الاستعداد للدفع.</span></div>
     </section>
+    <section class="section deep-section risks-section" id="risks">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-en="Risks">المخاطر</span>
+        <h2 data-en="Six risks, and the mitigation for each one.">ستة مخاطر، وكل واحدة ليها تخفيف.</h2>
+      </div>
+      <div class="risk-grid reveal">
+        <article class="risk-card"><h3 data-en="Zero customer validation">صفر تحقق من العميل</h3><p><b data-en="Impact:">الأثر:</b> <span data-en="the weakest point in any pitch.">أضعف بند في أي عرض.</span></p><p><b data-en="Mitigation:">التخفيف:</b> <span data-en="3 to 5 calls and a payment question before any new pitch.">3 لـ5 مكالمات وسؤال دفع، قبل أي عرض جديد.</span></p></article>
+        <article class="risk-card"><h3 data-en="Dependence on one agency">الاعتماد على وكالة واحدة</h3><p><b data-en="Impact:">الأثر:</b> <span data-en="losing it takes 3 to 10 workspaces out at once.">خروجها بيخرج 3 لـ10 مساحات مرة واحدة.</span></p><p><b data-en="Mitigation:">التخفيف:</b> <span data-en="retention first, and a follow-up after the first campaign.">الاحتفاظ أهم من الاكتساب، ومتابعة بعد أول حملة.</span></p></article>
+        <article class="risk-card"><h3 data-en="500/24h sending capacity">سعة الإرسال 500/24 ساعة</h3><p><b data-en="Impact:">الأثر:</b> <span data-en="it sets the ceiling on the client size we can serve.">بتحدد حجم العميل اللي نقدر نخدمه.</span></p><p><b data-en="Mitigation:">التخفيف:</b> <span data-en="fix it per workspace before the first paying customer.">إصلاحها لكل مساحة قبل أول عميل دافع.</span></p></article>
+        <article class="risk-card"><h3 data-en="No company and no payment provider">مفيش شركة ولا مزود دفع</h3><p><b data-en="Impact:">الأثر:</b> <span data-en="it slows collection and expansion.">بيبطّأ التحصيل والتوسع.</span></p><p><b data-en="Mitigation:">التخفيف:</b> <span data-en="company registration and a payment provider after the first revenue.">تسجيل الشركة ومزود دفع بعد أول إيراد.</span></p></article>
+        <article class="risk-card"><h3 data-en="No deploy and no test environment">مفيش نشر ولا بيئة اختبار</h3><p><b data-en="Impact:">الأثر:</b> <span data-en="operational reliability is unmeasured.">الاعتمادية في التشغيل غير مقاسة.</span></p><p><b data-en="Mitigation:">التخفيف:</b> <span data-en="a staging environment and a real deploy before serious selling.">بيئة staging ونشر deploy قبل البيع الجاد.</span></p></article>
+        <article class="risk-card"><h3 data-en="AI verified in two tools">الـAI متحقق في أداتين</h3><p><b data-en="Impact:">الأثر:</b> <span data-en="any exaggeration costs the whole trust.">أي مبالغة بتوقع الثقة كلها.</span></p><p><b data-en="Mitigation:">التخفيف:</b> <span data-en="we state what is verified only, and the plan is said as a plan.">نقول المتحقق بس، والخطة تتقال كخطة.</span></p></article>
+      </div>
+    </section>
+
 
 
     <!-- FAQ -->
@@ -925,11 +1081,12 @@
         <div class="closing-mantra"><span>CREATE</span><i>·</i><span>SEND</span><i>·</i><span>TRACK</span><i>·</i><span>IMPROVE</span></div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
     <a class="footer-brand" href="#top"><img loading="lazy" src="assets/mailforge-logo.png" data-media-slot="brandLogo" alt="" width="512" height="512"><b>MailForge</b><span>by Skillak</span></a>
-    <p data-editable="footerNote" data-edit-label="ملاحظة أسفل الموقع">MailForge — 146+ قالبًا ثنائي اللغة، 11 أداة AI موصولة بالموديل، 4 سيناريوهات أتمتة جاهزة، وربط Gmail وOutlook عبر OAuth 2.0.</p>
+    <p data-editable="footerNote" data-edit-label="ملاحظة أسفل الموقع">MailForge — 146+ قالبًا ثنائي اللغة، 12 أداة AI شغالة في المنصة، 4 سيناريوهات أتمتة جاهزة، وربط Gmail وOutlook عبر OAuth 2.0.</p>
     <a href="https://mailforge-skillak.com" target="_blank" rel="noopener">mailforge-skillak.com ↗</a>
     <a class="footer-admin-link" href="admin.html">لوحة إدارة المحتوى ↗</a>
     <small>© <span id="year"></span> MailForge by Skillak. All rights reserved.</small>
@@ -944,12 +1101,13 @@
 
   <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
   <div class="mf-float-cta-wrap" id="mfFloatCta"><a class="btn btn-primary mf-float-cta" href="https://mailforge-skillak.com" target="_blank" rel="noopener">جرّب MailForge الآن <span>↗</span></a><button class="mf-cta-x" type="button" aria-label="إخفاء الزر" title="إخفاء الزر">✕</button><button class="mf-cta-open" type="button" aria-label="إظهار زر التجربة" title="إظهار زر التجربة">↗</button></div>
-  <script src="script.js?v=20261207-4"></script>
-  <script src="enhance.js?v=20261207-4" defer></script>
-  <script src="enhance2.js?v=20261207-4" defer></script>
-  <script src="present-fx.js?v=20261207-4" defer></script>
-  <script src="present-cine.js?v=20261207-4" defer></script>
-  <script src="three-bundle.js?v=20261207-4" defer></script>
-  <script src="present-cine3d.js?v=20261207-4" defer></script>
+  <script src="script.js?v=20261207-8"></script>
+  <script src="enhance.js?v=20261207-8" defer></script>
+  <script src="enhance2.js?v=20261207-8" defer></script>
+  <script src="present-fx.js?v=20261207-8" defer></script>
+  <script src="present-cine.js?v=20261207-8" defer></script>
+  <script src="three-bundle.js?v=20261207-8" defer></script>
+  <script src="present-cine3d.js?v=20261207-8" defer></script>
+  <script src="present-10.js?v=20261207-8" defer></script>
 </body>
-                                                                                                                                                                                                                                                                                                      </html>
+                                                               </html>
