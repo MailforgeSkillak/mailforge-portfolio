@@ -209,7 +209,7 @@ window.mfTagNotes = root => { let i = 0; [...root.querySelectorAll(window.MF_NOT
   grip.addEventListener('pointermove', e => { if (!drag) return; const nx = Math.max(4, Math.min(innerWidth - drag.r.width - 4, drag.r.left + e.clientX - drag.x)), ny = Math.max(4, Math.min(innerHeight - drag.r.height - 4, drag.r.top + e.clientY - drag.y)); bar.style.left = nx + 'px'; bar.style.top = ny + 'px'; bar.style.bottom = 'auto'; bar.style.transform = 'none'; });
   const drop = () => { if (!drag) return; drag = null; bar.classList.remove('pres-drag'); const r = bar.getBoundingClientRect(); document.body.classList.toggle('pres-dock-top', r.top + r.height / 2 < innerHeight * .45); bar.style.left = ''; bar.style.top = ''; bar.style.bottom = ''; bar.style.transform = ''; };
   grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
-  addEventListener('keydown', e => { if (!document.body.classList.contains('presenting')) { if (e.key.toLowerCase() === 'p' && !/input|textarea/i.test(e.target.tagName) && !e.ctrlKey && !e.metaKey) start(); return; }
+  addEventListener('keydown', e => { if (!document.body.classList.contains('presenting')) return; /* legacy walkthrough retired: the show is owned by present-10.js, so no 'p' shortcut */
     if (/^(input|select|textarea)$/i.test(e.target.tagName || '') && /^Arrow/.test(e.key)) return;
     // arrows are spatial, not directional (user decision 3 Dec 2026): right = next, left = prev, in both LTR and RTL
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(idx + 1, 1); } if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(idx - 1, -1); }
