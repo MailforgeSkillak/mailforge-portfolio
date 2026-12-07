@@ -127,6 +127,8 @@
   ctaB.href = 'https://mailforge-skillak.com';
   ctaB.target = '_blank';
   ctaB.rel = 'noopener noreferrer';
+  ctaB.style.webkitTextFillColor = '#fff';
+  ctaB.style.textFillColor = '#fff';
   ctaB.textContent = isEN() ? 'Try the platform now' : '\u062C\u0631\u0651\u0628 \u0627\u0644\u0645\u0646\u0635\u0629 \u0627\u0644\u0622\u0646';
   PHASES.forEach(function (p, i) { var b = el('button'); b.type = 'button'; b.title = isEN() ? p.en : p.ar; b.addEventListener('click', function () { goTo(firstOfPhase(i)); }); dots.appendChild(b); });
   hud.appendChild(phaseEl); hud.appendChild(countEl); hud.appendChild(timerEl); hud.appendChild(dots); hud.appendChild(prevB); hud.appendChild(nextB); hud.appendChild(exitB);
