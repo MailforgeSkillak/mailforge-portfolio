@@ -344,9 +344,11 @@
     tray.innerHTML = '<div class="pt-glow"></div><div class="pt-slot"></div><div class="pt-box"></div><div class="pt-count">0</div>';
     const toast = document.createElement('div'); toast.className = 'pfx-toast';
     document.body.append(echo, el, tray, toast);
+    const EN = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+    const SX = EN ? .84 : .18, SY = EN ? .13 : .22;
     const st = {
       el, echo, tray, toast,
-      x: innerWidth * .18, y: innerHeight * .22, ex: innerWidth * .18, ey: innerHeight * .22,
+      x: innerWidth * SX, y: innerHeight * SY, ex: innerWidth * SX, ey: innerHeight * SY,
       vx: 0, vy: 0, mode: 'chase', raf: 0,
       cx: innerWidth * .5, cy: innerHeight * .4, lastMove: 0,
       wp: null, wpT: 0, open: false, openT: 0, deliveries: 0,
@@ -356,7 +358,9 @@
     const say = (t, ms) => { toast.textContent = t; toast.style.opacity = 1; clearTimeout(st.toastT); st.toastT = setTimeout(() => { toast.style.opacity = 0; }, ms || 2400); };
     say(document.documentElement.lang === 'en' ? '\u2709\uFE0F Chase the envelope, grab it and toss it into the box!' : '\u2709\uFE0F \u0637\u0627\u0631\u062f \u0627\u0644\u0645\u063a\u0644\u0641\u060c \u0627\u0645\u0633\u0643\u0647 \u0648\u0627\u0631\u0645\u0647 \u0641\u064a \u0627\u0644\u0635\u0646\u062f\u0648\u0642!', 5200);
     const W = () => innerWidth - 86, H = () => innerHeight - 70;
-    const WPS = [[.12, .16], [.86, .14], [.88, .68], [.5, .1], [.14, .72], [.6, .82]];
+    const WPS = EN
+      ? [[.86, .14], [.88, .6], [.74, .78], [.9, .4], [.78, .2], [.64, .88]]
+      : [[.12, .16], [.86, .14], [.88, .68], [.5, .1], [.14, .72], [.6, .82]];
     let wpIdx = 0;
     const nextWp = () => { wpIdx = (wpIdx + 1 + ((Math.random() * (WPS.length - 1)) | 0)) % WPS.length; const w = WPS[wpIdx]; st.wp = [w[0] * W(), w[1] * H()]; };
     nextWp();
