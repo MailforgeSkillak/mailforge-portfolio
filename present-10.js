@@ -53,7 +53,7 @@
   var isEN = function () { return (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0; };
   var t = function (k) { return (isEN() ? L.en : L.ar)[k]; };
 
-  var idx = 0, active = null, openBtn = null, splash = null, splashDone = false;
+  var idx = 0, active = null, openBtn = null, splash = null, splashDone = false, cineStop = null;
 
   function buildSplash() {
     if (splash) return splash;
@@ -66,13 +66,16 @@
         '<div class="pfx-cv-verbs">Create. Manage. Automate. Analyze.</div>' +
         '<div class="pfx-cv-ar">' + (isEN() ? 'An integrated smart platform for email marketing' : 'منصة ذكية متكاملة للتسويق عبر البريد الإلكتروني') + '</div>' +
         '<div class="pfx-cv-finalmsg">One Platform. Every Email. Smarter Marketing.</div>' +
-      '</div>';
+      '</div>' +
+      '<button class="pp10-skip" type="button"></button>';
     return splash;
   }
 
+  function stopCine() { try { if (cineStop) cineStop(); } catch (err) {} cineStop = null; }
   function endSplash() {
     if (splashDone) return;
     splashDone = true;
+    stopCine();
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
     document.removeEventListener('keydown', splashKey, true);
     show(0);
@@ -88,7 +91,13 @@
     var reveal = function () { sp.classList.add('fin'); setTimeout(endSplash, 2600); };
     var started = null;
     try { started = window.__mfCine ? window.__mfCine.play(cv, reveal, reveal) : null; } catch (err) { started = null; }
+    cineStop = (typeof started === 'function') ? started : null;
     if (!started) { sp.classList.add('fin'); setTimeout(endSplash, 2000); }
+    var skipB = sp.querySelector('.pp10-skip');
+    if (skipB) {
+      skipB.textContent = isEN() ? 'Skip intro \u23ED' : '\u062A\u062E\u0637\u064A \u0627\u0644\u0645\u0642\u062F\u0645\u0629 \u23ED';
+      skipB.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); endSplash(); });
+    }
     sp.addEventListener('click', splashClick);
     document.addEventListener('keydown', splashKey, true);
   }
@@ -185,6 +194,7 @@
     if (hud.parentNode) hud.parentNode.removeChild(hud);
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
     splashDone = true;
+    stopCine();
     document.removeEventListener('keydown', splashKey, true);
     restoreNumbers();
     active = null;
