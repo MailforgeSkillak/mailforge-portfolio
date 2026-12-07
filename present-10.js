@@ -211,27 +211,38 @@
   }
 
   var PLANS_STYLE = '<style>' +
+    '#mf-plans-slide.pp10-active{padding-top:46px;padding-bottom:10px}' +
     '#mf-plans-slide .plans-wrap{max-width:1160px;margin-inline:auto}' +
-    '#mf-plans-slide .plans-head{max-width:780px;margin-bottom:24px}' +
-    '#mf-plans-slide .plans-kinds{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}' +
-    '#mf-plans-slide .plans-kind{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;font:700 11px var(--latin);border:1px solid rgba(145,177,229,.26);color:#9fb4d2;background:rgba(145,177,229,.06)}' +
+    '#mf-plans-slide .plans-head{max-width:920px;margin-bottom:8px}' +
+    '#mf-plans-slide .plans-head .eyebrow{font-size:10px;margin-bottom:2px}' +
+    '#mf-plans-slide .plans-head h2{font-size:22px;line-height:1.22;margin:0 0 5px}' +
+    '#mf-plans-slide .plans-head p{font-size:11px;line-height:1.55;margin:0}' +
+    '#mf-plans-slide .plans-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}' +
+    '#mf-plans-slide .plans-kind{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font:700 9.5px var(--latin);border:1px solid rgba(145,177,229,.26);color:#9fb4d2;background:rgba(145,177,229,.06)}' +
     '#mf-plans-slide .plans-kind.on{border-color:rgba(111,176,255,.66);background:rgba(37,99,235,.2);color:#eaf2ff}' +
-    '#mf-plans-slide .business-cards{margin-bottom:6px}' +
-    '#mf-plans-slide .business-card{padding:22px}' +
-    '#mf-plans-slide .mf-price{margin:13px 0 9px}' +
-    '#mf-plans-slide .mf-price strong{font-size:46px;line-height:1;letter-spacing:-1.5px}' +
-    '#mf-plans-slide .business-card h3{font-size:22px;margin:11px 0 4px}' +
-    '#mf-plans-slide .plans-sub{font:700 12px var(--latin);color:#8fa6c8;letter-spacing:.6px;margin:24px 0 12px}' +
-    '#mf-plans-slide .agency-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}' +
-    '#mf-plans-slide .agency-cards .business-card{padding:18px 20px}' +
-    '#mf-plans-slide .agency-cards .business-card h3{font-size:17px}' +
-    '#mf-plans-slide .agency-cards .mf-price strong{font-size:32px}' +
-    '#mf-plans-slide .agency-cards .business-card p{font-size:10px;min-height:0}' +
-    '#mf-plans-slide .agency-cards .business-card ul{margin:12px 0 0}' +
-    '#mf-plans-slide .plans-streams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}' +
-    '#mf-plans-slide .plans-streams>div{background:rgba(145,177,229,.06);border:1px solid rgba(145,177,229,.18);border-radius:14px;padding:14px 16px}' +
-    '#mf-plans-slide .plans-streams b{display:block;font-size:13px;color:#eaf2ff;margin-bottom:6px}' +
-    '#mf-plans-slide .plans-streams span{font-size:11px;line-height:1.75;color:#9fb4d2}' +
+    '#mf-plans-slide .business-cards{margin-bottom:0;gap:10px}' +
+    '#mf-plans-slide .business-card{padding:12px 14px;border-radius:12px}' +
+    '#mf-plans-slide .business-card .plan-label{font-size:9px;margin-bottom:1px}' +
+    '#mf-plans-slide .business-card h3{font-size:15px;line-height:1.2;margin:3px 0 1px}' +
+    '#mf-plans-slide .mf-price{margin:5px 0 3px}' +
+    '#mf-plans-slide .mf-price strong{font-size:26px;line-height:1;letter-spacing:-.5px}' +
+    '#mf-plans-slide .mf-price span{font-size:10px}' +
+    '#mf-plans-slide .business-card p{font-size:10px;line-height:1.45;margin:0}' +
+    '#mf-plans-slide .business-card ul{margin:5px 0 0;padding:0;list-style:none;font-size:9.5px;line-height:1.5}' +
+    '#mf-plans-slide .business-card ul li{display:inline}' +
+    '#mf-plans-slide .business-card ul li+li:before{content:" \\00b7 "}' +
+    '#mf-plans-slide .plan-tag{margin-top:5px;font-size:9px;padding:2px 7px}' +
+    '#mf-plans-slide .plans-sub{font:700 10px var(--latin);color:#8fa6c8;letter-spacing:.6px;margin:8px 0 4px}' +
+    '#mf-plans-slide .agency-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}' +
+    '#mf-plans-slide .agency-cards .business-card{padding:10px 12px}' +
+    '#mf-plans-slide .agency-cards .business-card h3{font-size:13px}' +
+    '#mf-plans-slide .agency-cards .mf-price strong{font-size:22px}' +
+    '#mf-plans-slide .agency-cards .business-card p{font-size:9.5px;min-height:0}' +
+    '#mf-plans-slide .agency-cards .business-card ul{margin:5px 0 0}' +
+    '#mf-plans-slide .plans-streams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}' +
+    '#mf-plans-slide .plans-streams>div{background:rgba(145,177,229,.06);border:1px solid rgba(145,177,229,.18);border-radius:12px;padding:8px 10px}' +
+    '#mf-plans-slide .plans-streams b{display:block;font-size:11px;color:#eaf2ff;margin-bottom:3px}' +
+    '#mf-plans-slide .plans-streams span{font-size:9.5px;line-height:1.5;color:#9fb4d2}' +
     '@media(max-width:900px){#mf-plans-slide .business-cards,#mf-plans-slide .agency-cards,#mf-plans-slide .plans-streams{grid-template-columns:1fr}}' +
     '</style>';
 
