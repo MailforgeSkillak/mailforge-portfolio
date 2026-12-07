@@ -20,8 +20,6 @@
     { id: 'smart-followups', phase: 1 },
     { id: 'ai', phase: 2 },
     { id: 'ai-details', phase: 2 },
-    { id: 'technology', phase: 2 },
-    { id: 'pwa', phase: 2 },
     { id: 'competition', phase: 3 },
     { id: 'positioning', phase: 3 },
     { id: 'business', phase: 4 },
