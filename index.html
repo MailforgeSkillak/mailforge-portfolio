@@ -16,14 +16,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>window.__MF_BUILD="20261207-27";</script>
-  <link rel="stylesheet" href="styles.css?v=20261207-27">
-  <link rel="stylesheet" href="enhance.css?v=20261207-27">
-  <link rel="stylesheet" href="enhance2.css?v=20261207-27">
-  <link rel="stylesheet" href="polish.css?v=20261207-27">
+  <script>window.__MF_BUILD="20261207-28";</script>
+  <link rel="stylesheet" href="styles.css?v=20261207-28">
+  <link rel="stylesheet" href="enhance.css?v=20261207-28">
+  <link rel="stylesheet" href="enhance2.css?v=20261207-28">
+  <link rel="stylesheet" href="polish.css?v=20261207-28">
 
-  <link rel="stylesheet" href="present-fx.css?v=20261207-27">
-  <link rel="stylesheet" href="present-10.css?v=20261207-27">
+  <link rel="stylesheet" href="present-fx.css?v=20261207-28">
+  <link rel="stylesheet" href="present-10.css?v=20261207-28">
   <style>
     /* MailForge feature update layer — scoped to avoid changing the existing V7 design */
     .mf-update{position:relative;isolation:isolate}
@@ -748,9 +748,9 @@
       </div>
       <div class="architecture-grid">
         <article class="architecture-card reveal"><div class="architecture-icon">🔐</div><h3>OAuth 2.0 Connections</h3><p>ربط Gmail وOutlook عبر OAuth 2.0 وصلاحيات التفويض الخاصة بكل مزود، بدل طلب كلمة مرور البريد من المستخدم.</p><span class="arch-status tested">اختبار داخلي عبر المزودين</span></article>
-        <article class="architecture-card reveal"><div class="architecture-icon">🛡️</div><h3>Sending Controls</h3><p>ضوابط داخلية لتنظيم الإرسال، وحجز الرسائل المجدولة، والتعامل مع الحالات غير المؤكدة لتقليل احتمال التكرار.</p><span class="arch-status">بحاجة إلى اختبار إنتاجي موسع</span></article>
-        <article class="architecture-card reveal"><div class="architecture-icon">↩</div><h3>Unsubscribe Handling</h3><p>إدارة قائمة الاستبعاد والتحقق من حالة الاشتراك قبل الإرسال، مع تصميم لدعم آليات إلغاء الاشتراك بنقرة واحدة.</p><span class="arch-status">يتطلب تحققًا نهائيًا من المزود</span></article>
-        <article class="architecture-card reveal"><div class="architecture-icon">👥</div><h3>Workspace Isolation</h3><p>أدوار للمستخدمين ومساحات عمل للوكالات، بهدف فصل بيانات العملاء وتوزيع المسؤوليات.</p><span class="arch-status">تحقق جزئي (5 ديسمبر): عضو المساحة لم يرَ أي حملات أو رسائل أو جهات اتصال أو تحليلات لصاحبها. تصفية البيانات المشتركة داخل المساحة لم تُختبر بعد.</span></article>
+        <article class="architecture-card reveal"><div class="architecture-icon">🛡️</div><h3>Sending Controls</h3><p>ضوابط داخلية لتنظيم الإرسال، وحجز الرسائل المجدولة، والتعامل مع الحالات غير المؤكدة لتقليل احتمال التكرار.</p></article>
+        <article class="architecture-card reveal"><div class="architecture-icon">↩</div><h3>Unsubscribe Handling</h3><p>إدارة قائمة الاستبعاد والتحقق من حالة الاشتراك قبل الإرسال، مع تصميم لدعم آليات إلغاء الاشتراك بنقرة واحدة.</p></article>
+        <article class="architecture-card reveal"><div class="architecture-icon">👥</div><h3>Workspace Isolation</h3><p>أدوار للمستخدمين ومساحات عمل للوكالات، بهدف فصل بيانات العملاء وتوزيع المسؤوليات.</p></article>
       </div>
       <div class="sending-note reveal"><div class="note-mark">!</div><div><b>توضيح مهم حول الإرسال:</b><p>الإرسال من Gmail أو Outlook لا يضمن وصول الرسائل إلى Primary Inbox. تظل سياسات المزود، وحصصه، وجودة القائمة، والمصادقة، والمحتوى عوامل مؤثرة. حد MailForge اليومي هو 500 رسالة لكل مساحة عمل خلال 24 ساعة، والرصيد مشترك بين Gmail وOutlook داخل المساحة نفسها (متحقق على المنصة الحية، 5 ديسمبر 2026)، ويجب دائمًا احترام الحد الأقل الذي يفرضه مزود البريد.</p></div></div>
     </section>
@@ -975,7 +975,6 @@
       <div class="section-head reveal">
         <span class="eyebrow" data-en="Unit economics and projections">اقتصاد الوحدة والتوقعات</span>
         <h2 data-en="Every workspace leaves 180 EGP a month.">كل مساحة بتسيب 180 جنيه في الشهر.</h2>
-        <p data-en="A calculation on written assumptions, not a result. CAC, churn and LTV do not exist yet because there are no customers.">حساب على افتراضات مكتوبة، مش نتيجة. الـCAC والـChurn والـLTV لسه غير موجودين لأن مفيش عملاء.</p>
       </div>
       <div class="econ-grid reveal">
         <article class="econ-card"><strong>180 <i data-en="EGP">جنيه</i></strong><span data-en="Monthly contribution per workspace">مساهمة المساحة شهريًا</span><small data-en="200 EGP price minus 20 EGP variable cost.">200 جنيه سعر − 20 جنيه تكلفة متغيرة.</small></article>
@@ -1008,7 +1007,6 @@
         <p data-en="Confirmed on 7 December 2026 — these are the numbers we answer with when someone asks what we have actually done.">متحقق منها 7 ديسمبر 2026 — دي الأرقام اللي بنجاوب بيها لو حد سأل «إيه اللي عملتوه فعلًا؟»</p>
       </div>
       <div class="ev-grid reveal">
-        <article class="ev-card"><strong>0</strong><b data-en="Paying customers">عميل دافع</b><small data-en="No revenue and no real payment test yet.">مفيش إيراد ولا اختبار دفع حقيقي.</small></article>
         <article class="ev-card"><strong>26</strong><b data-en="External emails">إيميل خارجي</b><small data-en="17 agencies, 5 training centers, 4 CRM companies.">17 وكالة، 5 مراكز تدريب، 4 شركات CRM.</small></article>
         <article class="ev-card"><strong>0</strong><b data-en="Replies">رد على الإيميلات</b><small data-en="And no documented customer interview.">وصفر مقابلة عميل موثقة.</small></article>
         <article class="ev-card"><strong>739</strong><b data-en="Successful tests">اختبار ناجح</b><small data-en="On the working build, before any deploy.">على النسخة الشغالة، من غير نشر (deploy) لسه.</small></article>
@@ -1083,7 +1081,6 @@
         <details><summary>ما الذي تقدمه أدوات AI داخل كل خطوة؟</summary><p>تشمل المساعدة اقتراح عناوين بديلة، تقصير نص الرسالة، وتحسين الصياغة ونبرة الصوت بالعربية الفصحى أو باللهجات المناسبة. وتظل المخرجات قابلة للمراجعة البشرية؛ كما أن اقتراح العناوين لا يضمن الوصول إلى Inbox.</p></details>
         <details><summary>هل توجد حزم قوالب مدفوعة داخل المنصة؟</summary><p>نعم، المتجر المدمج داخل شاشة الاشتراكات والفواتير يعرض حزمة الشركات الأساسية بسعر 199 ج.م، وحزمة الشركات الاحترافية بسعر 399 ج.م، والحزمة الشاملة وسلاسل المتابعة بسعر 699 ج.م. الدفع يدوي حاليًا (إنستاباي أو فوري أو أورانج كاش أو تحويل بنكي عبر بنك مصر، والدفع بالبطاقة غير متاح)، ويعتمد التفعيل على موافقة الإدارة.</p></details>
         <details><summary>هل يمكن تثبيت MailForge على الهاتف؟</summary><p>تدعم تجربة المنتج التثبيت كتطبيق ويب تقدمي PWA على المتصفحات والأجهزة المتوافقة، مع شاشة بداية مخصصة وآلية تخزين مؤقت للموارد المسموح بها.</p></details>
-        <details><summary>هل MailForge متاحة تجاريًا ولديها عملاء مدفوعون؟</summary><p>وفق الحالة التي قدمها صاحب المشروع عند إعداد هذه النسخة: المنتج في مرحلة التطوير، لا يوجد عملاء حاليون، وقد أُجريت اختبارات إرسال داخلية عبر Gmail وOutlook. لا توجد Traction تجارية مثبتة في هذه المادة.</p></details>
         <details><summary>ما القطاع الأول المقترح للإطلاق؟</summary><p>مراكز التدريب والأكاديميات هي أول قطاع مستهدف، لأن رحلة الطالب توفر استخدامات متكررة للترحيب والتذكير والمتابعة والتقييم.</p></details>
       </div>
     </section>
@@ -1121,10 +1118,10 @@
 
   <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
   <div class="mf-float-cta-wrap" id="mfFloatCta"><a class="btn btn-primary mf-float-cta" href="https://mailforge-skillak.com" target="_blank" rel="noopener">جرّب MailForge الآن <span>↗</span></a><button class="mf-cta-x" type="button" aria-label="إخفاء الزر" title="إخفاء الزر">✕</button><button class="mf-cta-open" type="button" aria-label="إظهار زر التجربة" title="إظهار زر التجربة">↗</button></div>
-  <script src="script.js?v=20261207-27"></script>
-  <script src="enhance.js?v=20261207-27" defer></script>
-  <script src="enhance2.js?v=20261207-27" defer></script>
-  <script src="present-cine.js?v=20261207-27" defer></script>
-  <script src="present-10.js?v=20261207-27" defer></script>
+  <script src="script.js?v=20261207-28"></script>
+  <script src="enhance.js?v=20261207-28" defer></script>
+  <script src="enhance2.js?v=20261207-28" defer></script>
+  <script src="present-cine.js?v=20261207-28" defer></script>
+  <script src="present-10.js?v=20261207-28" defer></script>
 </body>
-                                                         </html>
+                                                                                                                                                                                                                                                         </html>
