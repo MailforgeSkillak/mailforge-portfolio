@@ -4,6 +4,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => RM.matches;
+  // also runs inside the newer presentation player (present-10.js sets .pp10-on)
+  const isPres = () => document.body.classList.contains('presenting') || document.body.classList.contains('pp10-on');
 
   /* ---------- 1. dedicated presentation cover (opening page) ---------- */
   const BUILD = (() => {
@@ -168,24 +170,30 @@
     a2.onfinish = () => m.remove();
   };
   addEventListener('pointerdown', e => {
-    if (!document.body.classList.contains('presenting') || coverEl) return;
+    if (!isPres() || coverEl) return;
     if (e.target.closest('.pres-bar,.pres-panel,.pres-tools,.pfx-pet,a,button,input,select,textarea,summary,label,[role="button"]')) return;
     burst(e.clientX, e.clientY);
   }, { passive: true });
 
   /* ---------- 4. watch presentation state + slide changes ---------- */
-  let wasOn = false, curSlide = null;
+  let wasOn = false, curSlide = null, wasPp10 = false;
   new MutationObserver(() => {
     const on = document.body.classList.contains('presenting');
     if (on && !wasOn) { curSlide = null; playCover(); }
     if (!on && wasOn) { removeCover(); curSlide = null; killPet(); clearBurst(); deliveredTotal = 0; burstGen++; }
     wasOn = on;
+    // newer player (present-10.js): no cover of its own, but the envelope pet
+    // and the closing cannon run the same way they did in the old show
+    const pp10 = document.body.classList.contains('pp10-on');
+    if (pp10 && !wasPp10) { curSlide = null; setTimeout(maybePet, 600); }
+    if (!pp10 && wasPp10) { curSlide = null; killPet(); clearBurst(); deliveredTotal = 0; burstGen++; }
+    wasPp10 = pp10;
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
   new MutationObserver(ms => {
     for (const m of ms) {
       const t = m.target;
-      if (!t.matches || !t.matches('main > section') || !t.classList.contains('pres-cur') || t === curSlide) continue;
+      if (!t.matches || !t.matches('main > section') || !(t.classList.contains('pres-cur') || t.classList.contains('pp10-active')) || t === curSlide) continue;
       const fwd = t.style.getPropertyValue('--dir').trim() === '40px';
       const had = !!curSlide;
       curSlide = t;
@@ -212,7 +220,7 @@
   const clearBurst = () => { clearTimeout(burstTimer); burstTimer = null; burstEls.forEach(e => e.remove()); burstEls = []; };
   const finalBurst = withCannon => {
     clearBurst();
-    if (!deliveredTotal || !document.body.classList.contains('presenting')) return;
+    if (!deliveredTotal || !isPres()) return;
     // cannon assembly: the delivery tray is the cannon's body - the barrel
     // rises out of the box opening, muzzle up-left, so it reads as one object. Shown on the last two slides, fires on the
     // last one only. Silent by request; reduced-motion gets the still assembly.
@@ -326,7 +334,7 @@
   const petStat = i => PET_STATS[i % PET_STATS.length][document.documentElement.lang === 'en' ? 1 : 0];
 
   function spawnPet() {
-    if (pet || reduced() || !document.body.classList.contains('presenting')) return;
+    if (pet || reduced() || !isPres()) return;
     const el = document.createElement('div');
     el.className = 'pfx-pet';
     el.innerHTML = '<div class="pp-body"></div><div class="pp-letter"><b></b></div><div class="pp-flap"></div><div class="pp-stamp"></div>';
@@ -523,7 +531,7 @@
     return !!pet;
   };
   function maybePet() {
-    if (!document.body.classList.contains('presenting')) return;
+    if (!isPres()) return;
     const want = petWant === null ? petDefaultOn() : petWant;
     if (want) spawnPet();
     syncPetBar();
