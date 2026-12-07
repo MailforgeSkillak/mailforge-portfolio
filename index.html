@@ -16,12 +16,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>window.__MF_BUILD="20261207-3";</script>
-  <link rel="stylesheet" href="styles.css?v=20261207-3">
-  <link rel="stylesheet" href="enhance.css?v=20261207-3">
-  <link rel="stylesheet" href="enhance2.css?v=20261207-3">
-  <link rel="stylesheet" href="polish.css?v=20261207-3">
-  <link rel="stylesheet" href="present-fx.css?v=20261207-3">
+  <script>window.__MF_BUILD="20261207-4";</script>
+  <link rel="stylesheet" href="styles.css?v=20261207-4">
+  <link rel="stylesheet" href="enhance.css?v=20261207-4">
+  <link rel="stylesheet" href="enhance2.css?v=20261207-4">
+  <link rel="stylesheet" href="polish.css?v=20261207-4">
+  <link rel="stylesheet" href="present-fx.css?v=20261207-4">
 
   <style>
     /* MailForge feature update layer — scoped to avoid changing the existing V7 design */
@@ -75,6 +75,8 @@
     @media(max-width:620px){.mf-metrics{width:calc(100% - 32px);margin-top:0}.mf-metric-grid,.mf-template-grid,.mf-blueprint-grid,.mf-step-ai-grid,.mf-store-grid,.mf-pwa-grid{grid-template-columns:1fr}.mf-metric{padding:18px}.mf-card{padding:19px}.mf-intro-band{align-items:flex-start;flex-direction:column}.mf-big-count{font-size:24px}.mf-human-gate{padding:15px}}
 
   .mf-float-cta{box-shadow:0 14px 38px rgba(0,0,0,.35)}.mf-float-cta-wrap{position:fixed;left:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:8px}.mf-cta-x,.mf-cta-open{width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(13,19,33,.85);color:#c9d8f5;font-size:11px;cursor:pointer;display:grid;place-items:center;padding:0;transition:.2s}.mf-cta-x:hover,.mf-cta-open:hover{color:#fff;border-color:rgba(255,255,255,.6)}.mf-cta-open{display:none;width:44px;height:44px;font-size:17px;background:linear-gradient(135deg,#2563eb,#00a6f4);color:#fff;border:0;box-shadow:0 10px 26px rgba(37,99,235,.4)}.mf-float-cta-wrap.mf-cta-min .mf-float-cta,.mf-float-cta-wrap.mf-cta-min .mf-cta-x{display:none}.mf-float-cta-wrap.mf-cta-min .mf-cta-open{display:grid}@media(max-width:760px){.mf-float-cta-wrap{left:14px;bottom:14px}.mf-float-cta{padding:11px 16px;font-size:13px}body{padding-bottom:74px}}
+.ai-grid-note{margin:0 0 10px;font-size:12px;color:#9db4d4}
+.ai-local-badge{display:inline-block;margin:6px 0 0;padding:2px 9px;border-radius:999px;font-size:10.5px;font-style:normal;font-weight:700;letter-spacing:.02em;color:#f5c76a;background:rgba(245,199,106,.12);border:1px solid rgba(245,199,106,.35)}
   </style>
 
 </head>
@@ -470,15 +472,16 @@
           </div>
         </div>
         <div class="ai-tools-area reveal reveal-delay">
-          <div class="ai-filter" role="tablist" aria-label="تصنيف أدوات الذكاء الاصطناعي">
+          <div class="ai-filter" role="tablist" aria-label="تصنيف الأدوات">
             <button class="ai-filter-btn active" data-filter="all">الكل</button><button class="ai-filter-btn" data-filter="strategy">التخطيط</button><button class="ai-filter-btn" data-filter="content">المحتوى</button><button class="ai-filter-btn" data-filter="safety">الإرسال</button><button class="ai-filter-btn" data-filter="insight">التحليل</button>
           </div>
+          <p class="ai-grid-note">11 أداة موصولة بالموديل، وواحدة بقواعد محلية (فحص الرسالة قبل الإرسال).</p>
           <div class="ai-tool-grid" id="aiToolGrid">
             <article class="ai-tool" data-category="strategy"><span>01</span><div><h3>AI Campaign Planner</h3><p>تحويل فكرة عامة إلى خطة حملة وسلسلة بريدية متعددة الخطوات.</p></div></article>
             <article class="ai-tool" data-category="strategy"><span>02</span><div><h3>AI Audience Suggester</h3><p>اقتراح الشرائح المناسبة وفق بيانات الجمهور وسجل التفاعل المتاح.</p></div></article>
             <article class="ai-tool" data-category="content"><span>03</span><div><h3>AI Template Designer</h3><p>إنشاء مسودة قالب متجاوب من وصف موضوع الرسالة والهدف.</p></div></article>
             <article class="ai-tool" data-category="content"><span>04</span><div><h3>AI Email Content Generator &amp; Polisher</h3><p>كتابة المحتوى وتحسين الصياغة والأسلوب وتصحيح النصوص.</p></div></article>
-            <article class="ai-tool" data-category="safety"><span>05</span><div><h3>Inbox Guard / Spam Shield</h3><p>فحص إرشادي لمحتوى الرسالة واقتراح بدائل لعبارات قد تثير الانتباه، ويكمله «فحص الرسالة قبل الإرسال» الذي يعرض درجة من 100 وقائمة فحوصات واقتراحات.</p></div></article>
+            <article class="ai-tool" data-category="safety"><span>05</span><div><h3>Inbox Guard / Spam Shield</h3><em class="ai-local-badge">قواعد محلية — مش AI</em><p>فحص إرشادي لمحتوى الرسالة واقتراح بدائل لعبارات قد تثير الانتباه، ويكمله «فحص الرسالة قبل الإرسال» الذي يعرض درجة من 100 وقائمة فحوصات واقتراحات.</p></div></article>
             <article class="ai-tool" data-category="insight"><span>06</span><div><h3>AI Performance Analyst</h3><p>تلخيص مؤشرات الحملة واقتراح ما يمكن تحسينه في المرة التالية.</p></div></article>
             <article class="ai-tool" data-category="content"><span>07</span><div><h3>Subject Line &amp; Preheader Generator</h3><p>اقتراح عناوين وPreheaders متعددة للاختبار والتحسين.</p></div></article>
             <article class="ai-tool" data-category="content"><span>08</span><div><h3>Bilingual Translator &amp; Localizer</h3><p>المساعدة في تحويل المحتوى بين العربية والإنجليزية ومراعاة اتجاه النص.</p></div></article>
@@ -941,12 +944,12 @@
 
   <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
   <div class="mf-float-cta-wrap" id="mfFloatCta"><a class="btn btn-primary mf-float-cta" href="https://mailforge-skillak.com" target="_blank" rel="noopener">جرّب MailForge الآن <span>↗</span></a><button class="mf-cta-x" type="button" aria-label="إخفاء الزر" title="إخفاء الزر">✕</button><button class="mf-cta-open" type="button" aria-label="إظهار زر التجربة" title="إظهار زر التجربة">↗</button></div>
-  <script src="script.js?v=20261207-3"></script>
-  <script src="enhance.js?v=20261207-3" defer></script>
-  <script src="enhance2.js?v=20261207-3" defer></script>
-  <script src="present-fx.js?v=20261207-3" defer></script>
-  <script src="present-cine.js?v=20261207-3" defer></script>
-  <script src="three-bundle.js?v=20261207-3" defer></script>
-  <script src="present-cine3d.js?v=20261207-3" defer></script>
+  <script src="script.js?v=20261207-4"></script>
+  <script src="enhance.js?v=20261207-4" defer></script>
+  <script src="enhance2.js?v=20261207-4" defer></script>
+  <script src="present-fx.js?v=20261207-4" defer></script>
+  <script src="present-cine.js?v=20261207-4" defer></script>
+  <script src="three-bundle.js?v=20261207-4" defer></script>
+  <script src="present-cine3d.js?v=20261207-4" defer></script>
 </body>
-  </html>
+                                                                                                                                                                                                                                                                                                      </html>
