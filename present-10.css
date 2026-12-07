@@ -22,3 +22,12 @@ body.pp10-on .pp10-dots{display:flex;gap:6px;margin-inline-start:auto}
 .pp10-btn:hover{background:rgba(111,176,255,.25)}
 .pp10-open{display:inline-flex;align-items:center;gap:7px}
 @media(max-width:700px){.pp10-phase{max-width:44vw;font-size:11px}.pp10-count{display:none}}
+
+/* deck mode shows only the slide, the top bar and the intro film */
+body.pp10-on > *:not(section):not(.pp10-hud):not(.pfx-cover){display:none!important}
+body.pp10-on section.pp10-active .hero-actions{display:none!important}
+body.pp10-on section.pp10-active .live-pill,body.pp10-on section.pp10-active .back-to-top{display:none!important}
+body.pp10-on .pfx-cover{z-index:8990}
+body.pp10-on .pfx-cover .pfx-cv-start,body.pp10-on .pfx-cover .pfx-cv-hint,
+body.pp10-on .pfx-cover .pfx-cv-skip,body.pp10-on .pfx-cover .pfx-cv-build,
+body.pp10-on .pfx-cover .pfx-cv-exit{display:none!important}
