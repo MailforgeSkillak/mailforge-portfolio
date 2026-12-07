@@ -24,8 +24,9 @@ body.pp10-on .pp10-dots{display:flex;gap:6px;margin-inline-start:auto}
 @media(max-width:700px){.pp10-phase{max-width:44vw;font-size:11px}.pp10-count{display:none}}
 
 /* deck mode shows only the slide, the top bar and the intro film */
-body.pp10-on > *:not(section):not(.pp10-hud):not(.pfx-cover){display:none!important}
-body.pp10-on section.pp10-active .hero-actions{display:none!important}
+body.pp10-on .fx-progress,body.pp10-on .site-header,body.pp10-on .jump-bar,
+body.pp10-on footer,body.pp10-on .back-to-top{display:none!important}
+body.pp10-on .hero-actions,body.pp10-on .scroll-hint,body.pp10-on .live-pill{display:none!important}
 body.pp10-on section.pp10-active .live-pill,body.pp10-on section.pp10-active .back-to-top{display:none!important}
 body.pp10-on .pfx-cover{z-index:8990}
 body.pp10-on .pfx-cover .pfx-cv-start,body.pp10-on .pfx-cover .pfx-cv-hint,
