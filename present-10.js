@@ -24,7 +24,6 @@
     { id: 'pwa', phase: 2 },
     { id: 'competition', phase: 3 },
     { id: 'positioning', phase: 3 },
-    { id: 'moat', phase: 3 },
     { id: 'business', phase: 4 },
     { id: 'business-model', phase: 4 },
     { id: 'economics', phase: 4 },
