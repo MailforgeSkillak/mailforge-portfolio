@@ -53,7 +53,7 @@
   var isEN = function () { return (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0; };
   var t = function (k) { return (isEN() ? L.en : L.ar)[k]; };
 
-  var idx = 0, active = null, openBtn = null, splash = null, splashDone = false, cineStop = null;
+  var idx = 0, active = null, openBtn = null, splash = null, splashDone = false, cineStop = null, fsOwned = false;
 
   function buildSplash() {
     if (splash) return splash;
@@ -178,8 +178,17 @@
     });
   }
 
+  function enterFullscreen() {
+    try {
+      var el = document.documentElement;
+      if (document.fullscreenElement || !el.requestFullscreen) return;
+      var p = el.requestFullscreen({ navigationUI: 'hide' });
+      if (p && p.catch) p.catch(function () {});
+    } catch (err) {}
+  }
   function open() {
     document.body.classList.add('pp10-on');
+    enterFullscreen();
     if (openBtn) openBtn.style.display = 'none';
     document.body.appendChild(hud);
     if (!intro.parentNode) document.body.appendChild(intro);
@@ -189,6 +198,7 @@
   }
   function close() {
     document.body.classList.remove('pp10-on');
+    if (document.fullscreenElement) { try { document.exitFullscreen().catch(function () {}); } catch (err) {} }
     if (openBtn) openBtn.style.display = '';
     if (active) active.classList.remove('pp10-active');
     if (hud.parentNode) hud.parentNode.removeChild(hud);
@@ -200,6 +210,15 @@
     active = null;
   }
   function goTo(i) { if (i >= SLIDES.length) { close(); return; } if (i < 0) i = 0; show(i); }
+
+  // leaving fullscreen (Esc or the browser's own control) closes the deck instead of leaving a half state
+  document.addEventListener('fullscreenchange', function () {
+    if (document.fullscreenElement) { fsOwned = true; return; }
+    if (fsOwned) {
+      fsOwned = false;
+      if (document.body.classList.contains('pp10-on')) close();
+    }
+  });
 
   prevB.addEventListener('click', function () { goTo(idx - 1); });
   nextB.addEventListener('click', function () { goTo(idx + 1); });
