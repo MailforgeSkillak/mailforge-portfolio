@@ -189,7 +189,7 @@ function renderJourney(index) {
 $$('.journey-step').forEach(button => button.addEventListener('click', () => renderJourney(Number(button.dataset.step))));
 $('#journeyPrev')?.addEventListener('click', () => renderJourney(activeJourneyStep - 1));
 $('#journeyNext')?.addEventListener('click', () => renderJourney(activeJourneyStep === journeyData.length - 1 ? 0 : activeJourneyStep + 1));
-renderJourney(0);
+if ($('#journeyCounter')) renderJourney(0);
 
 // Screenshot lightbox
 const lightbox = $('#lightbox');
