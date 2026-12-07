@@ -326,3 +326,11 @@ img{height:auto}
 .ai-table td em{display:block;font-style:normal;font-size:10.5px;line-height:1.85;color:#93a8c6}
 .ai-table code{display:inline-block;font:10px var(--latin);color:#a8d8ff;background:rgba(56,132,255,.1);border:1px solid rgba(86,142,235,.2);border-radius:7px;padding:4px 7px;line-height:1.6}
 @media(max-width:760px){.ai-table-wrap{border:0;background:none;overflow:visible}.ai-table{min-width:0;display:block}.ai-table thead{display:none}.ai-table tbody{display:block}.ai-table tr{display:block;border:1px solid var(--line);border-radius:14px;background:rgba(18,31,55,.72);margin-bottom:10px;padding:4px}.ai-table td{display:block;border:0;padding:8px 13px}.ai-table td[data-label]:before{content:attr(data-label);display:block;font-size:9px;color:#7f9ac0;margin-bottom:3px}.ai-table .ai-n{width:auto}}
+
+/* product-tour extras: real screenshots below the journey order */
+.gallery-extras{margin-top:24px}
+.gallery-extras-head{display:flex;align-items:center;gap:12px;margin-bottom:13px;color:#edf4ff;font-size:13px}
+.gallery-extras-head .eyebrow{color:#6fa3ef}
+.gallery-extras-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:160px;gap:14px}
+@media(max-width:1000px){.gallery-extras-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:145px}}
+@media(max-width:760px){.gallery-extras-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:135px}}
