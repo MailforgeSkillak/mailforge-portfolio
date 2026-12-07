@@ -185,7 +185,7 @@
     // newer player (present-10.js): no cover of its own, but the envelope pet
     // and the closing cannon run the same way they did in the old show
     const pp10 = document.body.classList.contains('pp10-on');
-    if (pp10 && !wasPp10) { curSlide = null; setTimeout(maybePet, 600); }
+    if (pp10 && !wasPp10) { curSlide = null; killPet(); }
     if (!pp10 && wasPp10) { curSlide = null; killPet(); clearBurst(); deliveredTotal = 0; burstGen++; }
     wasPp10 = pp10;
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -220,7 +220,9 @@
   const clearBurst = () => { clearTimeout(burstTimer); burstTimer = null; burstEls.forEach(e => e.remove()); burstEls = []; };
   const finalBurst = withCannon => {
     clearBurst();
-    if (!deliveredTotal || !isPres()) return;
+    if (!isPres()) return;
+    // no delivery game means no count to show; the cannon still fires on the last slide
+    if (!withCannon && !deliveredTotal) return;
     // cannon assembly: the delivery tray is the cannon's body - the barrel
     // rises out of the box opening, muzzle up-left, so it reads as one object. Shown on the last two slides, fires on the
     // last one only. Silent by request; reduced-motion gets the still assembly.
@@ -228,14 +230,18 @@
     cannon.className = 'pfx-cannon';
     cannon.innerHTML =
       '<div class="pc-barrel"><div class="pc-muzzle"></div></div>' +
-      '<div class="pfx-tray counted pfx-tray-final"><div class="pt-glow" style="opacity:1"></div><div class="pt-slot"></div><div class="pt-box"></div><div class="pt-count">' + deliveredTotal + '</div></div>';
+      '<div class="pfx-tray pfx-tray-final' + (deliveredTotal ? ' counted' : '') + '"><div class="pt-glow" style="opacity:1"></div><div class="pt-slot"></div><div class="pt-box"></div>' +
+      (deliveredTotal ? '<div class="pt-count">' + deliveredTotal + '</div>' : '') + '</div>';
     document.body.append(cannon); burstEls.push(cannon);
-    const cap = document.createElement('div');
-    cap.className = 'pc-delivered';
-    cap.textContent = document.documentElement.lang === 'en' ? deliveredTotal + (deliveredTotal === 1 ? ' message delivered' : ' messages delivered') : 'وصلت ' + deliveredTotal + ' رسالة';
-    cannon.append(cap);
+    if (deliveredTotal) {
+      const cap = document.createElement('div');
+      cap.className = 'pc-delivered';
+      cap.textContent = document.documentElement.lang === 'en' ? deliveredTotal + (deliveredTotal === 1 ? ' message delivered' : ' messages delivered') : 'وصلت ' + deliveredTotal + ' رسالة';
+      cannon.append(cap);
+    }
     if (reduced()) return;
-    cannon.querySelector('.pt-count').animate(
+    const cntEl = cannon.querySelector('.pt-count');
+    if (cntEl) cntEl.animate(
       [{ transform: 'scale(.4)' }, { transform: 'scale(1.45)', offset: .55 }, { transform: 'scale(1)' }],
       { duration: 620, easing: 'cubic-bezier(.2,.9,.3,1.4)' });
     const mz = cannon.querySelector('.pc-muzzle').getBoundingClientRect();
@@ -334,7 +340,8 @@
   const petStat = i => PET_STATS[i % PET_STATS.length][document.documentElement.lang === 'en' ? 1 : 0];
 
   function spawnPet() {
-    if (pet || reduced() || !isPres()) return;
+    // user request (8 Dec): the moving envelope and its tray are off inside the presentation player
+    if (pet || reduced() || !isPres() || document.body.classList.contains('pp10-on')) return;
     const el = document.createElement('div');
     el.className = 'pfx-pet';
     el.innerHTML = '<div class="pp-body"></div><div class="pp-letter"><b></b></div><div class="pp-flap"></div><div class="pp-stamp"></div>';
@@ -535,7 +542,7 @@
     return !!pet;
   };
   function maybePet() {
-    if (!isPres()) return;
+    if (!isPres() || document.body.classList.contains('pp10-on')) return;
     const want = petWant === null ? petDefaultOn() : petWant;
     if (want) spawnPet();
     syncPetBar();
