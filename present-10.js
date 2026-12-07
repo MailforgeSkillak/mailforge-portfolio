@@ -6,41 +6,41 @@
   'use strict';
   var SLIDES = [
     { id: '__hero', phase: 0 },
-    { id: 'story', phase: 0 },
     { id: 'problem-deep', phase: 0 },
     { id: 'market', phase: 0 },
     { id: 'audience', phase: 0 },
-    { id: 'competition', phase: 0 },
-    { id: 'positioning', phase: 0 },
-    { id: 'moat', phase: 0 },
     { id: 'solution', phase: 1 },
     { id: 'platform', phase: 1 },
+    { id: 'product-tour', phase: 1 },
     { id: 'catalog', phase: 1 },
-    { id: 'ai', phase: 1 },
-    { id: 'ai-details', phase: 1 },
     { id: 'templates', phase: 1 },
     { id: 'template-store', phase: 1 },
     { id: 'blueprints', phase: 1 },
     { id: 'sending-lifecycle', phase: 1 },
     { id: 'smart-followups', phase: 1 },
-    { id: 'technology', phase: 1 },
-    { id: 'pwa', phase: 1 },
-    { id: 'product-tour', phase: 1 },
-    { id: 'business', phase: 2 },
-    { id: 'business-model', phase: 2 },
-    { id: 'economics', phase: 2 },
+    { id: 'ai', phase: 2 },
+    { id: 'ai-details', phase: 2 },
+    { id: 'technology', phase: 2 },
+    { id: 'pwa', phase: 2 },
+    { id: 'competition', phase: 3 },
+    { id: 'positioning', phase: 3 },
+    { id: 'moat', phase: 3 },
     { id: 'evidence', phase: 3 },
+    { id: 'business', phase: 4 },
+    { id: 'business-model', phase: 4 },
+    { id: 'economics', phase: 4 },
     { id: 'roadmap', phase: 4 },
     { id: 'expansion', phase: 4 },
+    { id: 'story', phase: 4 },
     { id: 'faq', phase: 4 },
     { id: 'closing', phase: 4 }
   ];
   var PHASES = [
     { ar: 'المشكلة والسوق', en: 'Problem and market' },
-    { ar: 'المنتج والـAI', en: 'Product and AI' },
-    { ar: 'التسعير والبزنس موديل', en: 'Pricing and business model' },
-    { ar: 'الأدلة والأرقام', en: 'Evidence and numbers' },
-    { ar: 'خارطة الطريق والختام', en: 'Roadmap and closing' }
+    { ar: 'الحل والمنتج', en: 'Solution and product' },
+    { ar: 'الذكاء والتقنية', en: 'AI and technology' },
+    { ar: 'المنافسة والأدلة', en: 'Competition and evidence' },
+    { ar: 'البزنس والطلب', en: 'Business and the ask' }
   ];
   var L = {
     ar: { open: 'وضع العرض', exit: 'خروج', prev: 'السابق', next: 'التالي', of: 'من',
@@ -145,11 +145,36 @@
     prevB.textContent = t('prev'); nextB.textContent = t('next'); exitB.textContent = t('exit');
   }
 
+
+  function renumber() {
+    SLIDES.forEach(function (sl, i) {
+      if (sl.id.charAt(0) === '_') return;
+      var sec = document.getElementById(sl.id);
+      if (!sec) return;
+      var eb = sec.querySelector('.eyebrow');
+      if (!eb) return;
+      if (eb.dataset.orig == null) eb.dataset.orig = eb.textContent;
+      var rest = eb.dataset.orig.replace(/^\s*\d+\s*\/\s*/, '');
+      var n = (i + 1) < 10 ? '0' + (i + 1) : '' + (i + 1);
+      eb.textContent = n + ' / ' + rest;
+    });
+  }
+  function restoreNumbers() {
+    SLIDES.forEach(function (sl) {
+      if (sl.id.charAt(0) === '_') return;
+      var sec = document.getElementById(sl.id);
+      if (!sec) return;
+      var eb = sec.querySelector('.eyebrow');
+      if (eb && eb.dataset.orig != null) eb.textContent = eb.dataset.orig;
+    });
+  }
+
   function open() {
     document.body.classList.add('pp10-on');
     if (openBtn) openBtn.style.display = 'none';
     document.body.appendChild(hud);
     if (!intro.parentNode) document.body.appendChild(intro);
+    renumber();
     idx = 0; paint();
     playSplash();
   }
@@ -161,6 +186,7 @@
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
     splashDone = true;
     document.removeEventListener('keydown', splashKey, true);
+    restoreNumbers();
     active = null;
   }
   function goTo(i) { if (i >= SLIDES.length) { close(); return; } if (i < 0) i = 0; show(i); }
