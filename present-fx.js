@@ -360,7 +360,7 @@
     const W = () => innerWidth - 86, H = () => innerHeight - 70;
     const WPS = EN
       ? [[.86, .14], [.88, .6], [.74, .78], [.9, .4], [.78, .2], [.64, .88]]
-      : [[.12, .16], [.86, .14], [.88, .68], [.5, .1], [.14, .72], [.6, .82]];
+      : [[.1, .16], [.14, .72], [.08, .48], [.22, .3], [.28, .82], [.06, .62]];
     let wpIdx = 0;
     const nextWp = () => { wpIdx = (wpIdx + 1 + ((Math.random() * (WPS.length - 1)) | 0)) % WPS.length; const w = WPS[wpIdx]; st.wp = [w[0] * W(), w[1] * H()]; };
     nextWp();
