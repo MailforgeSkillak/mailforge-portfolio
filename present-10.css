@@ -1,0 +1,30 @@
+/* MailForge: 10-minute presentation mode (timed walkthrough of the page sections) */
+body.pp10-on{overflow:hidden}
+body.pp10-on section:not(.pp10-active){display:none!important}
+body.pp10-on section.pp10-active{display:block!important;position:fixed;inset:0;z-index:60;overflow:auto;background:#070f1d;padding:78px 26px 54px;margin:0;max-width:none;width:auto}
+body.pp10-on section.pp10-active .reveal{opacity:1!important;transform:none!important;animation:none!important}
+body.pp10-on .site-header,body.pp10-on .jump-bar,body.pp10-on footer,body.pp10-on .back-to-top,
+body.pp10-on .mf-float-cta-wrap,body.pp10-on .floating-cta,body.pp10-on .pp10-open,
+body.pp10-on [class*="float-cta"],body.pp10-on [class*="floating"]{display:none!important}
+.pp10-intro{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:radial-gradient(120% 100% at 50% 0%,#0d1e36 0%,#070f1d 70%);padding:80px 26px 60px;text-align:center}
+body.pp10-on .pp10-intro.pp10-active{display:flex}
+.pp10-intro-in{max-width:940px}
+.pp10-intro .q{font-size:clamp(26px,3.6vw,46px)!important;line-height:1.5;color:#eaf2ff;margin:0 0 18px;font-weight:800}
+.pp10-intro .n{font-size:clamp(16px,1.8vw,22px)!important;color:#6fb0ff;margin:0}
+.pp10-hud{position:fixed;inset-inline:0;top:0;z-index:70;display:none;align-items:center;gap:14px;padding:10px 16px;background:rgba(6,14,26,.92);border-bottom:1px solid rgba(145,177,229,.18);backdrop-filter:blur(8px);font-size:12px;color:#c3d3ea}
+body.pp10-on .pp10-hud{display:flex}
+.pp10-phase{font-weight:800;color:#eaf2ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.pp10-clock{font-variant-numeric:tabular-nums;font-weight:800;color:#6fb0ff;white-space:nowrap}
+.pp10-left{font-variant-numeric:tabular-nums;white-space:nowrap;padding:2px 9px;border-radius:999px;border:1px solid rgba(62,207,142,.4);color:#3ecf8e}
+.pp10-left.is-over{border-color:rgba(255,99,99,.5);color:#ff7b7b}
+.pp10-count{color:#8fa6c8;white-space:nowrap}
+.pp10-bar{position:fixed;inset-inline:0;top:0;height:3px;z-index:71;background:rgba(145,177,229,.15);display:none}
+body.pp10-on .pp10-bar{display:block}
+.pp10-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6fb0ff,#3ecf8e);transition:width .3s linear}
+.pp10-dots{display:flex;gap:6px;margin-inline-start:auto}
+.pp10-dots button{width:26px;height:6px;border-radius:99px;border:0;background:rgba(145,177,229,.28);cursor:pointer;padding:0}
+.pp10-dots button.on{background:#6fb0ff}
+.pp10-btn{background:rgba(145,177,229,.14);border:1px solid rgba(145,177,229,.3);color:#eaf2ff;border-radius:10px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+.pp10-btn:hover{background:rgba(111,176,255,.25)}
+.pp10-open{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:700px){.pp10-phase{max-width:44vw;font-size:11px}.pp10-count{display:none}}
