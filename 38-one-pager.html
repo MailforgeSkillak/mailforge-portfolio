@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MailForge by Skillak — ملخص من صفحة واحدة</title>
+<link rel="icon" href="assets/mailforge-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2563eb;--sky:#4c8dff;--cyan:#22d3ee;--night:#080d1b;--ink:#0f1b33;--muted:#5a6b86}
+*{box-sizing:border-box}body{margin:0;background:#e9eef7;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:var(--ink);line-height:1.75}
+.bar{position:sticky;top:0;display:flex;gap:10px;justify-content:center;padding:12px;background:var(--night)}
+.bar button,.bar a{font:600 13px inherit;font-family:inherit;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none}
+.bar a{background:rgba(255,255,255,.1)}
+.page{width:210mm;min-height:297mm;margin:18px auto;background:#fff;box-shadow:0 12px 40px rgba(10,20,50,.18);padding:14mm 14mm 12mm}
+.head{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#0b1427,#10305f);color:#fff}
+.head img{width:52px;height:52px;border-radius:12px}.head h1{margin:0;font-size:22px}.head p{margin:2px 0 0;font-size:12px;color:#bcd2f7}
+.lead{font-size:13.5px;margin:14px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.stats div{border:1px solid #dbe5f5;border-radius:12px;padding:10px;text-align:center;background:#f5f8ff}
+.stats b{display:block;font:800 22px Inter,sans-serif;color:var(--blue)}.stats span{font-size:11px;color:var(--muted)}
+h2{font-size:14px;margin:14px 0 6px;color:var(--blue);border-bottom:2px solid #e3ecfb;padding-bottom:4px}
+ul{margin:0;padding-inline-start:18px;font-size:12px}li{margin-bottom:3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{margin-top:12px;font-size:10.5px;color:var(--muted);border:1px dashed #c9d7ee;border-radius:10px;padding:8px 10px}
+.foot{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:var(--muted)}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none;width:auto;min-height:0;padding:0}@page{size:A4;margin:12mm}}
+@media screen and (max-width:820px){.page{width:auto;min-height:0;margin:10px;padding:16px}.stats{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.head h1{font-size:18px}}
+</style></head><body>
+<div class="bar"><button onclick="window.print()">طباعة / حفظ PDF</button><a href="index.html">العودة للموقع</a></div>
+<main class="page">
+<div class="head"><img src="assets/mailforge-logo.png" alt=""><div><h1>MailForge by Skillak</h1><p>منصة تسويق بريدي ثنائية اللغة · mailforge-skillak.com</p></div></div>
+<p class="lead">كل رسالة لها رحلة، وكل رحلة تستحق نظامًا. MailForge مساحة عمل عربية/إنجليزية تساعد المتاجر والشركات وفرق الخدمات والوكالات على تصميم الحملات البريدية وتنظيم الجمهور وأتمتة المتابعة وقراءة النتائج.</p>
+<div class="stats"><div><b>146+</b><span>قالب ثنائي اللغة</span></div><div><b>12</b><span>أداة ذكاء اصطناعي</span></div><div><b>4</b><span>سيناريوهات أتمتة</span></div><div><b>2</b><span>موفرا بريد (Gmail وOutlook)</span></div></div>
+<div class="cols"><div>
+<h2>ما الذي تقدمه المنصة</h2><ul><li>مكتبة قوالب ومحرر وتصدير HTML/JSON.</li><li>حملات مع مراجعة وجدولة من الخادم (تُلتقط خلال حوالي 5 دقائق من الموعد).</li><li>جهات اتصال: استيراد Sheets وCSV وWord، منع التكرار، سلة محذوفات.</li><li>فحص الرسالة قبل الإرسال: درجة من 100 وتحسينات مقترحة.</li><li>تتبع الفتح والنقر وعدادات الارتداد.</li><li>إعادة الإرسال النظيف للرسائل المصنفة «سبام محتمل».</li></ul></div><div>
+<h2>الذكاء الاصطناعي</h2><ul><li>المزوّد: OpenAI عبر بوابة Lovable AI. الموديل الأساسي openai/gpt-6-astra، وموديل للهجات العربية openai/gpt-5.6-sol.</li><li>11 من 12 أداة موصولة بالموديل: مخطط الحملات، مصمم القوالب، مساعد الكتابة، اللهجات العربية، العناوين، تحسين التسلسلات، فحص المحتوى، اقتراح الجمهور، تحليل الحملات، Copilot، واستكشاف الشركات. والمتحقق بالاستخدام فعليًا: مصمم القوالب ومراجعة الرسالة.</li><li>فحص قابلية التسليم قواعد محلية (كلمات سبام، نسبة نص لصور، حد 102 كيلوبايت، رابط إلغاء اشتراك، SPF وDKIM وDMARC)، وتفريغ خلفية الصور يعمل داخل المتصفح.</li><li>اقتراح الجمهور يعتمد على معايير الفلترة فقط، دون إرسال بيانات جهات الاتصال للنموذج، ولا يوجد موديل مدرّب على بيانات العملاء.</li></ul>
+<h2>الإرسال</h2><ul><li>عبر حساب Gmail أو Outlook المربوط بـ OAuth 2.0.</li><li>حد يومي للإرسال تضبطه إدارة المنصة (الافتراضي 500 رسالة لكل مساحة عمل خلال 24 ساعة)، وقد تفرض Gmail وOutlook حدودًا أقل.</li></ul></div></div>
+<h2>حزم القوالب (دفعة واحدة)</h2><ul><li>الأساسية: 10 تصميمات · 199 ج.م</li><li>الاحترافية: 25 تصميمًا · 399 ج.م</li><li>الشاملة: 60 تصميمًا مع 20 رسالة سلاسل متابعة · 699 ج.م</li><li>القوالب قابلة للتعديل داخل MailForge مع ملفات للتحميل، وتبقى ملكًا للعميل لاستخدامه الخاص حتى بعد انتهاء الاشتراك.</li><li>الدفع يدوي حاليًا: إنستاباي وفوري وأورانج كاش وتحويل بنكي (بنك مصر)، وتفعّل الإدارة الحزمة بعد المراجعة. الدفع بالبطاقة غير متاح.</li></ul>
+<h2>مقارنة مختصرة (الأسعار تُقرأ تلقائيًا)</h2><div id="cmp" style="overflow-x:auto"></div><div id="cmpn" style="font-size:11px;color:#667;margin:4px 0"></div>
+<style>#cmp table{border-collapse:collapse;width:100%;font-size:12px}#cmp th,#cmp td{border:1px solid #d8e0ee;padding:5px 8px;text-align:start;vertical-align:top}#cmp th{background:#eef3ff}#cmp td b{direction:ltr;unicode-bidi:isolate;white-space:nowrap}</style>
+<script>(async()=>{try{const A=await (await fetch('auto-prices.json',{cache:'no-store'})).json();let fx=A.fx;try{const f=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();if(f.rates&&f.rates.EGP>0)fx={rate:f.rates.EGP,date:(f.time_last_update_utc||'').replace(/ \+0000$/,' UTC')}}catch(e){}
+const lim={Mailchimp:'غير موثّق',Brevo:'غير موثّق',MailerLite:'مجاني: 2,500 رسالة/شهر',ActiveCampaign:'Starter: 10,000 رسالة/شهر',GMass:'غير موثّق',Mailmeteor:'5,000 / 30,000 رسالة/شهر (Starter / Premium)',Sendy:'حدود Amazon SES','YAMM':'20 مجانًا، 400 (Gmail)، 1,500 (Workspace) يوميًا'};
+const f=n=>Math.round(n).toLocaleString('en-US');const rows=[];const provs=[...new Set(A.plans.map(p=>p.prov))];
+let h='<table><tr><th>الأداة</th><th>يبدأ من (دولار ≈ جنيه)</th><th>حد الإرسال</th></tr><tr><td><b>MailForge</b></td><td><b>200 EGP</b> / شهر (6 شهور 1,080 · سنة 1,920)</td><td>افتراضي 500 لكل مساحة عمل/24 ساعة، يضبطه الأدمن</td></tr>';
+provs.forEach(pr=>{const r=A.plans.filter(p=>p.prov===pr&&p.price>0).sort((a,b)=>a.price-b.price)[0];h+='<tr><td>'+pr+'</td><td>'+(r?'<b>$'+r.price+'</b> ≈ <b>'+f(r.price*fx.rate)+' EGP</b>'+(r.once?' مرة واحدة':' / شهر')+' <small>('+r.date+')</small>':'السعر غير مقروء تلقائيًا')+'</td><td>'+(lim[pr]||'غير موثّق')+'</td></tr>'});
+h+='<tr><td>YAMM</td><td>مجاني (20 مستلمًا يوميًا)</td><td>'+lim.YAMM+'</td></tr><tr><td>Sheets + Apps Script</td><td>مجاني</td><td>100 يوميًا (حساب عادي)، 1,500 (Workspace)</td></tr></table>';
+document.getElementById('cmp').innerHTML=h;document.getElementById('cmpn').textContent='سعر الصرف: 1 USD = '+fx.rate.toFixed(2)+' EGP · '+fx.date+' · آخر قراءة للأسعار: '+A.updated+'. «غير موثّق» تعني أننا لم نتحقق، لا أن الميزة غير موجودة. الجدول الكامل في الموقع.'}catch(e){}})()</script>
+<div class="note">ملاحظات: فحص الرسالة وتصنيف «سبام محتمل» تقديرات إرشادية وليست ضمانًا للوصول إلى Inbox. لا عملاء حاليين ولا أرقام نمو معلنة. ملخص مبني على محتوى الموقع، وبعض الخصائص التقنية من مواصفات صاحب المنتج.</div>
+<div class="foot"><span>mailforge-skillak.com</span><span>ملخص من الموقع · mailforgeskillak.github.io/mailforge-portfolio</span></div>
+</main><script>try{const c=Object.assign({},JSON.parse(localStorage.getItem('mailforgePortfolioControls')||'{}'));(async()=>{try{const r=await fetch('portfolio-content.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(!c.colors&&j.controls&&j.controls.colors)c.colors=j.controls.colors}}catch(e){}const k=c.colors,s=document.documentElement.style;if(k){if(k.primary)s.setProperty('--blue',k.primary);if(k.secondary)s.setProperty('--sky',k.secondary);if(k.accent)s.setProperty('--cyan',k.accent)}})()}catch(e){}</script><script>(function(){try{var c=JSON.parse(localStorage.getItem('mailforgePortfolioControls')||'{}');var go=function(o){if(!(Array.isArray(o)&&o.length===5))return;if(!o.every(function(v,i,a){return v>=0&&v<5&&a.indexOf(v)===i}))return;if(o.every(function(v,i){return v===i}))return;var hs=[].slice.call(document.querySelectorAll('main.page h2'));if(hs.length!==5)return;var cols=document.querySelector('.cols');var anchor=document.createComment('op');(cols||hs[0]).before(anchor);var w=hs.map(function(h,i){var d=document.createElement('div');d.className='op-block';d.dataset.op=i;var els=[h];var n=h.nextElementSibling;if(i<4){if(n&&n.tagName==='UL')els.push(n)}else{while(n&&n.tagName!=='STYLE'&&n.tagName!=='SCRIPT'){els.push(n);n=n.nextElementSibling}}els.forEach(function(e){d.append(e)});return d});var ref=anchor;o.forEach(function(i){var b=w[i];if(b){ref.after(b);ref=b}});if(cols)cols.style.display='none'};fetch('portfolio-content.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var o=c.onePagerOrder||(j&&j.controls&&j.controls.onePagerOrder);go(o)}).catch(function(){go(c.onePagerOrder)})}catch(e){}})();</script>
+</body></html>
