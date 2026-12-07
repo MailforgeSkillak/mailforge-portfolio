@@ -22,6 +22,7 @@
     { id: 'ai-details', phase: 2 },
     { id: 'competition', phase: 3 },
     { id: 'positioning', phase: 3 },
+    { id: '__plans', phase: 4 },
     { id: 'business', phase: 4 },
     { id: 'business-model', phase: 4 },
     { id: 'economics', phase: 4 },
@@ -50,6 +51,7 @@
   var t = function (k) { return (isEN() ? L.en : L.ar)[k]; };
 
   var idx = 0, active = null, openBtn = null, splash = null, splashDone = false, cineStop = null, fsOwned = false;
+  var plansSlide = null;
 
   function buildSplash() {
     if (splash) return splash;
@@ -111,8 +113,13 @@
   var nextB = el('button', 'pp10-btn', '›');
   var exitB = el('button', 'pp10-btn', '×');
   prevB.type = nextB.type = exitB.type = 'button';
+  var ctaB = el('a', 'pp10-cta');
+  ctaB.href = 'https://mailforge-skillak.com';
+  ctaB.target = '_blank';
+  ctaB.rel = 'noopener noreferrer';
+  ctaB.textContent = isEN() ? 'Try the platform now' : '\u062C\u0631\u0651\u0628 \u0627\u0644\u0645\u0646\u0635\u0629 \u0627\u0644\u0622\u0646';
   PHASES.forEach(function (p, i) { var b = el('button'); b.type = 'button'; b.title = isEN() ? p.en : p.ar; b.addEventListener('click', function () { goTo(firstOfPhase(i)); }); dots.appendChild(b); });
-  hud.appendChild(phaseEl); hud.appendChild(countEl); hud.appendChild(dots); hud.appendChild(prevB); hud.appendChild(nextB); hud.appendChild(exitB);
+  hud.appendChild(phaseEl); hud.appendChild(countEl); hud.appendChild(dots); hud.appendChild(ctaB); hud.appendChild(prevB); hud.appendChild(nextB); hud.appendChild(exitB);
 
   function firstOfPhase(p) { for (var i = 0; i < SLIDES.length; i++) if (SLIDES[i].phase === p) return i; return 0; }
 
@@ -122,6 +129,7 @@
   }
 
   function resolve(s) {
+    if (s.id === '__plans') return plansSlide;
     if (s.id === '__intro') return intro;
     if (s.id === '__hero') return document.querySelector('.hero');
     return document.getElementById(s.id);
@@ -150,13 +158,18 @@
     countEl.textContent = (idx + 1) + ' ' + t('of') + ' ' + SLIDES.length;
     Array.prototype.forEach.call(dots.children, function (b, i) { b.classList.toggle('on', i === s.phase); });
     prevB.textContent = t('prev'); nextB.textContent = t('next'); exitB.textContent = t('exit');
+    ctaB.textContent = isEN() ? 'Try the platform now' : '\u062C\u0631\u0651\u0628 \u0627\u0644\u0645\u0646\u0635\u0629 \u0627\u0644\u0622\u0646';
   }
 
 
+  function slideNode(sl) {
+    if (sl.id === '__plans') return plansSlide;
+    if (sl.id.charAt(0) === '_') return null;
+    return document.getElementById(sl.id);
+  }
   function renumber() {
     SLIDES.forEach(function (sl, i) {
-      if (sl.id.charAt(0) === '_') return;
-      var sec = document.getElementById(sl.id);
+      var sec = slideNode(sl);
       if (!sec) return;
       var eb = sec.querySelector('.eyebrow');
       if (!eb) return;
@@ -168,12 +181,92 @@
   }
   function restoreNumbers() {
     SLIDES.forEach(function (sl) {
-      if (sl.id.charAt(0) === '_') return;
-      var sec = document.getElementById(sl.id);
+      var sec = slideNode(sl);
       if (!sec) return;
       var eb = sec.querySelector('.eyebrow');
       if (eb && eb.dataset.orig != null) eb.textContent = eb.dataset.orig;
     });
+  }
+
+  var PLANS_STYLE = '<style>' +
+    '#mf-plans-slide .plans-wrap{max-width:1160px;margin-inline:auto}' +
+    '#mf-plans-slide .plans-head{max-width:780px;margin-bottom:24px}' +
+    '#mf-plans-slide .plans-kinds{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}' +
+    '#mf-plans-slide .plans-kind{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;font:700 11px var(--latin);border:1px solid rgba(145,177,229,.26);color:#9fb4d2;background:rgba(145,177,229,.06)}' +
+    '#mf-plans-slide .plans-kind.on{border-color:rgba(111,176,255,.66);background:rgba(37,99,235,.2);color:#eaf2ff}' +
+    '#mf-plans-slide .business-cards{margin-bottom:6px}' +
+    '#mf-plans-slide .business-card{padding:22px}' +
+    '#mf-plans-slide .mf-price{margin:13px 0 9px}' +
+    '#mf-plans-slide .mf-price strong{font-size:46px;line-height:1;letter-spacing:-1.5px}' +
+    '#mf-plans-slide .business-card h3{font-size:22px;margin:11px 0 4px}' +
+    '#mf-plans-slide .plans-sub{font:700 12px var(--latin);color:#8fa6c8;letter-spacing:.6px;margin:24px 0 12px}' +
+    '#mf-plans-slide .agency-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}' +
+    '#mf-plans-slide .agency-cards .business-card{padding:18px 20px}' +
+    '#mf-plans-slide .agency-cards .business-card h3{font-size:17px}' +
+    '#mf-plans-slide .agency-cards .mf-price strong{font-size:32px}' +
+    '#mf-plans-slide .agency-cards .business-card p{font-size:10px;min-height:0}' +
+    '#mf-plans-slide .agency-cards .business-card ul{margin:12px 0 0}' +
+    '@media(max-width:900px){#mf-plans-slide .business-cards,#mf-plans-slide .agency-cards{grid-template-columns:1fr}}' +
+    '</style>';
+
+  function planCard(o) {
+    return '<article class="business-card' + (o.featured ? ' featured' : '') + '">' +
+      '<div class="plan-label">' + o.label + '</div>' +
+      (o.flag ? '<div class="featured-flag">' + o.flag + '</div>' : '') +
+      '<h3>' + o.title + '</h3>' +
+      '<div class="mf-price"><strong>' + o.price + '</strong><span>' + o.unit + '</span></div>' +
+      '<p>' + o.line + '</p>' + o.ul +
+      (o.tag ? '<span class="plan-tag">' + o.tag + '</span>' : '') +
+      '</article>';
+  }
+
+  function buildPlans() {
+    var en = isEN();
+    var ul = '<ul><li>' + (en ? 'EGP only, paid manually by transfer' : 'الدفع بالجنيه فقط، يدويًا بالتحويل') +
+             '</li><li>' + (en ? 'Payment confirmed by admin' : 'تأكيد الدفع من الإدارة') + '</li></ul>';
+    var agencyUl = '<ul><li>' + (en ? 'A separate workspace for each client' : 'مساحة منفصلة لكل عميل') +
+             '</li><li>' + (en ? 'Each workspace has its own daily sending allowance' : 'لكل مساحة حد إرسال يومي مستقل') + '</li></ul>';
+    var plans = [
+      { label: en ? '01 / Monthly' : '01 / شهري', title: en ? 'Monthly' : 'شهري', price: '200', unit: en ? 'EGP' : 'ج.م',
+        line: en ? '200 EGP a month, no long commitment' : '200 ج.م شهريًا، بلا التزام طويل',
+        tag: en ? 'To start with one workspace' : 'للبدء بمساحة عمل واحدة' },
+      { label: en ? '02 / 6 months' : '02 / 6 شهور', title: en ? '6 months' : '6 شهور', price: '1,080', unit: en ? 'EGP' : 'ج.م',
+        line: en ? '180 EGP a month, 10% off' : '180 ج.م شهريًا، خصم 10%',
+        tag: en ? '1,080 EGP total' : 'إجمالي 1,080 ج.م' },
+      { featured: true, flag: en ? 'Best value' : 'الأوفر', label: en ? '03 / 12 months' : '03 / 12 شهرًا',
+        title: en ? 'Full year' : 'سنة كاملة', price: '1,920', unit: en ? 'EGP' : 'ج.م',
+        line: en ? '160 EGP a month, 20% off' : '160 ج.م شهريًا، خصم 20%',
+        tag: en ? '1,920 EGP total' : 'إجمالي 1,920 ج.م' }
+    ];
+    var agency = [
+      { label: en ? 'Agencies · 3 workspaces' : 'وكالات · 3 مساحات', title: en ? '3 workspaces' : '3 مساحات عمل', price: '500',
+        line: en ? 'Or 4,800 EGP for 12 months = 400 EGP a month' : 'أو 4,800 ج.م لمدة 12 شهرًا = 400 ج.م شهريًا' },
+      { label: en ? 'Agencies · 5 workspaces' : 'وكالات · 5 مساحات', title: en ? '5 workspaces' : '5 مساحات عمل', price: '750',
+        line: en ? 'Or 7,200 EGP for 12 months = 600 EGP a month' : 'أو 7,200 ج.م لمدة 12 شهرًا = 600 ج.م شهريًا' },
+      { label: en ? 'Agencies · 10 workspaces' : 'وكالات · 10 مساحات', title: en ? '10 workspaces' : '10 مساحات عمل', price: '1,300',
+        line: en ? 'Or 12,480 EGP for 12 months = 1,040 EGP a month' : 'أو 12,480 ج.م لمدة 12 شهرًا = 1,040 ج.م شهريًا' }
+    ];
+    var s = el('section', 'section deep-section');
+    s.id = 'mf-plans-slide';
+    s.innerHTML = PLANS_STYLE +
+      '<div class="plans-wrap">' +
+        '<div class="section-head plans-head reveal"><div class="eyebrow">SUBSCRIPTION · EGP</div>' +
+          '<h2>' + (en ? 'A subscription is recurring, <span>template packs are one-time.</span>'
+                       : 'الاشتراك باقة متكررة، <span>والقوالب دفعة واحدة.</span>') + '</h2>' +
+          '<p>' + (en ? 'The plans and prices exactly as the platform shows them in its subscription section. Payment in EGP only, by manual transfer, and admin confirms it.'
+                      : 'الباقات والأسعار كما تعرضها المنصة في قسم الاشتراك. الدفع بالجنيه فقط، يدويًا بالتحويل، وتأكيد الدفع من الإدارة.') + '</p>' +
+        '</div>' +
+        '<div class="plans-kinds reveal">' +
+          '<span class="plans-kind on">' + (en ? 'Recurring · subscription plans' : 'اشتراك متكرر · الباقات') + '</span>' +
+          '<span class="plans-kind">' + (en ? 'One-time · template packs' : 'دفعة واحدة · حزم القوالب') + '</span>' +
+        '</div>' +
+        '<div class="business-cards reveal">' + plans.map(function (o) { o.ul = ul; return planCard(o); }).join('') + '</div>' +
+        '<p class="plans-sub reveal">' + (en ? 'Multiple workspaces for agencies' : 'مساحات عمل متعددة للوكالات') + '</p>' +
+        '<div class="agency-cards reveal">' + agency.map(function (o) {
+          return planCard({ label: o.label, title: o.title, price: o.price, unit: en ? 'EGP / month' : 'ج.م / شهر', line: o.line, ul: agencyUl });
+        }).join('') + '</div>' +
+      '</div>';
+    return s;
   }
 
   function enterFullscreen() {
@@ -190,6 +283,8 @@
     if (openBtn) openBtn.style.display = 'none';
     document.body.appendChild(hud);
     if (!intro.parentNode) document.body.appendChild(intro);
+    if (!plansSlide) plansSlide = buildPlans();
+    if (!plansSlide.parentNode) document.body.appendChild(plansSlide);
     renumber();
     idx = 0; paint();
     playSplash();
@@ -200,6 +295,7 @@
     if (openBtn) openBtn.style.display = '';
     if (active) active.classList.remove('pp10-active');
     if (hud.parentNode) hud.parentNode.removeChild(hud);
+    if (plansSlide && plansSlide.parentNode) plansSlide.parentNode.removeChild(plansSlide);
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
     splashDone = true;
     stopCine();
