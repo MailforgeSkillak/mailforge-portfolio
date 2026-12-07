@@ -32,7 +32,6 @@
     { id: 'evidence', phase: 3 },
     { id: 'roadmap', phase: 4 },
     { id: 'expansion', phase: 4 },
-    { id: 'risks', phase: 4 },
     { id: 'faq', phase: 4 },
     { id: 'closing', phase: 4 }
   ];
@@ -41,7 +40,7 @@
     { ar: 'المنتج والـAI', en: 'Product and AI' },
     { ar: 'التسعير والبزنس موديل', en: 'Pricing and business model' },
     { ar: 'الأدلة والأرقام', en: 'Evidence and numbers' },
-    { ar: 'المخاطر والطلب', en: 'Risks and the ask' }
+    { ar: 'خارطة الطريق والختام', en: 'Roadmap and closing' }
   ];
   var L = {
     ar: { open: 'وضع العرض', exit: 'خروج', prev: 'السابق', next: 'التالي', of: 'من',
