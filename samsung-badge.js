@@ -8,37 +8,51 @@
     if (document.getElementById('mf-sic-style')) return;
     var s = document.createElement('style');
     s.id = 'mf-sic-style';
-    s.textContent = '.mf-sic{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;flex:0 0 100%;width:100%;opacity:.8;pointer-events:none;color:inherit}' +
-      '.mf-sic svg{height:15px;width:auto;display:block}' +
-      '.mf-sic-fixed{position:fixed;inset-inline-end:14px;bottom:12px;z-index:65;margin:0;width:auto;flex:0 0 auto;opacity:.62;color:#9fb4d2}' +
-      'body.pp10-on .mf-sic-fixed svg{height:12px}';
+    s.textContent =
+      '.mf-sic-row{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;padding:0 24px 20px;margin:0;opacity:.85;color:#9fb4d2;pointer-events:none;direction:ltr}' +
+      '.mf-sic-row svg{height:18px;width:auto;display:block;flex:0 0 auto}' +
+      '.mf-sic-fixed{position:fixed;inset-inline-end:14px;bottom:12px;z-index:65;opacity:.62;color:#9fb4d2;pointer-events:none;direction:ltr}' +
+      '.mf-sic-fixed svg{height:12px;width:auto;display:block}' +
+      '@media (max-width:640px){.mf-sic-row{padding:0 16px 16px}.mf-sic-row svg{height:15px}}';
     document.head.appendChild(s);
   }
-  var el = null;
-  function build() {
-    if (el) return el;
-    el = document.createElement('div');
-    el.className = 'mf-sic';
-    el.setAttribute('role', 'img');
-    el.setAttribute('aria-label', 'Samsung');
-    el.innerHTML = SVG;
-    return el;
+  function build(cls) {
+    var d = document.createElement('div');
+    d.className = cls;
+    d.setAttribute('role', 'img');
+    d.setAttribute('aria-label', 'Samsung');
+    d.innerHTML = SVG;
+    return d;
   }
   function host() {
     return document.querySelector('footer.site-footer') || document.querySelector('footer.admin-footer') ||
            document.querySelector('footer') || document.querySelector('.foot');
   }
+  function clear() {
+    var old = document.querySelectorAll('.mf-sic-row,.mf-sic-fixed');
+    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+  }
   function place() {
     style();
-    var b = build();
-    var h = document.body.classList.contains('pp10-on') ? null : host();
-    if (h) {
-      b.classList.remove('mf-sic-fixed');
-      if (b.parentNode !== h) h.appendChild(b);
-    } else {
-      b.classList.add('mf-sic-fixed');
-      if (b.parentNode !== document.body) document.body.appendChild(b);
+    var deck = document.body.classList.contains('pp10-on');
+    if (deck) {
+      if (document.querySelector('.mf-sic-fixed')) return;
+      clear();
+      document.body.appendChild(build('mf-sic-fixed'));
+      return;
     }
+    var h = host();
+    var row = document.querySelector('.mf-sic-row');
+    if (row) {
+      var anchored = h ? row.previousElementSibling === h : row.parentNode === document.body;
+      if (anchored) return;
+      clear();
+    } else if (document.querySelector('.mf-sic-fixed')) {
+      clear();
+    }
+    row = build('mf-sic-row');
+    if (h && h.parentNode) h.parentNode.insertBefore(row, h.nextSibling);
+    else document.body.appendChild(row);
   }
   function boot() {
     place();
