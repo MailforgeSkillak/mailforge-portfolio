@@ -3,6 +3,7 @@
 <title>MailForge by Skillak — ملخص من صفحة واحدة</title>
 <link rel="icon" href="assets/mailforge-logo.png">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lang.css?v=20261208-64">
 <style>
 :root{--blue:#2563eb;--sky:#4c8dff;--cyan:#22d3ee;--night:#080d1b;--ink:#0f1b33;--muted:#5a6b86}
 *{box-sizing:border-box}body{margin:0;background:#e9eef7;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:var(--ink);line-height:1.75}
@@ -36,15 +37,49 @@ ul{margin:0;padding-inline-start:18px;font-size:12px}li{margin-bottom:3px}
 <h2>حزم القوالب (دفعة واحدة)</h2><ul><li>الأساسية: 10 تصميمات · 199 ج.م</li><li>الاحترافية: 25 تصميمًا · 399 ج.م</li><li>الشاملة: 60 تصميمًا مع 20 رسالة سلاسل متابعة · 699 ج.م</li><li>القوالب قابلة للتعديل داخل MailForge مع ملفات للتحميل، وتبقى ملكًا للعميل لاستخدامه الخاص حتى بعد انتهاء الاشتراك.</li><li>الدفع يدوي حاليًا: إنستاباي وفوري وأورانج كاش وتحويل بنكي (بنك مصر)، وتفعّل الإدارة الحزمة بعد المراجعة. الدفع بالبطاقة غير متاح.</li></ul>
 <h2>مقارنة مختصرة (الأسعار تُقرأ تلقائيًا)</h2><div id="cmp" style="overflow-x:auto"></div><div id="cmpn" style="font-size:11px;color:#667;margin:4px 0"></div>
 <style>#cmp table{border-collapse:collapse;width:100%;font-size:12px}#cmp th,#cmp td{border:1px solid #d8e0ee;padding:5px 8px;text-align:start;vertical-align:top}#cmp th{background:#eef3ff}#cmp td b{direction:ltr;unicode-bidi:isolate;white-space:nowrap}</style>
-<script>(async()=>{try{const A=await (await fetch('auto-prices.json',{cache:'no-store'})).json();let fx=A.fx;try{const f=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();if(f.rates&&f.rates.EGP>0)fx={rate:f.rates.EGP,date:(f.time_last_update_utc||'').replace(/ \+0000$/,' UTC')}}catch(e){}
-const lim={Mailchimp:'غير موثّق',Brevo:'غير موثّق',MailerLite:'مجاني: 2,500 رسالة/شهر',ActiveCampaign:'Starter: 10,000 رسالة/شهر',GMass:'غير موثّق',Mailmeteor:'5,000 / 30,000 رسالة/شهر (Starter / Premium)',Sendy:'حدود Amazon SES','YAMM':'20 مجانًا، 400 (Gmail)، 1,500 (Workspace) يوميًا'};
-const f=n=>Math.round(n).toLocaleString('en-US');const rows=[];const provs=[...new Set(A.plans.map(p=>p.prov))];
-let h='<table><tr><th>الأداة</th><th>يبدأ من (دولار ≈ جنيه)</th><th>حد الإرسال</th></tr><tr><td><b>MailForge</b></td><td><b>200 EGP</b> / شهر (6 شهور 1,080 · سنة 1,920)</td><td>افتراضي 500 لكل مساحة عمل/24 ساعة، يضبطه الأدمن</td></tr>';
-provs.forEach(pr=>{const r=A.plans.filter(p=>p.prov===pr&&p.price>0).sort((a,b)=>a.price-b.price)[0];h+='<tr><td>'+pr+'</td><td>'+(r?'<b>$'+r.price+'</b> ≈ <b>'+f(r.price*fx.rate)+' EGP</b>'+(r.once?' مرة واحدة':' / شهر')+' <small>('+r.date+')</small>':'السعر غير مقروء تلقائيًا')+'</td><td>'+(lim[pr]||'غير موثّق')+'</td></tr>'});
-h+='<tr><td>YAMM</td><td>مجاني (20 مستلمًا يوميًا)</td><td>'+lim.YAMM+'</td></tr><tr><td>Sheets + Apps Script</td><td>مجاني</td><td>100 يوميًا (حساب عادي)، 1,500 (Workspace)</td></tr></table>';
-document.getElementById('cmp').innerHTML=h;document.getElementById('cmpn').textContent='سعر الصرف: 1 USD = '+fx.rate.toFixed(2)+' EGP · '+fx.date+' · آخر قراءة للأسعار: '+A.updated+'. «غير موثّق» تعني أننا لم نتحقق، لا أن الميزة غير موجودة. الجدول الكامل في الموقع.'}catch(e){}})()</script>
+<script>
+(function(){
+  var data=null;
+  function EN(){return (document.documentElement.lang||'ar').indexOf('en')===0;}
+  function T(a,e){return EN()?e:a;}
+  function draw(){
+    if(!data) return;
+    var A=data.A, fx=data.fx, e=EN();
+    var lim={
+      Mailchimp:T('غير موثّق','Not verified'),
+      Brevo:T('غير موثّق','Not verified'),
+      MailerLite:T('مجاني: 2,500 رسالة/شهر','Free: 2,500 messages/month'),
+      ActiveCampaign:T('Starter: 10,000 رسالة/شهر','Starter: 10,000 messages/month'),
+      GMass:T('غير موثّق','Not verified'),
+      Mailmeteor:T('5,000 / 30,000 رسالة/شهر (Starter / Premium)','5,000 / 30,000 messages/month (Starter / Premium)'),
+      Sendy:T('حدود Amazon SES','Amazon SES limits'),
+      YAMM:T('20 مجانًا، 400 (Gmail)، 1,500 (Workspace) يوميًا','20 free, 400 (Gmail), 1,500 (Workspace) per day')
+    };
+    var f=function(n){return Math.round(n).toLocaleString('en-US')};
+    var provs=[...new Set(A.plans.map(function(p){return p.prov}))];
+    var h='<table><tr><th>'+T('الأداة','Tool')+'</th><th>'+T('يبدأ من (دولار ≈ جنيه)','Starts from (USD ≈ EGP)')+'</th><th>'+T('حد الإرسال','Sending limit')+'</th></tr><tr><td><b>MailForge</b></td><td><b>200 EGP</b>'+T(' / شهر (6 شهور 1,080 · سنة 1,920)',' / month (6 months 1,080 · year 1,920)')+'</td><td>'+T('افتراضي 500 لكل مساحة عمل/24 ساعة، يضبطه الأدمن','Default 500 per workspace/24h, set by the admin')+'</td></tr>';
+    provs.forEach(function(pr){
+      var r=A.plans.filter(function(p){return p.prov===pr&&p.price>0}).sort(function(a,b){return a.price-b.price})[0];
+      h+='<tr><td>'+pr+'</td><td>'+(r?'<b>$'+r.price+'</b> ≈ <b>'+f(r.price*fx.rate)+' EGP</b>'+(r.once?T(' مرة واحدة',' one-time'):T(' / شهر',' / month'))+' <small>('+r.date+')</small>':T('السعر غير مقروء تلقائيًا','Price not readable automatically'))+'</td><td>'+(lim[pr]||T('غير موثّق','Not verified'))+'</td></tr>';
+    });
+    h+='<tr><td>YAMM</td><td>'+T('مجاني (20 مستلمًا يوميًا)','Free (20 recipients a day)')+'</td><td>'+lim.YAMM+'</td></tr><tr><td>Sheets + Apps Script</td><td>'+T('مجاني','Free')+'</td><td>'+T('100 يوميًا (حساب عادي)، 1,500 (Workspace)','100 a day (regular account), 1,500 (Workspace)')+'</td></tr></table>';
+    document.getElementById('cmp').innerHTML=h;
+    document.getElementById('cmpn').textContent=(e?'Exchange rate: 1 USD = ':'سعر الصرف: 1 USD = ')+fx.rate.toFixed(2)+' EGP · '+fx.date+T(' · آخر قراءة للأسعار: ',' · Last price read: ')+A.updated+T('. «غير موثّق» تعني أننا لم نتحقق، لا أن الميزة غير موجودة. الجدول الكامل في الموقع.','. “Not verified” means we have not checked, not that the feature is missing. The full table is on the site.');
+  }
+  window.__mfDrawCmp=draw;
+  window.__mfOnLangChange=function(){draw();};
+  (async function(){try{
+    var A=await (await fetch('auto-prices.json',{cache:'no-store'})).json();
+    var fx=A.fx;
+    try{var f2=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();if(f2.rates&&f2.rates.EGP>0)fx={rate:f2.rates.EGP,date:(f2.time_last_update_utc||'').replace(/ \+0000$/,' UTC')}}catch(e){}
+    data={A:A,fx:fx};draw();
+  }catch(e){}})();
+})();
+</script>
+
 <div class="note">ملاحظات: فحص الرسالة وتصنيف «سبام محتمل» تقديرات إرشادية وليست ضمانًا للوصول إلى Inbox. لا عملاء حاليين ولا أرقام نمو معلنة. ملخص مبني على محتوى الموقع، وبعض الخصائص التقنية من مواصفات صاحب المنتج.</div>
 <div class="foot"><span>mailforge-skillak.com</span><span>ملخص من الموقع · mailforgeskillak.github.io/mailforge-portfolio</span></div>
 </main><script>try{const c=Object.assign({},JSON.parse(localStorage.getItem('mailforgePortfolioControls')||'{}'));(async()=>{try{const r=await fetch('portfolio-content.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(!c.colors&&j.controls&&j.controls.colors)c.colors=j.controls.colors}}catch(e){}const k=c.colors,s=document.documentElement.style;if(k){if(k.primary)s.setProperty('--blue',k.primary);if(k.secondary)s.setProperty('--sky',k.secondary);if(k.accent)s.setProperty('--cyan',k.accent)}})()}catch(e){}</script><script>(function(){try{var c=JSON.parse(localStorage.getItem('mailforgePortfolioControls')||'{}');var go=function(o){if(!(Array.isArray(o)&&o.length===5))return;if(!o.every(function(v,i,a){return v>=0&&v<5&&a.indexOf(v)===i}))return;if(o.every(function(v,i){return v===i}))return;var hs=[].slice.call(document.querySelectorAll('main.page h2'));if(hs.length!==5)return;var cols=document.querySelector('.cols');var anchor=document.createComment('op');(cols||hs[0]).before(anchor);var w=hs.map(function(h,i){var d=document.createElement('div');d.className='op-block';d.dataset.op=i;var els=[h];var n=h.nextElementSibling;if(i<4){if(n&&n.tagName==='UL')els.push(n)}else{while(n&&n.tagName!=='STYLE'&&n.tagName!=='SCRIPT'){els.push(n);n=n.nextElementSibling}}els.forEach(function(e){d.append(e)});return d});var ref=anchor;o.forEach(function(i){var b=w[i];if(b){ref.after(b);ref=b}});if(cols)cols.style.display='none'};fetch('portfolio-content.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var o=c.onePagerOrder||(j&&j.controls&&j.controls.onePagerOrder);go(o)}).catch(function(){go(c.onePagerOrder)})}catch(e){}})();</script>
+  <script src="lang.js?v=20261208-64" defer></script>
   <script src="samsung-badge.js?v=20261207-54" defer></script>
 </body></html>

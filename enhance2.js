@@ -178,13 +178,17 @@
   window.__mfRetranslate = () => { if (document.body.classList.contains('is-en')) applyLang(true); };
   window.__mfT = t => { if (!DICT || !document.body.classList.contains('is-en')) return t; const tr = DICT[String(t).replace(/\s+/g, ' ').trim()]; return tr || t; };
   window.__mfArabicLeft = () => { const out = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { const p = n.parentElement; if (!p || p.closest('[hidden],.pres-panel,.pres-tools')) continue; if (p.closest('[style]') && /display:\s*none/.test(p.closest('[style]').getAttribute('style') || '')) continue; const t = (n.nodeValue || '').replace(/\s+/g, ' ').trim(); if (/[\u0600-\u06FF]/.test(t)) out.push(t); } return out; };
-  const tgl = document.createElement('button'); tgl.type = 'button'; tgl.className = 'lang-toggle'; tgl.textContent = 'EN'; tgl.setAttribute('aria-label', 'Switch language'); (hdr || document.body).append(tgl);
+  const tgl = document.createElement('div'); tgl.className = 'lang-switch'; tgl.setAttribute('role', 'group'); tgl.setAttribute('aria-label', 'اللغة / Language');
+  tgl.innerHTML = '<button type="button" data-lang="ar" aria-label="العربية">AR</button><i aria-hidden="true">|</i><button type="button" data-lang="en" aria-label="English">EN</button>';
+  (hdr || document.body).append(tgl);
+  const syncTgl = () => { const en = document.body.classList.contains('is-en'); $$('button', tgl).forEach(b => { const on = (b.dataset.lang === 'en') === en; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); };
   function setLang(en) { const html = document.documentElement;
     if (en) applyLang(true); else applyLang(false);
-    html.lang = en ? 'en' : 'ar'; html.dir = en ? 'ltr' : 'rtl'; document.body.classList.toggle('is-en', en); tgl.textContent = en ? 'AR' : 'EN';
+    html.lang = en ? 'en' : 'ar'; html.dir = en ? 'ltr' : 'rtl'; document.body.classList.toggle('is-en', en); syncTgl();
     if (en) { const tt = $('title'); if (tt && !origA.get(tt)?.text) { if (!origA.has(tt)) origA.set(tt, {}); origA.get(tt).text = tt.textContent; } document.title = 'MailForge by Skillak — Email Campaigns & Smart Automation Platform'; }
     try { localStorage.setItem('mfLang', en ? 'en' : 'ar'); } catch (_) {} window.__mfSyncChips && window.__mfSyncChips(); window.__mfBuildDots && window.__mfBuildDots(); }
-  tgl.addEventListener('click', () => setLang(!document.body.classList.contains('is-en')));
+  tgl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setLang(b.dataset.lang === 'en'); });
+  syncTgl();
   window.__mfSetLang = setLang;
   try { if (localStorage.getItem('mfLang') === 'en') setLang(true); } catch (_) {}
   if (/[?&]lang=en/.test(location.search)) setLang(true);

@@ -1,0 +1,23 @@
+/* Language switch (AR | EN) shared by every page.
+   The Arabic page is the source; the switch only changes the reading direction
+   and the visible language, never the markup. */
+.lang-switch{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(98,160,255,.42);background:rgba(37,99,235,.16);border-radius:999px;padding:3px 5px;margin-inline-start:10px;direction:ltr;vertical-align:middle;flex:0 0 auto;font-family:Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+.lang-switch button{border:0;background:transparent;color:#b9c9e1;padding:5px 10px;border-radius:999px;cursor:pointer;font:700 12px/1 inherit;font-family:inherit;letter-spacing:.5px;transition:background .2s,color .2s}
+.lang-switch button:hover{color:#fff}
+.lang-switch button.on{background:#2563eb;color:#fff}
+.lang-switch button:focus-visible{outline:2px solid #7db4ff;outline-offset:1px}
+.lang-switch i{color:#5b7bb0;font-style:normal;font-size:11px;line-height:1;user-select:none}
+.lang-switch-floating{position:fixed;top:14px;inset-inline-end:14px;z-index:9999;margin:0;background:#0d1321;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media(max-width:620px){.lang-switch{padding:2px 4px;margin-inline-start:6px}.lang-switch button{padding:4px 8px;font-size:11px}}
+/* English pages read left-to-right in a Latin face; the Arabic page keeps its own fonts. */
+body.is-en{font-family:Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+body.is-en .page,body.is-en .card{letter-spacing:.1px}
+/* In English the hero's own buttons sit on the left, where the floating
+   "Try MailForge" pill lives on the Arabic page, so the pill moves to the
+   right on desktop and stays out of the way on phones (the hero CTA is on
+   screen there anyway). */
+body.is-en .mf-float-cta-wrap{left:auto;right:22px;bottom:78px}
+@media(max-width:760px){body.is-en .mf-float-cta-wrap{display:none}}
+/* 8-index.html places the floating CTA itself (no wrapper element). */
+body.is-en > .mf-float-cta{left:auto;right:22px;bottom:22px}
+@media(max-width:760px){body.is-en > .mf-float-cta{display:none}}
