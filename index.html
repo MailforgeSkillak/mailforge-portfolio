@@ -16,15 +16,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>window.__MF_BUILD="20261208-72";</script>
-  <link rel="stylesheet" href="styles.css?v=20261208-72">
-  <link rel="stylesheet" href="enhance.css?v=20261208-72">
-  <link rel="stylesheet" href="enhance2.css?v=20261208-72">
-  <link rel="stylesheet" href="polish.css?v=20261208-72">
-  <link rel="stylesheet" href="lang.css?v=20261208-72">
+  <script>window.__MF_BUILD="20261208-73";</script>
+  <link rel="stylesheet" href="styles.css?v=20261208-73">
+  <link rel="stylesheet" href="enhance.css?v=20261208-73">
+  <link rel="stylesheet" href="enhance2.css?v=20261208-73">
+  <link rel="stylesheet" href="polish.css?v=20261208-73">
+  <link rel="stylesheet" href="lang.css?v=20261208-73">
 
-  <link rel="stylesheet" href="present-fx.css?v=20261208-72">
-  <link rel="stylesheet" href="present-10.css?v=20261208-72">
+  <link rel="stylesheet" href="present-fx.css?v=20261208-73">
+  <link rel="stylesheet" href="present-10.css?v=20261208-73">
   <style>
     /* MailForge feature update layer — scoped to avoid changing the existing V7 design */
     .mf-update{position:relative;isolation:isolate}
@@ -134,6 +134,23 @@
 .econ-steps li{counter-increment:st;position:relative;margin:0;padding:7px 9px 7px 0;padding-inline-start:23px;font-size:10.5px;line-height:1.55;color:#d3e2f7;border:1px solid rgba(145,177,229,.14);border-radius:11px;background:rgba(9,20,38,.42)}
 .econ-steps li:before{content:counter(st);position:absolute;inset-inline-start:7px;top:7px;width:15px;height:15px;border-radius:50%;background:rgba(37,99,235,.4);color:#eaf2ff;font:700 9px/15px var(--latin);text-align:center}
 .econ-steps b{color:#eaf2ff;font-weight:700}
+/* economics slide: keep the whole page inside one presentation screen */
+#economics.pp10-active .section-head h2{font-size:22px;line-height:1.15}
+#economics.pp10-active .econ-grid{margin-top:9px;gap:9px}
+#economics.pp10-active .econ-card{padding:10px 12px}
+#economics.pp10-active .econ-card strong{font-size:21px}
+#economics.pp10-active .econ-card small{font-size:9.5px;line-height:1.45}
+#economics.pp10-active .econ-table{margin-top:11px}
+#economics.pp10-active .econ-table h3{font-size:11px;line-height:1.45;margin:0 0 6px}
+#economics.pp10-active .econ-table table{font-size:10.5px}
+#economics.pp10-active .econ-table th,#economics.pp10-active .econ-table td{padding:4px 7px}
+#economics.pp10-active .econ-steps{margin:10px 0 0;padding:7px 10px 8px}
+#economics.pp10-active .econ-steps h3{font-size:10.5px;margin:0 0 5px}
+#economics.pp10-active .econ-steps ol{grid-template-columns:1fr 1fr 1fr 1.5fr 1fr;gap:5px}
+#economics.pp10-active .econ-steps li{font-size:9px;line-height:1.4;padding:4px 7px 4px 0;padding-inline-start:18px}
+#economics.pp10-active .econ-steps li:before{width:13px;height:13px;font:700 8px/13px var(--latin);top:5px;inset-inline-start:4px}
+#economics.pp10-active .econ-ask{margin-top:7px;font-size:11.5px}
+#economics.pp10-active .econ-note{margin-top:6px;font-size:9.5px;line-height:1.5}
 @media(max-width:1000px){.econ-steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.econ-steps ol{grid-template-columns:1fr}}
 #business #template-store{padding:30px 0 0;margin-top:34px;border-top:1px solid rgba(145,177,229,.14)}
@@ -189,7 +206,7 @@
         <div class="floating-tag tag-top"><i>✦</i> Create · Send · Track</div>
         <div class="hero-product-card">
           <div class="product-card-top"><span class="window-dots"><b></b><b></b><b></b></span><span>MailForge Workspace</span><span class="live-pill">Product UI</span></div>
-          <img src="assets/hero-dashboard.svg?v=20261208-72" data-media-slot="dashboardOnboarding" alt="لوحة تحكم MailForge مع كارت سبام محتمل وعدد الرسائل الموسومة" class="hero-screen" width="1365" height="767">
+          <img src="assets/hero-dashboard.svg?v=20261208-73" data-media-slot="dashboardOnboarding" alt="لوحة تحكم MailForge مع كارت سبام محتمل وعدد الرسائل الموسومة" class="hero-screen" width="1365" height="767">
           <div class="hero-mini-row"><span><i class="mini-blue"></i> Campaigns</span><span><i class="mini-green"></i> Analytics</span><span><i class="mini-orange"></i> Automation</span></div>
         </div>
         <div class="floating-tag tag-bottom"><span class="spark">✧</span> من فكرة الحملة إلى تحليلها</div>
@@ -1012,7 +1029,7 @@
           </tbody>
         </table>
         <p class="econ-ask"><b data-en="The ask:">الطلب:</b> <span data-en="30,000 EGP over 12 months.">30,000 جنيه في 12 شهر.</span></p>
-        <p class="econ-note" data-en="Months to cover the fixed cost = that year's fixed cost ÷ (workspaces × 180). In the full tier (66,000 fixed): 18.3 months at 20 workspaces, 7.3 at 50, and 3.7 at 100. Every derived figure here comes from the assumptions on this slide; nothing else is added.">شهور تغطية الثابتة = الثابتة السنوية في السنة دي ÷ (المساحات × 180). وفي الطبقة الكاملة (66,000 ثابتة): 18.3 شهر عند 20 مساحة، و7.3 عند 50، و3.7 عند 100. وكل رقم مشتق هنا جاي من الافتراضات اللي على الشريحة دي؛ مفيش أي حاجة مضافة.</p>
+        <p class="econ-note" data-en="Months to cover the fixed cost = that year's fixed cost ÷ (workspaces × 180). In the full tier (66,000 fixed): 18.3 months at 20 workspaces, 7.3 at 50, and 3.7 at 100.">شهور تغطية الثابتة = الثابتة السنوية في السنة دي ÷ (المساحات × 180). وفي الطبقة الكاملة (66,000 ثابتة): 18.3 شهر عند 20 مساحة، و7.3 عند 50، و3.7 عند 100.</p>
       </div>
     </section>
 
@@ -1137,13 +1154,13 @@
 
   <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
   <div class="mf-float-cta-wrap" id="mfFloatCta"><a class="btn btn-primary mf-float-cta" href="https://mailforge-skillak.com" target="_blank" rel="noopener">جرّب MailForge الآن <span>↗</span></a><button class="mf-cta-x" type="button" aria-label="إخفاء الزر" title="إخفاء الزر">✕</button><button class="mf-cta-open" type="button" aria-label="إظهار زر التجربة" title="إظهار زر التجربة">↗</button></div>
-  <script src="script.js?v=20261208-72"></script>
-  <script src="enhance.js?v=20261208-72" defer></script>
-  <script src="enhance2.js?v=20261208-72" defer></script>
-  <script src="present-fx.js?v=20261208-72" defer></script>
-  <script src="present-cine.js?v=20261208-72" defer></script>
-  <script src="present-10.js?v=20261208-72" defer></script>
-<script src="en-slides.js?v=20261208-72" defer></script>
-  <script src="samsung-badge.js?v=20261208-72" defer></script>
+  <script src="script.js?v=20261208-73"></script>
+  <script src="enhance.js?v=20261208-73" defer></script>
+  <script src="enhance2.js?v=20261208-73" defer></script>
+  <script src="present-fx.js?v=20261208-73" defer></script>
+  <script src="present-cine.js?v=20261208-73" defer></script>
+  <script src="present-10.js?v=20261208-73" defer></script>
+<script src="en-slides.js?v=20261208-73" defer></script>
+  <script src="samsung-badge.js?v=20261208-73" defer></script>
 </body>
   </html>
