@@ -41,10 +41,10 @@
   var L = {
     ar: { open: 'وضع العرض', exit: 'خروج', prev: 'السابق', next: 'التالي', of: 'من',
           q: 'لو MailForge اختفت بكرة، المشكلة اللي هتفضل للوكالة هي هي.',
-          n: 'سوق واحد برقم واحد: 3.74 مليون منشأة في مصر، و89% منها أقل من 5 مشتغلين.' },
+          n: 'سوق واحد برقم واحد: 3.858 مليون منشأة في مصر، و89% منها أقل من 5 مشتغلين.' },
     en: { open: 'Presentation mode', exit: 'Exit', prev: 'Back', next: 'Next', of: 'of',
           q: 'If MailForge disappeared tomorrow, the agency is left with the same problem.',
-          n: 'One market, one number: 3.74M establishments in Egypt, 89% of them with fewer than 5 employees.' }
+          n: 'One market, one number: 3.858M establishments in Egypt, 89% of them with fewer than 5 employees.' }
   };
   var isEN = function () { return (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0; };
   var t = function (k) { return (isEN() ? L.en : L.ar)[k]; };
