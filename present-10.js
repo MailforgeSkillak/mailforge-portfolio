@@ -106,10 +106,14 @@
   intro.innerHTML = '<div class="pp10-intro-in"><p class="q"></p><p class="n"></p></div>';
 
   var hud = el('div', 'pp10-hud');
+  var brandHeader = el('div', 'pp10-brand-header');
+  brandHeader.setAttribute('role', 'img');
+  brandHeader.setAttribute('aria-label', 'SAMSUNG, Together for Tomorrow! Enabling People');
+  brandHeader.innerHTML = '<img class="pp10-brand-lockup" src="assets/samsung-lockup-exact.png?v=20261208-63" alt="" width=2429 height=140>';
   var phaseEl = el('div', 'pp10-phase');
   var countEl = el('div', 'pp10-count');
   var timerEl = el('div', 'pp10-timer', '00:00');
-  timerEl.style.cssText = 'color:#8fa6c8;font:600 12px var(--latin);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:42px;text-align:center';
+  timerEl.style.cssText = 'color:#fff;font:600 12px var(--latin);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:42px;text-align:center';
   var timerId = null, timerStart = 0;
   function timerTick() {
     var s = Math.floor((Date.now() - timerStart) / 1000);
@@ -131,7 +135,14 @@
   ctaB.style.textFillColor = '#fff';
   ctaB.textContent = isEN() ? 'Try the platform now' : '\u062C\u0631\u0651\u0628 \u0627\u0644\u0645\u0646\u0635\u0629 \u0627\u0644\u0622\u0646';
   PHASES.forEach(function (p, i) { var b = el('button'); b.type = 'button'; b.title = isEN() ? p.en : p.ar; b.addEventListener('click', function () { goTo(firstOfPhase(i)); }); dots.appendChild(b); });
-  hud.appendChild(phaseEl); hud.appendChild(countEl); hud.appendChild(timerEl); hud.appendChild(dots); hud.appendChild(prevB); hud.appendChild(nextB); hud.appendChild(exitB);
+  var hudControls = el('div', 'pp10-controls');
+  var hudNav = el('div', 'pp10-nav');
+  var hudInfo = el('div', 'pp10-info');
+  hudNav.appendChild(prevB); hudNav.appendChild(nextB); hudNav.appendChild(exitB);
+  hudInfo.appendChild(phaseEl); hudInfo.appendChild(countEl); hudInfo.appendChild(timerEl); hudInfo.appendChild(dots);
+  hudControls.appendChild(hudNav); hudControls.appendChild(hudInfo);
+  hud.appendChild(hudControls);
+  hud.appendChild(brandHeader);
   var ctaWrap = el('div', 'pp10-cta-wrap');
   ctaWrap.style.cssText = 'display:inline-flex;margin-inline-start:18px;vertical-align:middle;position:relative;z-index:3';
   ctaWrap.appendChild(ctaB);
@@ -160,6 +171,7 @@
     if (window.__mfPresSlide) window.__mfPresSlide(-1, SLIDES.length);
     if (s.id === '__intro') paintIntro();
     else target.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('visible'); });
+    if (s.id === 'audience') { var audienceTab = target.querySelector('.audience-tab.active'); if (audienceTab) audienceTab.click(); }
     active = target;
     active.classList.add('pp10-active');
     if (ctaWrap.parentNode) ctaWrap.parentNode.removeChild(ctaWrap);
@@ -211,17 +223,17 @@
   }
 
   var PLANS_STYLE = '<style>' +
-    '#mf-plans-slide.pp10-active{padding-top:46px;padding-bottom:10px}' +
+    '#mf-plans-slide.pp10-active{padding-top:106px;padding-bottom:10px;min-height:0;box-sizing:border-box}' +
     '#mf-plans-slide .plans-wrap{max-width:1160px;margin-inline:auto}' +
-    '#mf-plans-slide .plans-head{max-width:920px;margin-bottom:8px}' +
+    '#mf-plans-slide .plans-head{max-width:920px;margin-bottom:2px}' +
     '#mf-plans-slide .plans-head .eyebrow{font-size:10px;margin-bottom:2px}' +
-    '#mf-plans-slide .plans-head h2{font-size:22px;line-height:1.22;margin:0 0 5px}' +
-    '#mf-plans-slide .plans-head p{font-size:11px;line-height:1.55;margin:0}' +
-    '#mf-plans-slide .plans-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}' +
+    '#mf-plans-slide .plans-head h2{font-size:20px;line-height:1.16;margin:0 0 3px}' +
+    '#mf-plans-slide .plans-head p{font-size:10px;line-height:1.4;margin:0}' +
+    '#mf-plans-slide .plans-kinds{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 5px}' +
     '#mf-plans-slide .plans-kind{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font:700 9.5px var(--latin);border:1px solid rgba(145,177,229,.26);color:#9fb4d2;background:rgba(145,177,229,.06)}' +
     '#mf-plans-slide .plans-kind.on{border-color:rgba(111,176,255,.66);background:rgba(37,99,235,.2);color:#eaf2ff}' +
-    '#mf-plans-slide .business-cards{margin-bottom:0;gap:10px}' +
-    '#mf-plans-slide .business-card{padding:12px 14px;border-radius:12px}' +
+    '#mf-plans-slide .business-cards{margin-bottom:0;gap:5px}' +
+    '#mf-plans-slide .business-card{padding:7px 10px;border-radius:12px}' +
     '#mf-plans-slide .business-card .plan-label{font-size:9px;margin-bottom:1px}' +
     '#mf-plans-slide .business-card h3{font-size:15px;line-height:1.2;margin:3px 0 1px}' +
     '#mf-plans-slide .mf-price{margin:5px 0 3px}' +
@@ -232,15 +244,15 @@
     '#mf-plans-slide .business-card ul li{display:inline}' +
     '#mf-plans-slide .business-card ul li+li:before{content:" \\00b7 "}' +
     '#mf-plans-slide .plan-tag{margin-top:5px;font-size:9px;padding:2px 7px}' +
-    '#mf-plans-slide .plans-sub{font:700 10px var(--latin);color:#8fa6c8;letter-spacing:.6px;margin:8px 0 4px}' +
+    '#mf-plans-slide .plans-sub{font:700 10px var(--latin);color:#8fa6c8;letter-spacing:.6px;margin:3px 0 2px}' +
     '#mf-plans-slide .agency-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}' +
     '#mf-plans-slide .agency-cards .business-card{padding:10px 12px}' +
     '#mf-plans-slide .agency-cards .business-card h3{font-size:13px}' +
     '#mf-plans-slide .agency-cards .mf-price strong{font-size:22px}' +
     '#mf-plans-slide .agency-cards .business-card p{font-size:9.5px;min-height:0}' +
     '#mf-plans-slide .agency-cards .business-card ul{margin:5px 0 0}' +
-    '#mf-plans-slide .plans-streams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}' +
-    '#mf-plans-slide .plans-streams>div{background:rgba(145,177,229,.06);border:1px solid rgba(145,177,229,.18);border-radius:12px;padding:8px 10px}' +
+    '#mf-plans-slide .plans-streams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:4px}' +
+    '#mf-plans-slide .plans-streams>div{background:rgba(145,177,229,.06);border:1px solid rgba(145,177,229,.18);border-radius:12px;padding:5px 7px}' +
     '#mf-plans-slide .plans-streams b{display:block;font-size:11px;color:#eaf2ff;margin-bottom:3px}' +
     '#mf-plans-slide .plans-streams span{font-size:9.5px;line-height:1.5;color:#9fb4d2}' +
     '@media(max-width:900px){#mf-plans-slide .business-cards,#mf-plans-slide .agency-cards,#mf-plans-slide .plans-streams{grid-template-columns:1fr}}' +
