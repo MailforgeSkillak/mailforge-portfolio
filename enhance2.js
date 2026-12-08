@@ -185,6 +185,7 @@
   function setLang(en) { const html = document.documentElement;
     if (en) applyLang(true); else applyLang(false);
     html.lang = en ? 'en' : 'ar'; html.dir = en ? 'ltr' : 'rtl'; document.body.classList.toggle('is-en', en); syncTgl();
+    $$('.pp10-open.present-btn').forEach(b => { b.textContent = en ? 'Presentation mode' : 'وضع العرض'; });
     if (en) { const tt = $('title'); if (tt && !origA.get(tt)?.text) { if (!origA.has(tt)) origA.set(tt, {}); origA.get(tt).text = tt.textContent; } document.title = 'MailForge by Skillak — Email Campaigns & Smart Automation Platform'; }
     try { localStorage.setItem('mfLang', en ? 'en' : 'ar'); } catch (_) {} window.__mfSyncChips && window.__mfSyncChips(); window.__mfBuildDots && window.__mfBuildDots(); }
   tgl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setLang(b.dataset.lang === 'en'); });
