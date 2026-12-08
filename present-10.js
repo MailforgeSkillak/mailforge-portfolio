@@ -24,6 +24,7 @@
     { id: '__plans', phase: 4 },
     { id: 'business-model', phase: 4 },
     { id: 'economics', phase: 4 },
+    { id: '__projections', phase: 4 },
     { id: 'roadmap', phase: 4 },
     { id: 'expansion', phase: 4 },
     { id: 'story', phase: 4 },
@@ -51,6 +52,7 @@
   var idx = 0, active = null, openBtn = null, splash = null, splashDone = false, cineStop = null, fsOwned = false;
   var fsPending = false, openedAt = 0, LAST_KEY = 'mf_pp10_last';
   var plansSlide = null;
+  var projSlide = null;
 
   function buildSplash() {
     if (splash) return splash;
@@ -155,6 +157,7 @@
 
   function resolve(s) {
     if (s.id === '__plans') return plansSlide;
+    if (s.id === '__projections') return projSlide;
     if (s.id === '__intro') return intro;
     if (s.id === '__hero') return document.querySelector('.hero');
     return document.getElementById(s.id);
@@ -197,6 +200,7 @@
 
   function slideNode(sl) {
     if (sl.id === '__plans') return plansSlide;
+    if (sl.id === '__projections') return projSlide;
     if (sl.id.charAt(0) === '_') return null;
     return document.getElementById(sl.id);
   }
@@ -275,6 +279,54 @@
       '<p>' + o.line + '</p>' + o.ul +
       (o.tag ? '<span class="plan-tag">' + o.tag + '</span>' : '') +
       '</article>';
+  }
+
+  var PROJ_STYLE = '<style>' +
+    '#mf-projections-slide.pp10-active{padding-top:106px;padding-bottom:12px;min-height:0;box-sizing:border-box}' +
+    '#mf-projections-slide .proj-wrap{max-width:1040px;margin-inline:auto}' +
+    '#mf-projections-slide .section-head{margin-bottom:6px}' +
+    '#mf-projections-slide .section-head .eyebrow{font-size:10px;margin-bottom:3px}' +
+    '#mf-projections-slide .section-head h2{font-size:22px;line-height:1.2;margin:0 0 4px}' +
+    '#mf-projections-slide .section-head p{font-size:10.5px;line-height:1.5;margin:0;color:#a9bbd6}' +
+    '#mf-projections-slide .proj-card{margin-top:10px;border:1px solid rgba(145,177,229,.2);border-radius:16px;background:rgba(13,25,45,.72);padding:12px 16px 14px}' +
+    '#mf-projections-slide .econ-table{margin:0}' +
+    '#mf-projections-slide .econ-table table{width:100%;border-collapse:collapse;font-size:13px}' +
+    '#mf-projections-slide .econ-table th,#mf-projections-slide .econ-table td{padding:7px 10px;text-align:start;border-bottom:1px solid rgba(145,177,229,.14);color:#c3d3ea}' +
+    '#mf-projections-slide .econ-table th{font-size:10.5px;letter-spacing:.04em;color:#8fa6c8;text-transform:uppercase}' +
+    '#mf-projections-slide .econ-table tbody tr:last-child td{border-bottom:0}' +
+    '#mf-projections-slide .econ-ask{margin:10px 0 0;font-size:12.5px;color:#eaf2ff}' +
+    '</style>';
+
+  function buildProjections() {
+    var en = isEN();
+    var head = [
+      en ? 'Year' : 'السنة', en ? 'Workspaces' : 'المساحات', en ? 'Revenue' : 'الإيراد',
+      en ? 'Cost' : 'التكلفة', en ? 'Profit and margin' : 'الربح والهامش',
+      en ? 'Months covering fixed' : 'شهور تغطية الثابتة'
+    ];
+    var rows = [
+      [en ? 'First' : 'الأولى', '20', '48,000', '10,800', '37,200 · 77.5%', '1.7'],
+      [en ? 'Second' : 'التانية', '50', '120,000', '18,600', '101,400 · 84.5%', '0.7'],
+      [en ? 'Third' : 'التالتة', '100', '240,000', '31,260', '208,740 · 87%', '0.4']
+    ];
+    var s = el('section', 'section deep-section');
+    s.id = 'mf-projections-slide';
+    s.innerHTML = PROJ_STYLE +
+      '<div class="proj-wrap">' +
+        '<div class="section-head reveal">' +
+          '<span class="eyebrow">' + (en ? 'Unit economics · projections' : 'اقتصاد الوحدة · التوقعات') + '</span>' +
+          '<h2>' + (en ? 'Three years, <span>one row each.</span>' : 'توقعات 3 سنين، <span>سنة في كل صف.</span>') + '</h2>' +
+          '<p>' + (en ? 'The same table as the unit-economics section, with the same numbers and nothing added.'
+                      : 'نفس جدول قسم اقتصاد الوحدة، بنفس الأرقام ومن غير أي رقم مضاف.') + '</p>' +
+        '</div>' +
+        '<div class="proj-card reveal"><div class="econ-table">' +
+          '<table><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead>' +
+          '<tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
+          '<p class="econ-ask"><b>' + (en ? 'The ask:' : 'الطلب:') + '</b> <span>' +
+            (en ? '30,000 EGP over 12 months.' : '30,000 جنيه في 12 شهر.') + '</span></p>' +
+        '</div></div>' +
+      '</div>';
+    return s;
   }
 
   function buildPlans() {
@@ -380,6 +432,8 @@
     timerId = setInterval(timerTick, 1000);
     if (!plansSlide) plansSlide = buildPlans();
     if (!plansSlide.parentNode) document.body.appendChild(plansSlide);
+    if (!projSlide) projSlide = buildProjections();
+    if (!projSlide.parentNode) document.body.appendChild(projSlide);
     renumber();
     var resume = lastIdx();
     if (resume) { splashDone = true; stopCine(); show(resume); }
@@ -395,6 +449,7 @@
     if (timerId) { clearInterval(timerId); timerId = null; }
     if (hud.parentNode) hud.parentNode.removeChild(hud);
     if (plansSlide && plansSlide.parentNode) plansSlide.parentNode.removeChild(plansSlide);
+    if (projSlide && projSlide.parentNode) projSlide.parentNode.removeChild(projSlide);
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
     splashDone = true;
     stopCine();
