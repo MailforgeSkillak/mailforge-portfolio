@@ -282,19 +282,19 @@
   }
 
   var PROJ_STYLE = '<style>' +
-    '#mf-projections-slide.pp10-active{padding-top:106px;padding-bottom:12px;min-height:0;box-sizing:border-box}' +
-    '#mf-projections-slide .proj-wrap{max-width:1040px;margin-inline:auto}' +
-    '#mf-projections-slide .section-head{margin-bottom:6px}' +
-    '#mf-projections-slide .section-head .eyebrow{font-size:10px;margin-bottom:3px}' +
-    '#mf-projections-slide .section-head h2{font-size:22px;line-height:1.2;margin:0 0 4px}' +
-    '#mf-projections-slide .section-head p{font-size:10.5px;line-height:1.5;margin:0;color:#a9bbd6}' +
-    '#mf-projections-slide .proj-card{margin-top:10px;border:1px solid rgba(145,177,229,.2);border-radius:16px;background:rgba(13,25,45,.72);padding:12px 16px 14px}' +
+    '#mf-projections-slide.pp10-active{display:flex!important;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:24px;min-height:0;box-sizing:border-box}' +
+    '#mf-projections-slide .proj-wrap{max-width:1420px;width:100%;margin-inline:auto}' +
+    '#mf-projections-slide .section-head{margin-bottom:22px}' +
+    '#mf-projections-slide .section-head .eyebrow{font-size:11px;margin-bottom:6px}' +
+    '#mf-projections-slide .section-head h2{font-size:34px;line-height:1.2;margin:0 0 8px}' +
+    '#mf-projections-slide .section-head p{font-size:13.5px;line-height:1.6;margin:0;color:#a9bbd6}' +
+    '#mf-projections-slide .proj-card{border:1px solid rgba(145,177,229,.2);border-radius:18px;background:rgba(13,25,45,.72);padding:22px 28px 24px}' +
     '#mf-projections-slide .econ-table{margin:0}' +
-    '#mf-projections-slide .econ-table table{width:100%;border-collapse:collapse;font-size:13px}' +
-    '#mf-projections-slide .econ-table th,#mf-projections-slide .econ-table td{padding:7px 10px;text-align:start;border-bottom:1px solid rgba(145,177,229,.14);color:#c3d3ea}' +
-    '#mf-projections-slide .econ-table th{font-size:10.5px;letter-spacing:.04em;color:#8fa6c8;text-transform:uppercase}' +
+    '#mf-projections-slide .econ-table table{width:100%;border-collapse:collapse;font-size:19px}' +
+    '#mf-projections-slide .econ-table th,#mf-projections-slide .econ-table td{padding:17px 14px;text-align:start;border-bottom:1px solid rgba(145,177,229,.14);color:#c3d3ea}' +
+    '#mf-projections-slide .econ-table th{font-size:12px;letter-spacing:.05em;color:#8fa6c8;text-transform:uppercase;padding-bottom:10px}' +
     '#mf-projections-slide .econ-table tbody tr:last-child td{border-bottom:0}' +
-    '#mf-projections-slide .econ-ask{margin:10px 0 0;font-size:12.5px;color:#eaf2ff}' +
+    '#mf-projections-slide .econ-ask{margin:14px 0 0;font-size:15px;color:#eaf2ff}' +
     '</style>';
 
   function buildProjections() {
