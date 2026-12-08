@@ -17,7 +17,7 @@ body.is-en .page,body.is-en .card{letter-spacing:.1px}
    right on desktop and stays out of the way on phones (the hero CTA is on
    screen there anyway). */
 body.is-en .mf-float-cta-wrap{left:auto;right:22px;bottom:78px}
-@media(max-width:760px){body.is-en .mf-float-cta-wrap{display:none}}
+@media(max-width:760px){body.is-en .mf-float-cta-wrap{left:0;right:0;bottom:0;padding:6px 100px 6px 8px}}
 /* 8-index.html places the floating CTA itself (no wrapper element). */
 body.is-en > .mf-float-cta{left:auto;right:22px;bottom:22px}
 @media(max-width:760px){body.is-en > .mf-float-cta{display:none}}
