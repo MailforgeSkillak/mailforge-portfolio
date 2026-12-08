@@ -14,7 +14,6 @@
     { id: 'product-tour', phase: 1 },
     { id: 'catalog', phase: 1 },
     { id: 'templates', phase: 1 },
-    { id: 'template-store', phase: 1 },
     { id: 'blueprints', phase: 1 },
     { id: 'sending-lifecycle', phase: 1 },
     { id: 'smart-followups', phase: 1 },
@@ -251,11 +250,20 @@
     '#mf-plans-slide .agency-cards .mf-price strong{font-size:22px}' +
     '#mf-plans-slide .agency-cards .business-card p{font-size:9.5px;min-height:0}' +
     '#mf-plans-slide .agency-cards .business-card ul{margin:5px 0 0}' +
+    '#mf-plans-slide .tpl-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}' +
+    '#mf-plans-slide .tpl-card{background:rgba(145,177,229,.05);border:1px solid rgba(145,177,229,.2);border-radius:12px;padding:6px 9px}' +
+    '#mf-plans-slide .tpl-card.featured{border-color:rgba(111,176,255,.55);background:rgba(37,99,235,.14)}' +
+    '#mf-plans-slide .tpl-card .plan-label{font-size:8.5px;letter-spacing:.5px}' +
+    '#mf-plans-slide .tpl-card h3{font-size:12.5px;line-height:1.2;margin:2px 0 0}' +
+    '#mf-plans-slide .tpl-price{display:flex;align-items:baseline;gap:4px;margin:3px 0 2px}' +
+    '#mf-plans-slide .tpl-price strong{font-size:19px;line-height:1;letter-spacing:-.5px}' +
+    '#mf-plans-slide .tpl-price span{font-size:9px;color:#9fb4d2}' +
+    '#mf-plans-slide .tpl-card p{font-size:9px;line-height:1.45;margin:0;color:#9fb4d2}' +
     '#mf-plans-slide .plans-streams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:4px}' +
     '#mf-plans-slide .plans-streams>div{background:rgba(145,177,229,.06);border:1px solid rgba(145,177,229,.18);border-radius:12px;padding:5px 7px}' +
     '#mf-plans-slide .plans-streams b{display:block;font-size:11px;color:#eaf2ff;margin-bottom:3px}' +
     '#mf-plans-slide .plans-streams span{font-size:9.5px;line-height:1.5;color:#9fb4d2}' +
-    '@media(max-width:900px){#mf-plans-slide .business-cards,#mf-plans-slide .agency-cards,#mf-plans-slide .plans-streams{grid-template-columns:1fr}}' +
+    '@media(max-width:900px){#mf-plans-slide .business-cards,#mf-plans-slide .agency-cards,#mf-plans-slide .tpl-cards,#mf-plans-slide .plans-streams{grid-template-columns:1fr}}' +
     '</style>';
 
   function planCard(o) {
@@ -295,15 +303,23 @@
       { label: en ? 'Agencies · 10 workspaces' : 'وكالات · 10 مساحات', title: en ? '10 workspaces' : '10 مساحات عمل', price: '1,300',
         line: en ? 'Or 12,480 EGP a year = 1,040 EGP a month' : 'أو 12,480 ج.م لمدة 12 شهرًا = 1,040 ج.م شهريًا' }
     ];
+    var tpl = [
+      { label: 'B2B ESSENTIALS', title: en ? 'B2B Essentials Bundle' : 'حزمة الشركات الأساسية', price: '199',
+        line: en ? '10 designs. Each design in Arabic and English, editable inside MailForge, with downloadable files.' : '10 تصميمات. كل تصميم بالعربية والإنجليزية، قابل للتعديل داخل MailForge مع ملفات للتحميل.' },
+      { featured: true, label: 'B2B PRO · MOST CHOSEN', title: en ? 'B2B Pro Templates Suite' : 'حزمة الشركات الاحترافية', price: '399',
+        line: en ? '25 designs. Each design in Arabic and English, editable inside MailForge, with downloadable files.' : '25 تصميمًا. كل تصميم بالعربية والإنجليزية، قابل للتعديل داخل MailForge مع ملفات للتحميل.' },
+      { label: en ? 'B2B ENTERPRISE & SEQUENCES' : 'B2B ENTERPRISE & SEQUENCES', title: en ? 'B2B Enterprise & Sequences Mega Pack' : 'الحزمة الشاملة وسلاسل المتابعة', price: '699',
+        line: en ? '60 designs + 20 ready follow-up series emails. Each design in Arabic and English, editable inside MailForge, with downloadable files.' : '60 تصميمًا + 20 رسالة جاهزة لسلاسل المتابعة. كل تصميم بالعربية والإنجليزية، قابل للتعديل داخل MailForge مع ملفات للتحميل.' }
+    ];
     var s = el('section', 'section deep-section');
     s.id = 'mf-plans-slide';
     s.innerHTML = PLANS_STYLE +
       '<div class="plans-wrap">' +
-        '<div class="section-head plans-head reveal"><div class="eyebrow">SUBSCRIPTION · EGP</div>' +
+        '<div class="section-head plans-head reveal"><div class="eyebrow">REVENUE · SUBSCRIPTIONS + TEMPLATE PACKS</div>' +
           '<h2>' + (en ? 'A subscription is recurring, <span>template packs are one-time.</span>'
                        : 'الاشتراك باقة متكررة، <span>والقوالب دفعة واحدة.</span>') + '</h2>' +
-          '<p>' + (en ? 'Paid subscription plans offered on the platform in Egyptian pounds, paid manually with admin confirmation. Sold to companies, agencies and training centers, and each client can be managed in a separate workspace, with plans built for multiple workspaces.'
-                      : 'باقات اشتراك مدفوعة معروضة على المنصة بالجنيه المصري، والدفع يدوي بتأكيد من الإدارة. تُباع للشركات والوكالات ومراكز التدريب، ويمكن إدارة كل عميل في مساحة عمل منفصلة، مع باقات مخصّصة لعدة مساحات عمل.') + '</p>' +
+          '<p>' + (en ? 'Paid subscription plans in Egyptian pounds, paid manually with admin confirmation, and a template store inside the platform selling packs once for 199 / 399 / 699 EGP. Sold to companies, agencies and training centers, each client in a separate workspace.'
+                      : 'باقات اشتراك مدفوعة بالجنيه المصري، والدفع يدوي بتأكيد من الإدارة، ومتجر القوالب داخل المنصة يبيع حزمًا دفعة واحدة بـ199 / 399 / 699 ج.م. تُباع للشركات والوكالات ومراكز التدريب، ولكل عميل مساحة عمل منفصلة.') + '</p>' +
         '</div>' +
         '<div class="plans-kinds reveal">' +
           '<span class="plans-kind on">' + (en ? 'Recurring · subscription plans' : 'اشتراك متكرر · الباقات') + '</span>' +
@@ -313,6 +329,14 @@
         '<p class="plans-sub reveal">' + (en ? 'Multiple workspaces for agencies' : 'مساحات عمل متعددة للوكالات') + '</p>' +
         '<div class="agency-cards reveal">' + agency.map(function (o) {
           return planCard({ label: o.label, title: o.title, price: o.price, unit: en ? 'EGP / month' : 'ج.م / شهر', line: o.line, ul: agencyUl });
+        }).join('') + '</div>' +
+        '<p class="plans-sub reveal">' + (en ? 'Template store inside the platform · one-time' : 'متجر القوالب داخل المنصة · دفعة واحدة') + '</p>' +
+        '<div class="tpl-cards reveal" id="tpl-packs">' + tpl.map(function (o) {
+          return '<article class="tpl-card' + (o.featured ? ' featured' : '') + '">' +
+            '<div class="plan-label">' + o.label + '</div>' +
+            '<h3>' + o.title + '</h3>' +
+            '<div class="tpl-price"><strong>' + o.price + '</strong><span>' + (en ? 'EGP · one-time' : 'ج.م · دفعة واحدة') + '</span></div>' +
+            '<p>' + o.line + '</p></article>';
         }).join('') + '</div>' +
         '<div class="plans-streams reveal">' +
           '<div><b>' + (en ? 'Platform subscriptions' : 'اشتراكات المنصة') + '</b><span>' +

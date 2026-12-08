@@ -336,7 +336,7 @@
 
 /* layer 8: full comparison, platform vs competitors and other ways (sourced, 2 Dec 2026) */
 (() => {
-  const anchor = document.querySelector('#template-store'); if (!anchor || document.querySelector('#compare-all')) return;
+  const anchor = document.querySelector('#business') || document.querySelector('#template-store'); if (!anchor || document.querySelector('#compare-all')) return;
   const sec = document.createElement('section'); sec.className = 'section deep-section'; sec.id = 'compare-all'; sec.dataset.presentTitle = 'مقارنة كاملة';
   anchor.after(sec);
   const NV = ['غير موثّق', 'not verified'];
@@ -376,7 +376,7 @@
   sec.querySelector('h2').setAttribute('data-en', 'Full comparison (1 of 3)'); sec.querySelector('h2').innerHTML = 'المقارنة الكاملة (1 من 3): المنصة والمنافسون والبدائل';
   // story order for page and presentation
   const after = (id, ref) => { const a = document.getElementById(id), r = document.getElementById(ref); if (a && r) r.after(a); };
-  after('template-store', 'sending-lifecycle'); after('cost-reference', 'template-store'); after('positioning', 'cost-reference'); after('competition', 'positioning'); after('compare-all', 'competition'); after('compare-all-2', 'compare-all'); after('compare-all-3', 'compare-all-2'); after('market', 'compare-all-3');
+  after('cost-reference', 'business'); after('positioning', 'cost-reference'); after('competition', 'positioning'); after('compare-all', 'competition'); after('compare-all-2', 'compare-all'); after('compare-all-3', 'compare-all-2'); after('market', 'compare-all-3');
   if (window.__mfRenderPrices) window.__mfRenderPrices();
 })();
 /* brand-kit colours strip removed from the public page (admin Colors tab keeps the platform defaults) */
