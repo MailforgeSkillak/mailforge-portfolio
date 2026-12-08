@@ -1245,7 +1245,6 @@
   "الشاملة: 60 تصميمًا مع 20 رسالة سلاسل متابعة · 699 ج.م": "Complete: 60 designs with 20 follow-up sequence messages · 699 EGP",
   "العودة للموقع": "Back to the site",
   "القوالب قابلة للتعديل داخل MailForge مع ملفات للتحميل، وتبقى ملكًا للعميل لاستخدامه الخاص حتى بعد انتهاء الاشتراك.": "Templates can be edited inside MailForge with files for download, and remain the customer's property for their own use even after the subscription ends.",
-  "المزوّد: OpenAI عبر بوابة Lovable AI. الموديل الأساسي openai/gpt-6-astra، وموديل للهجات العربية openai/gpt-5.6-sol.": "Provider: OpenAI through the Lovable AI gateway. The primary model is openai/gpt-6-astra, and openai/gpt-5.6-sol for Arabic dialects.",
   "تتبع الفتح والنقر وعدادات الارتداد.": "Open and click tracking and bounce counters.",
   "جهات اتصال: استيراد Sheets وCSV وWord، منع التكرار، سلة محذوفات.": "Contacts: import from Sheets, CSV and Word, duplicate prevention, trash.",
   "حد يومي للإرسال تضبطه إدارة المنصة (الافتراضي 500 رسالة لكل مساحة عمل خلال 24 ساعة)، وقد تفرض Gmail وOutlook حدودًا أقل.": "A daily send limit set by the platform admin (default 500 messages per workspace within 24 hours), and Gmail and Outlook may impose lower limits.",
