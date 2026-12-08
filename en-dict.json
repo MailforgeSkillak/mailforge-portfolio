@@ -1071,7 +1071,7 @@
   "11 أداة شغالة في المنصة": "11 tools are live in the platform",
   "11 أداة AI شغالة في المنصة": "11 AI tools live in the platform",
   "11 أداة ذكاء اصطناعي شغالة في المنصة": "11 AI tools live in the platform",
-    "11 أداة شغالة في المنصة، كلها على موديلات ذكاء اصطناعي. الجرد الكامل بالاسم والمكان في الجدول التالي.": "11 tools are live in the platform, all on AI models. The full inventory with names and locations is in the table below.",
+  "11 أداة شغالة في المنصة، كلها على موديلات ذكاء اصطناعي. الجرد الكامل بالاسم والمكان في الجدول التالي.": "11 tools are live in the platform, all on AI models. The full inventory with names and locations is in the table below.",
   "كل أداة لها مكان محدد داخل المنصة، ودور واحد واضح. الجدول التالي هو الجرد الكامل: الاسم، والمكان الذي تفتحها منه.": "Every tool has a fixed place in the platform and one clear role. The table below is the full inventory: name and where you open it.",
   "الرسائل المرسلة اللي ما اتفتحتش خلال المدة اللي تحددها الإعدادات بتتوسم «سبام محتمل»، وتظهر في سجل الإرسال ونتائج الحملة، وعددها ظاهر في كارت مستقل في لوحة التحكم، مع إعادة إرسال نظيفة بعنوان جديد.": "Sent messages that stay unopened for the period set in settings are tagged \"possible spam\". They show up in the send log and campaign results, their count sits in its own card on the dashboard, and a clean resend can go out with a fresh subject line.",
   "10 مساحات عمل": "10 workspaces",
@@ -1095,7 +1095,7 @@
   "MailForge by Skillak: منصة عربية ثنائية اللغة لإدارة القوالب والحملات البريدية والأتمتة الذكية عبر Gmail وOutlook، مع 146+ قالبًا و11 أداة ذكاء اصطناعي شغالة في المنصة": "MailForge by Skillak: a bilingual Arabic platform for managing templates, email campaigns and smart automation through Gmail and Outlook, with 146+ templates and 11 AI tools running inside the platform",
   "MailForge — 146+ قالبًا ثنائي اللغة، 11 أداة AI شغالة في المنصة، 4 سيناريوهات أتمتة جاهزة، وربط Gmail وOutlook عبر OAuth 2.0.": "MailForge — 146+ bilingual templates, 11 AI tools running inside the platform, 4 ready automation scenarios, and Gmail and Outlook connection via OAuth 2.0.",
   "Paymob — بند مستقبلي، مش متعاقد عليها.": "Paymob — a future item, not contracted.",
-      "«الوكالة هتسيب أداة عالمية» لسه فرضية محتاجة مقابلة.": "“An agency will drop a global tool” is still a hypothesis that needs an interview.",
+  "«الوكالة هتسيب أداة عالمية» لسه فرضية محتاجة مقابلة.": "“An agency will drop a global tool” is still a hypothesis that needs an interview.",
   "أو 12,480 ج.م لمدة 12 شهرًا = 1,040 ج.م شهريًا": "Or 12,480 EGP for 12 months = 1,040 EGP per month",
   "أو 4,800 ج.م لمدة 12 شهرًا = 400 ج.م شهريًا": "Or 4,800 EGP for 12 months = 400 EGP per month",
   "أو 7,200 ج.م لمدة 12 شهرًا = 600 ج.م شهريًا": "Or 7,200 EGP for 12 months = 600 EGP per month",
@@ -1173,7 +1173,6 @@
   "عزل بيانات العميل جوه مساحته — الخاصة متأكدة، وتصفية المشتركة لسه ما اتختبرتش.": "Client data isolation inside its workspace — private isolation is confirmed, and filtering of shared data has not been tested yet.",
   "علاقات العملاء": "Customer relationships",
   "على النسخة الشغالة، من غير نشر (deploy) لسه.": "On the running version, not deployed yet.",
-  "فتح وكليك وارتداد: قراءة NDR وpostmaster، وسم «سبام محتمل» على 3 رسايل جوجل حطتها في الإنبوكس.": "Opens, clicks and bounces: reading NDRs and postmaster, and the “possible spam” tag on 3 messages that Google placed in the inbox.",
   "فحص قبل الإرسال، واختبار A/B، وتحليلات، وتصدير CSV.": "Pre-send checking, A/B testing, analytics, and CSV export.",
   "فرضية محتاجة تأكيد من عميل": "A hypothesis that needs confirmation from a client",
   "كل مساحة بتسيب 180 جنيه في الشهر.": "Each workspace leaves 180 EGP a month.",
@@ -1264,5 +1263,6 @@
   "الصفحة غير موجودة": "Page not found",
   "الصفحة غير موجودة — MailForge": "Page not found — MailForge",
   "قد يكون الرابط غير صحيح أو تم نقل الصفحة. ارجع إلى قصة MailForge وتعرّف على المنصة.": "The link may be wrong or the page may have moved. Go back to the MailForge story and get to know the platform.",
-  "العودة إلى الموقع": "Back to the site"
+  "العودة إلى الموقع": "Back to the site",
+  "فتح وكليك، ووسم «سبام محتمل» على 3 رسايل جوجل حطتها في الإنبوكس.": "Open and click, and the “possible spam” tag on 3 messages that Google placed in the inbox."
 }
