@@ -1,5 +1,5 @@
 /* Layer 2: same MailForge palette */
-.jump-bar{position:sticky;top:82px;z-index:48;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px clamp(16px,5vw,76px);background:rgba(13,19,33,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.jump-bar{position:fixed;inset-inline:0;top:82px;z-index:48;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px clamp(16px,5vw,76px);background:rgba(13,19,33,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-115%);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease}.jump-bar.jb-on{transform:none;opacity:1;pointer-events:auto}
 .jump-bar::-webkit-scrollbar{display:none}
 .jump-bar a{flex:none;font-size:12px;color:#a9bbd6;border:1px solid transparent;border-radius:999px;padding:6px 14px;transition:.2s;white-space:nowrap}
 .jump-bar a:hover{color:#fff;background:rgba(255,255,255,.05)}

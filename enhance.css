@@ -113,7 +113,7 @@ body.presenting .pres-bar{display:flex}
 body.presenting .pres-prog{display:block}.pres-prog i{display:block;height:100%;background:var(--grad);transition:width .4s}
 /* Responsive polish */
 @media(max-width:900px){.xp-shell{grid-template-columns:1fr}.xp-steps{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x mandatory}.xp-step{min-width:170px;scroll-snap-align:start}.fx-dots{display:none}}
-@media(max-width:600px){.xp-pane{padding:16px}.xp-templates{gap:6px}.xp-bars div{grid-template-columns:56px 1fr 38px}.present-btn{right:12px;bottom:14px;padding:10px 13px;font-size:12px}.back-to-top{bottom:68px!important}.bk-swatches{margin-inline-start:0}.pres-title{display:none}body.presenting main>section.pres-cur{padding:30px 16px 100px!important}}
+@media(max-width:600px){.xp-pane{padding:16px}.xp-templates{gap:6px}.xp-bars div{grid-template-columns:56px 1fr 38px}.present-btn{right:8px;bottom:8px;padding:8px 10px;font-size:11px;border-radius:10px}.back-to-top{bottom:68px!important}.bk-swatches{margin-inline-start:0}.pres-title{display:none}body.presenting main>section.pres-cur{padding:30px 16px 100px!important}}
 @media(max-width:380px){.hero h1{font-size:33px!important}.xp-step{min-width:150px}}
 .fx-off *,.fx-off *:before,.fx-off *:after{animation:none!important}
 @media(prefers-reduced-motion:reduce){body:before,.hero h1,.floating-tag,.orbit{animation:none!important}}

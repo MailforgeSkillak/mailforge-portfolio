@@ -114,7 +114,7 @@
     const m = buildRe(c), on = Object.keys(m.hex).length > 0;
     [...document.styleSheets].forEach(sh => { let rules; try { rules = sh.cssRules; } catch (_) { return; } if (!rules) return; walk(rules, rule => { const st = rule.style; let o = origC.get(rule); for (let i = 0; i < st.length; i++) { const p = st[i]; const val = st.getPropertyValue(p); if (!/#[0-9a-f]{6}|rgba?\(/i.test(val) && !(o && o[p])) continue; if (!o) { o = {}; origC.set(rule, o); } if (o[p] === undefined) o[p] = val; const nv = on ? remap(o[p], m) : o[p]; if (nv !== val) st.setProperty(p, nv, st.getPropertyPriority(p)); } }); });
     document.querySelectorAll('[style*="#"]').forEach(el => { if (el.closest('.brand-kit')) return; const o0 = el.dataset.mfOrig || (el.dataset.mfOrig = el.getAttribute('style')); el.setAttribute('style', on ? remap(o0, m) : o0); });
-    document.querySelectorAll('svg [stroke^="#"],svg [fill^="#"],svg stop[stop-color]').forEach(el => ['stroke', 'fill', 'stop-color'].forEach(a => { const v = el.getAttribute(a); if (!v) return; const k = 'mfO' + a; const o0 = el.dataset[k] || (el.dataset[k] = v); el.setAttribute(a, on ? remap(o0, m) : o0); }));
+    document.querySelectorAll('svg [stroke^="#"],svg [fill^="#"],svg stop[stop-color]').forEach(el => ['stroke', 'fill', 'stop-color'].forEach(a => { const v = el.getAttribute(a); if (!v) return; const k = 'data-mfo-' + a; const o0 = el.getAttribute(k) || (el.setAttribute(k, v), v); el.setAttribute(a, on ? remap(o0, m) : o0); }));
   };
 
   // ---------- demos ----------
@@ -150,6 +150,13 @@
     const rtl = getComputedStyle(jb).direction === 'rtl';
     jb.scrollTo({ left: rtl ? start - max : start });
   };
+  // reveal only after the hero: fixed, so it reserves no space under the header
+  const heroEl = $('.hero'); let jbRaf = 0;
+  const jbSync = () => { jbRaf = 0; const hh = ($('.site-header') || {}).offsetHeight || 82;
+    const lim = heroEl ? heroEl.offsetTop + heroEl.offsetHeight - hh - 8 : 400;
+    jb.classList.toggle('jb-on', window.scrollY > lim); };
+  const jbOnScroll = () => { if (!jbRaf) jbRaf = requestAnimationFrame(jbSync); };
+  addEventListener('scroll', jbOnScroll, { passive: true }); addEventListener('resize', jbOnScroll); jbSync();
   const jio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('a', jb).forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) centerPill(a); }); }), { rootMargin: '-35% 0px -55% 0px' });
   jumps.forEach(j => { const s = $('#' + j[0]); s && jio.observe(s); });
 
