@@ -87,9 +87,19 @@
     var cv = sp.querySelector('.pfx-cine');
     var reveal = function () { sp.classList.add('fin'); setTimeout(endSplash, 2600); };
     var started = null;
-    try { started = window.__mfCine ? window.__mfCine.play(cv, reveal, reveal) : null; } catch (err) { started = null; }
-    cineStop = (typeof started === 'function') ? started : null;
-    if (!started) { sp.classList.add('fin'); setTimeout(endSplash, 2000); }
+    // 2D film on a fresh canvas (a canvas that already served WebGL cannot take a 2D context)
+    function play2D() {
+      if (splashDone) return;
+      var old = sp.querySelector('.pfx-cine');
+      if (old && old.parentNode) { var nc = document.createElement('canvas'); nc.className = 'pfx-cine'; old.parentNode.replaceChild(nc, old); cv = nc; }
+      var st2 = null;
+      try { st2 = window.__mfCine ? window.__mfCine.play(cv, reveal, reveal) : null; } catch (err) { st2 = null; }
+      cineStop = (typeof st2 === 'function') ? st2 : null;
+      if (!st2) { sp.classList.add('fin'); setTimeout(endSplash, 2000); }
+    }
+    // 3D film with its synthesized score first; the 2D film takes over if WebGL is missing or fails
+    try { started = (window.__mfCine3D && window.__mfCine3D.available()) ? window.__mfCine3D.play(cv, reveal, reveal, play2D) : null; } catch (err) { started = null; }
+    if (typeof started === 'function') cineStop = started; else { started = null; play2D(); }
     var skipB = sp.querySelector('.pp10-skip');
     if (skipB) {
       skipB.textContent = isEN() ? 'Skip intro \u23ED' : '\u062A\u062E\u0637\u064A \u0627\u0644\u0645\u0642\u062F\u0645\u0629 \u23ED';
