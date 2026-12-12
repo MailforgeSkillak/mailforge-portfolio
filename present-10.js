@@ -115,10 +115,9 @@
   intro.innerHTML = '<div class="pp10-intro-in"><p class="q"></p><p class="n"></p></div>';
 
   var hud = el('div', 'pp10-hud');
+  // the SAMSUNG lockup that used to sit in the HUD row was removed at Mahmoud's request (12 Dec 2026);
+  // the slot stays empty so the HUD row keeps its exact layout.
   var brandHeader = el('div', 'pp10-brand-header');
-  brandHeader.setAttribute('role', 'img');
-  brandHeader.setAttribute('aria-label', 'SAMSUNG, Together for Tomorrow! Enabling People');
-  brandHeader.innerHTML = '<img class="pp10-brand-lockup" src="assets/samsung-lockup-exact.png?v=20261208-63" alt="" width=2429 height=140>';
   var phaseEl = el('div', 'pp10-phase');
   var countEl = el('div', 'pp10-count');
   var timerEl = el('div', 'pp10-timer', '00:00');
