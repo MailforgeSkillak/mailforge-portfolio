@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-11 15:15 UTC",
+ "updated": "2026-12-12 09:41 UTC",
  "fx": {
-  "rate": 54.250799,
-  "date": "2026-12-11",
+  "rate": 54.239745,
+  "date": "2026-12-12",
   "source": "ExchangeRate-API (open access, mid-market)",
   "url": "https://www.exchangerate-api.com"
  },
@@ -15,7 +15,7 @@
    "price": 20,
    "cur": "USD",
    "est": 1,
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://mailchimp.com/pricing/marketing/"
   },
@@ -27,7 +27,7 @@
    "price": 350,
    "cur": "USD",
    "est": 1,
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://mailchimp.com/pricing/marketing/"
   },
@@ -38,7 +38,7 @@
    "inc": 5000,
    "price": 9,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.brevo.com/pricing/"
   },
@@ -50,7 +50,7 @@
    "price": 18,
    "cur": "USD",
    "est": 1,
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.brevo.com/pricing/"
   },
@@ -61,7 +61,7 @@
    "inc": 150000,
    "price": 499,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.brevo.com/pricing/"
   },
@@ -72,7 +72,7 @@
    "inc": null,
    "price": 12,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.mailerlite.com/pricing"
   },
@@ -83,7 +83,7 @@
    "inc": null,
    "price": 25,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.mailerlite.com/pricing"
   },
@@ -105,7 +105,7 @@
    "inc": null,
    "price": 29.95,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.gmass.co/pricing"
   },
@@ -116,7 +116,7 @@
    "inc": null,
    "price": 39.95,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.gmass.co/pricing"
   },
@@ -127,7 +127,7 @@
    "inc": null,
    "price": 59.95,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.gmass.co/pricing"
   },
@@ -138,7 +138,7 @@
    "inc": 5000,
    "price": 5.99,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.mailmeteor.com/pricing"
   },
@@ -149,7 +149,7 @@
    "inc": 30000,
    "price": 17.99,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.mailmeteor.com/pricing"
   },
@@ -160,7 +160,7 @@
    "inc": null,
    "price": 35.99,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://www.mailmeteor.com/pricing"
   },
@@ -171,7 +171,7 @@
    "inc": null,
    "price": 69,
    "cur": "USD",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "ok": true,
    "url": "https://sendy.co",
    "once": 1
