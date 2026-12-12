@@ -45,7 +45,7 @@ body.pp10-on .pfx-cover .pfx-cv-exit{display:none!important}
 .pp10-cta:focus-visible{outline:2px solid #9bc5ff;outline-offset:2px}
 @media(max-width:700px){body.pp10-on .pp10-hud{gap:8px;padding:8px 10px}.pp10-cta{padding:6px 10px;font-size:11px;border-radius:9px}}
 
-/* Samsung lockup shares the existing HUD row, no separate strip or plate. */
+/* HUD row: the brand lockup slot is empty now (Samsung mark removed 12 Dec 2026). */
 .pp10-hud .pp10-brand-header{position:static;display:flex;align-items:center;justify-content:flex-start;flex:0 1 auto;min-width:0;pointer-events:none;background:transparent}
 .pp10-brand-header img{display:block;width:min(370px,29vw);height:auto;max-height:36px;object-fit:contain}
 .pp10-controls{position:absolute;inset:7px 12px;display:flex;align-items:center;justify-content:space-between;direction:ltr;pointer-events:none}
