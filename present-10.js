@@ -197,7 +197,7 @@
     var s = SLIDES[idx];
     var p = PHASES[s.phase];
     phaseEl.textContent = (isEN() ? p.en : p.ar);
-    countEl.textContent = (idx + 1) + ' ' + t('of') + ' ' + SLIDES.length;
+    countEl.textContent = isEN() ? ('Page ' + (idx + 1) + ' of ' + SLIDES.length) : ('\u0627\u0644\u0635\u0641\u062d\u0629 ' + (idx + 1) + ' \u0645\u0646 ' + SLIDES.length);
     Array.prototype.forEach.call(dots.children, function (b, i) { b.classList.toggle('on', i === s.phase); });
     prevB.textContent = t('prev'); nextB.textContent = t('next'); exitB.textContent = t('exit');
     ctaB.textContent = isEN() ? 'Try the platform now' : '\u062C\u0631\u0651\u0628 \u0627\u0644\u0645\u0646\u0635\u0629 \u0627\u0644\u0622\u0646';
