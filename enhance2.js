@@ -136,7 +136,7 @@
   ['#ddStage', '#ldStage'].forEach(s => { const el = $(s); el && dio.observe(el); });
 
   // ---------- jump bar ----------
-  const jumps = [['story', 'المشكلة', 'Problem'], ['market', 'السوق', 'Market'], ['platform', 'المنصة', 'Platform'], ['ai', 'الأدوات', 'Tools'], ['business', 'التسعير', 'Pricing'], ['business-model', 'البزنس موديل', 'Business model'], ['evidence', 'الأدلة', 'Evidence'], ['roadmap', 'خارطة الطريق', 'Roadmap']]
+  const jumps = [['story', 'المشكلة', 'Problem'], ['market', 'السوق', 'Market'], ['solution', 'الحل', 'Solution'], ['platform', 'المنصة', 'Platform'], ['ai', 'الأدوات', 'Tools'], ['business', 'التسعير', 'Pricing'], ['evidence', 'الأدلة', 'Evidence'], ['roadmap', 'خارطة الطريق', 'Roadmap']]
   const jb = document.createElement('nav'); jb.className = 'jump-bar'; jb.setAttribute('aria-label', 'انتقال سريع');
   jb.innerHTML = jumps.map(j => `<a href="#${j[0]}" data-en="${j[2]}">${j[1]}</a>`).join('');
   const hdr = $('.site-header'); hdr?.after(jb);
@@ -381,9 +381,7 @@
     <p class="mf-note reveal" ${D('المصادر: ' + Object.values(src).join(' · '), 'Sources: ' + Object.values(src).join(' · '))}</p>`;
   [2, 3].forEach(n => { const x = document.createElement('section'); x.className = 'section deep-section'; x.id = 'compare-all-' + n; x.dataset.presentTitle = 'مقارنة كاملة ' + n; x.innerHTML = `<div class="section-head reveal"><div class="eyebrow">Full comparison ${n} / 3</div><h2 ${D('المقارنة الكاملة (' + n + ' من 3)', 'Full comparison (' + n + ' of 3)')}</h2></div><div class="cmp-wrap reveal"><div id="cmpTable${n}"></div></div><p class="mf-note reveal" ${D('«غير موثّق» تعني أننا لم نتحقق. الأسعار تُقرأ تلقائيًا من الصفحات الرسمية وتُحوَّل بسعر صرف مؤرَّخ.', '“Not verified” means we did not check. Prices are read automatically from official pages and converted at a dated rate.')}</p>`; (n === 2 ? sec : document.querySelector('#compare-all-2')).after(x); });
   sec.querySelector('h2').setAttribute('data-en', 'Full comparison (1 of 3)'); sec.querySelector('h2').innerHTML = 'المقارنة الكاملة (1 من 3): المنصة والمنافسون والبدائل';
-  // story order for page and presentation
-  const after = (id, ref) => { const a = document.getElementById(id), r = document.getElementById(ref); if (a && r) r.after(a); };
-  after('cost-reference', 'business'); after('positioning', 'cost-reference'); after('competition', 'positioning'); after('compare-all', 'competition'); after('compare-all-2', 'compare-all'); after('compare-all-3', 'compare-all-2'); after('market', 'compare-all-3');
+  // page order is owned by order.js (one list, 12 Dec 2026); this script only builds sections
   if (window.__mfRenderPrices) window.__mfRenderPrices();
 })();
 /* brand-kit colours strip removed from the public page (admin Colors tab keeps the platform defaults) */
