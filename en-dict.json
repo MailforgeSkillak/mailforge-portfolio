@@ -1280,7 +1280,6 @@
  "أقسام جاهزة وقابلة للحفظ": "Ready sections you can save",
  "أقسام جاهزة تُدرج في القالب بضغطة، وزر «حفظ كقسم» يحفظ أي عنصر تصممه لتعيد استخدامه في قوالب أخرى.": "Ready sections added to a template in one click, and a “save as section” button that keeps any element you design for reuse in other templates.",
  "شروط لكل عنصر": "Conditions on every element",
- "تبويب «الشروط» داخل خصائص أي عنصر، بجانب المحتوى والشكل، والعناصر تبقى قابلة للتحرير داخل الاستديو.": "A “conditions” tab inside any element’s properties, next to content and style, while the elements stay editable in the studio.",
  "معاينة على الهاتف": "Preview on the phone",
  "زر mobile داخل المحرر يعرض الرسالة بعرض شاشة الهاتف، بجانب عرض الكمبيوتر والتابلت، قبل الإرسال.": "A mobile button in the editor shows the message at phone width, alongside desktop and tablet, before sending.",
  "أربعة من الثمانية بتفصيل:": "Four of the eight in detail:",
@@ -1294,5 +1293,16 @@
  "خصائص العنصر": "Element properties",
  "الشروط": "Conditions",
  "وضع الهاتف": "Phone mode",
- "معاينة فورية": "Instant preview"
+ "معاينة فورية": "Instant preview",
+ "تبويب «الشروط» داخل خصائص أي عنصر: حدّد من يستلم العنصر، أو أخفِه عندما لا يوجد ما يعرضه، أو كرّره لكل بند في قائمة. شروط جاهزة تُطبَّق بضغطة، والعنصر يبقى ظاهرًا وقابلًا للتحرير أثناء التصميم، وتُطبَّق القواعد في معاينة المستلم وفي الرسائل المرسلة.": "A “conditions” tab inside any element’s properties: choose who receives the element, hide it when there is nothing to show, or repeat it for every item in a list. Ready-made conditions apply in one click, the element stays visible and editable while you design, and the rules apply in the recipient preview and in sent messages.",
+ "خلفيات الأقسام": "Section backgrounds",
+ "ضع صورة خلف نص أي قسم، واستبدلها أو أزلها من نفس اللوحة، بجانب الألوان والتدرّج اللوني والإطار والتأثيرات.": "Put an image behind the text of any section, and replace or remove it from the same panel, next to colours, gradients, borders and effects.",
+ "خطوط عربية مدمجة": "Built-in Arabic fonts",
+ "خطوط عربية مثل Cairo وTajawal تُحمَّل مع الاستديو وتُستخدم في نص الرسالة، مع تحكم في حجم الخط وسمكه وارتفاع السطر وتباعد الأحرف لكل مستوى نص.": "Arabic fonts such as Cairo and Tajawal load with the studio and are used in the message text, with control over size, weight, line height and letter spacing for each text level.",
+ "من يستلم العنصر": "Who receives the element",
+ "شروط جاهزة": "Ready-made conditions",
+ "تكرار لكل بند": "Repeat per list item",
+ "صورة خلفية": "Background image",
+ "ألوان وتدرّج": "Colours and gradients",
+ "تحكم كامل": "Full control"
 }
