@@ -210,7 +210,6 @@ body.pp10-on section.pp10-active.hero .deck-qr span{font-size:15px;font-weight:7
         <p class="hero-lead" data-editable="heroLead" data-edit-label="وصف الواجهة الرئيسية">منصة تسويق بريدي للشركات والوكالات ومراكز التدريب في مصر والوطن العربي: واجهة وقوالب ومكونات عربية بالكامل من اليمين لليسار، أسعار بالجنيه المصري، ودفع محلي يدوي بالتحويل (إنستاباي، فوري، أورانج كاش، تحويل بنكي) بتأكيد من الإدارة. مساحة عمل لكل عميل، أدوار للفريق، وحد إرسال يومي مستقل لكل مساحة.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#story">ابدأ الرحلة <span>↓</span></a>
-          <a class="btn btn-ghost" href="https://mailforge-skillak.com" target="_blank" rel="noopener">زيارة النسخة الحالية <span>↗</span></a>
         </div>
         <div class="hero-chips">
           <span>146+ Bilingual Templates</span><span>Arabic RTL · Prices in EGP</span><span>B2B · Client workspaces · Team roles</span><span>Manual local payment in EGP</span><span>Gmail &amp; Outlook OAuth 2.0</span><span dir="ltr">11 AI tools live in the platform</span><span>First 7 days free</span>
@@ -1120,6 +1119,55 @@ body.pp10-on section.pp10-active.hero .deck-qr span{font-size:15px;font-weight:7
 
 
 
+    <!-- TEAM (presentation-mode only slide) -->
+    <section class="section section-team" id="team">
+      <style>
+        body:not(.pp10-on) #team{display:none}
+        body.pp10-on section#team.pp10-active{display:flex!important;flex-direction:column;justify-content:center}
+        #team .team-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:286px 1fr;gap:44px;align-items:center;width:100%;max-width:1060px;margin-inline:auto;padding:34px;border:1px solid rgba(140,177,241,.2);border-radius:26px;background:linear-gradient(145deg,rgba(22,39,69,.9),rgba(11,20,39,.88));box-shadow:0 30px 80px rgba(0,0,0,.35)}
+        #team .team-panel:before{content:"";position:absolute;inset:-45% 45% auto -25%;height:460px;pointer-events:none;background:radial-gradient(ellipse at 30% 30%,rgba(37,99,235,.3),transparent 62%)}
+        #team .team-panel:after{content:"";position:absolute;inset:auto -20% -55% 55%;height:420px;pointer-events:none;background:radial-gradient(ellipse at 60% 40%,rgba(0,166,244,.16),transparent 65%)}
+        #team .team-photo{position:relative;z-index:1;aspect-ratio:3/4;max-height:400px;border-radius:22px;overflow:hidden;border:1px solid rgba(140,177,241,.35);background:linear-gradient(160deg,#16243d,#0b1323);display:grid;place-items:center}
+        #team .team-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+        #team .team-photo:after{content:"";position:absolute;inset:auto 0 0;height:34%;pointer-events:none;background:linear-gradient(to top,rgba(11,20,39,.9),rgba(11,20,39,0))}
+        #team .team-photo .ph{display:grid;place-items:center;gap:12px;color:#6f86ab;font-size:12px;text-align:center;padding:16px}
+        #team .team-photo .ph svg{width:62px;height:62px;opacity:.5}
+        #team .team-body{position:relative;z-index:1}
+        #team .team-name{font-size:clamp(26px,3vw,38px);line-height:1.35;margin:0 0 8px}
+        #team .team-role{color:#8fb6ff;font-size:14px;margin:0 0 24px}
+        #team .team-actions{margin:-8px 0 22px}
+        #team .team-cta{padding:9px 16px;font-size:12px;gap:8px}
+        #team .team-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0 0 24px;max-width:560px}
+        #team .team-facts li{padding:12px 16px;border:1px solid rgba(140,177,241,.22);border-radius:13px;background:rgba(255,255,255,.03)}
+        #team .team-facts b{display:block;color:#f2f7ff;font-size:13px;font-weight:600}
+        #team .team-facts span{color:#8ea3c0;font-size:11px}
+        #team .team-line{color:#b9c6da;font-size:14px;line-height:2;margin:0;max-width:54ch}
+        @media(max-width:760px){#team .team-panel{grid-template-columns:1fr;gap:26px;padding:24px}#team .team-photo{max-width:230px;aspect-ratio:1/1;margin-inline:auto}}
+      </style>
+      <div class="section-head reveal">
+        <div class="eyebrow" data-en="The team">الفريق</div>
+        <h2 data-en="Who is behind MailForge.">مين ورا <span>MailForge</span>؟</h2>
+        <p data-en="One name owns the product and builds it.">اسم واحد بيملك المنتج وبيبنيها.</p>
+      </div>
+      <div class="team-panel reveal">
+        <div class="team-photo" id="teamPhoto">
+          <img src="assets/team/mahmoud.jpg" alt="محمود حامد أحمد" width="810" height="1080" data-en-alt="Mahmoud Hamed Ahmed">
+        </div>
+        <div class="team-body">
+          <h3 class="team-name" data-en="Mahmoud Hamed Ahmed">محمود حامد أحمد</h3>
+          <p class="team-role" data-en="Founder and owner, MailForge by Skillak">المؤسس والمالك · MailForge by Skillak</p>
+          <div class="team-actions">
+            <a class="btn btn-ghost team-cta" href="https://mahmoudhamed24.github.io/Mahmoud_Hamed/" target="_blank" rel="noopener"><span data-en="Portfolio">البرتوفليو</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="team-facts">
+            <li><b data-en="Sohag, Egypt">سوهاج، مصر</b><span data-en="Based in">مقر العمل</span></li>
+            <li><b data-en="Programmes and training coordination">تنسيق برامج وتدريب</b><span data-en="Background">الخلفية المهنية</span></li>
+          </ul>
+          <p class="team-line" data-en="Before MailForge he worked in training-programme coordination and followed field teams. The idea started there: getting one important message to a large group of people took more time and effort than it should.">قبل MailForge اشتغل في تنسيق برامج تدريبية ومتابعة فرق ميدانية. الفكرة بدأت من هناك: تنظيم رسالة مهمة لعدد كبير من الناس كان بياخد وقت ومجهود أكبر من اللازم.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="section deep-section faq-section" id="faq">
       <div class="section-head center reveal">
@@ -1164,9 +1212,18 @@ body.pp10-on section.pp10-active.hero .deck-qr span{font-size:15px;font-weight:7
     <a class="footer-brand" href="#top"><img loading="lazy" src="assets/mailforge-logo.png" data-media-slot="brandLogo" alt="" width="512" height="512"><b>MailForge</b><span>by Skillak</span></a>
     <p data-editable="footerNote" data-edit-label="ملاحظة أسفل الموقع">MailForge — 146+ قالبًا ثنائي اللغة، 11 أداة AI شغالة في المنصة، 8 سيناريوهات أتمتة جاهزة، وربط Gmail وOutlook عبر OAuth 2.0.</p>
     <a href="https://mailforge-skillak.com" target="_blank" rel="noopener">mailforge-skillak.com ↗</a>
-    <a class="footer-admin-link" href="admin.html">لوحة إدارة المحتوى ↗</a>
     <small>© <span id="year"></span> MailForge by Skillak. All rights reserved.</small>
   </footer>
+
+  <!-- discreet admin access: small dot, bottom-right, above the presentation button -->
+  <a class="admin-dot" href="admin.html" aria-label="Admin"><span></span></a>
+  <style>
+    .admin-dot{position:fixed;right:6px;bottom:68px;width:44px;height:44px;display:grid;place-items:center;z-index:59;border-radius:50%;text-decoration:none;-webkit-tap-highlight-color:transparent}
+    .admin-dot span{width:9px;height:9px;border-radius:50%;background:rgba(150,182,228,.26);box-shadow:0 0 0 1px rgba(150,182,228,.10);transition:background .2s}
+    .admin-dot:hover span,.admin-dot:focus-visible span{background:rgba(150,182,228,.45)}
+    body.pp10-on .admin-dot{display:none}
+    @media(max-width:700px){.admin-dot{bottom:70px;right:4px}}
+  </style>
 
 
   <!-- Image lightbox -->
