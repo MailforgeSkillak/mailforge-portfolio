@@ -77,6 +77,7 @@
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
     document.removeEventListener('keydown', splashKey, true);
     show(0);
+    startClock();
   }
   function splashKey(e) { if (e.key === 'Escape') return; e.preventDefault(); endSplash(); }
   function splashClick() { endSplash(); }
@@ -131,7 +132,14 @@
     return mm + ':' + ss;
   }
   function saveClock(s) { try { localStorage.setItem(TIMER_KEY, String(s)); } catch (err) {} }
+  function startClock() {
+    timerStart = Date.now();
+    timerEl.textContent = fmtClock(timerBase);
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(timerTick, 1000);
+  }
   function stopClock() {
+    if (!timerId) { timerStopped = true; return; }
     if (timerId) { clearInterval(timerId); timerId = null; }
     timerStopped = true;
     saveClock(timerBase + Math.max(0, Math.floor((Date.now() - timerStart) / 1000)));
@@ -413,8 +421,8 @@
       timerStopped = false;
     }
     timerStart = Date.now(); timerEl.textContent = fmtClock(timerBase);
-    if (timerId) clearInterval(timerId);
-    timerId = setInterval(timerTick, 1000);
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    if (resumeAt) startClock();
     if (!plansSlide) plansSlide = buildPlans();
     if (!plansSlide.parentNode) document.body.appendChild(plansSlide);
     renumber();
