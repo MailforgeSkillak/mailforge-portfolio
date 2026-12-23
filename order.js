@@ -14,7 +14,7 @@
     'ai', 'ai-details', 'technology', 'highlights', 'pwa',
     'positioning', 'competition', 'compare-all', 'compare-all-2', 'compare-all-3', 'moat',
     'business', 'cost-reference', 'business-model', 'economics', 'evidence',
-    'roadmap', 'expansion', 'faq', 'closing'
+    'roadmap', 'expansion', 'team', 'faq', 'closing'
   ];
 
   function apply() {

@@ -27,8 +27,8 @@
     { id: 'roadmap', phase: 4 },
     { id: 'expansion', phase: 4 },
     { id: 'story', phase: 4 },
-    { id: 'faq', phase: 4 },
     { id: 'team', phase: 4 },
+    { id: 'faq', phase: 4 },
     { id: 'closing', phase: 4 }
   ];
   var PHASES = [
