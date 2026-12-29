@@ -88,6 +88,8 @@
     "defaultLang": null,
     "animations": true,
     "floatingCta": true,
-    "presentButton": true
+    "presentButton": true,
+    "deckQrEnabled": false,
+    "deckQrUrl": null
   }
 }

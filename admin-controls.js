@@ -39,7 +39,7 @@
 @media(max-width:640px){.ctl-body{padding:6px 14px 14px}.ctl-head{padding:14px}.ctl-line{align-items:flex-start}.ctl-tools input[type=search]{min-width:100%}.ctl-bar{margin-inline:0;padding:12px 14px;flex-wrap:wrap}.ctl-bar .btn{width:100%}.ctl-item{padding:11px}}`;
   document.head.append(css);
 
-  let ctl = { hideAllNotes: false, hiddenNotes: [], hiddenSections: [], animations: true, floatingCta: true, presentButton: true };
+  let ctl = { hideAllNotes: false, hiddenNotes: [], hiddenSections: [], animations: true, floatingCta: true, presentButton: true, deckQrEnabled: false, deckQrUrl: '' };
   let notes = [], sections = [];
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } };
   const toast = m => { const t = $('#toast'); if (t) { t.textContent = m; t.className = 'toast show'; setTimeout(() => t.className = 'toast', 3500); } else alert(m); };
@@ -61,6 +61,7 @@
     <div class="ctl-line"><div><b>زر «جرّب MailForge الآن»</b><small>الزر العائم أسفل الصفحة.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlCta"><span></span></label></div>
     <div class="ctl-line"><div><b>زر «وضع العرض»</b><small>يفتح الأقسام كشرائح بملء الشاشة.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlPres"><span></span></label></div>
     <div class="ctl-line"><div><b>اللغة الافتراضية للموقع</b><small>تُطبَّق على الزائر الجديد فقط؛ يبقى بإمكانه التبديل بزر اللغة أعلى الصفحة.</small></div><select id="ctlLang" style="border:1px solid #dce5f2;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px"><option value="ar">العربية</option><option value="en">English</option></select></div></div></section>
+  <section class="ctl-card"><div class="ctl-head"><div><h3>QR أول شريحة في وضع العرض</h3><small>الكود الذي يظهر أسفل شريحة البداية في وضع العرض فقط</small></div><span class="ctl-badge" id="ctlQrBadge"></span></div><div class="ctl-body"><div class="ctl-line"><div><b>إظهار الـQR</b><small>مغلق افتراضيًا. عند التشغيل يظهر الكود في أول شريحة من وضع العرض، وعند الإيقاف لا يظهر إطلاقًا.</small></div><label class="ctl-switch"><input type="checkbox" id="ctlQrOn"><span></span></label></div><div class="ctl-line"><div style="flex:1;min-width:0"><b>الرابط الذي يفتحه الـQR</b><small>أي رابط http أو https. الكود يُرسم من هذا الرابط تلقائيًا داخل الموقع.</small><input id="ctlQrUrl" type="url" dir="ltr" placeholder="https://" style="margin-top:8px;width:100%;box-sizing:border-box;border:1px solid #dce5f2;border-radius:10px;padding:9px 11px;font:12px sans-serif;direction:ltr"></div><div id="ctlQrPrev" style="flex:none;width:104px;height:104px;border:1px solid #e8eef8;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden"><span style="font-size:10px;color:#94a3b8">معاينة</span></div></div><div class="ctl-tools"><button type="button" class="ctl-btn" id="ctlQrDefault">الرابط الأصلي (نموذج التسجيل)</button><button type="button" class="ctl-btn" id="ctlQrTest">فتح الرابط في تبويب جديد</button></div></div></section>
   <section class="ctl-card"><div class="ctl-head"><div><h3>الأسعار والإجمالي</h3><small>عدّل الأسعار والخطط وسعر الصرف والحد اليومي. العرض بالجنيه المصري دائمًا.</small></div><span class="ctl-badge">EGP</span></div><div class="ctl-body" id="ctlPrice"></div></section>
   <section class="ctl-card"><div class="ctl-head"><div><h3>الألوان</h3><small>تُطبَّق على الموقع ووضع العرض وشريط الهوية وصفحة الملخص.</small></div><span class="ctl-badge" id="ctlColBadge"></span></div><div class="ctl-body" id="ctlColors"></div></section>
   <div class="ctl-bar"><span class="ctl-dirty" id="ctlDirty">لا توجد تغييرات غير محفوظة</span><button type="button" class="btn btn-primary" id="saveControls">حفظ المسودة</button></div>`;
@@ -91,9 +92,29 @@
     i.addEventListener('change', () => { l.classList.toggle('off', !i.checked); st.textContent = i.checked ? (long !== undefined ? 'ظاهرة' : 'ظاهر') : (long !== undefined ? 'مخفية' : 'مخفي'); mark(); });
     sw.append(i, document.createElement('span')); l.append(t, sw); return l;
   };
+  const DEF_QR_URL = 'https://mailforge-skillak.com/f/7a728b4d-f55e-4b4b-985d-3a2ca4faf419';
+  const qrPreview = () => {
+    const box = $('#ctlQrPrev'); if (!box) return;
+    const url = ($('#ctlQrUrl').value || '').trim();
+    box.replaceChildren();
+    const msg = t => { const s2 = document.createElement('span'); s2.style.cssText = 'font-size:10px;color:#94a3b8;padding:6px;text-align:center'; s2.textContent = t; box.append(s2); };
+    if (!url) return msg('لا يوجد رابط');
+    const data = window.mfQrDataUrl ? window.mfQrDataUrl(url) : '';
+    if (!data) return msg('تعذر رسم الكود');
+    const img = new Image(); img.src = data; img.alt = 'QR'; img.style.cssText = 'width:96px;height:96px;display:block'; box.append(img);
+  };
+  const qrBadge = () => { const b = $('#ctlQrBadge'); if (b) b.textContent = $('#ctlQrOn').checked ? 'ظاهر في وضع العرض' : 'موقوف'; };
+  const qrInit = () => {
+    if (!$('#ctlQrOn')) return;
+    $('#ctlQrOn').checked = ctl.deckQrEnabled === true;
+    $('#ctlQrUrl').value = ctl.deckQrUrl || '';
+    $('#ctlQrUrl').placeholder = DEF_QR_URL;
+    qrBadge(); qrPreview();
+  };
   const render = () => {
     const lg = $('#ctlLang'); if (lg && !lg.dataset.init) { lg.dataset.init = '1'; lg.value = ctl.defaultLang === 'en' ? 'en' : 'ar'; lg.addEventListener('change', mark); }
     $('#ctlHideAll').checked = !!ctl.hideAllNotes; $('#ctlAnim').checked = ctl.animations !== false; $('#ctlCta').checked = ctl.floatingCta !== false; $('#ctlPres').checked = ctl.presentButton !== false;
+    qrInit();
     const groups = {}; notes.forEach(n => (groups[n.sec || 'عام'] = groups[n.sec || 'عام'] || []).push(n));
     const frag = Object.entries(groups).map(([g, list]) => { const w = document.createElement('div'); w.className = 'ctl-group'; const h = document.createElement('h4'); h.textContent = g; w.append(h, ...list.map(n => row(n.id, n.text, '', (ctl.hiddenNotes || []).includes(n.id), n.text.length > 90))); return w; });
     $('#ctlNotes').replaceChildren(...frag);
@@ -168,11 +189,17 @@
   (async () => { const box = $('#ctlLinks'); try { const html = await (await fetch('index.html', { cache: 'no-store' })).text(); const doc = new DOMParser().parseFromString(html, 'text/html'); const hs = [...new Set([...doc.querySelectorAll('a[href]')].map(x => x.getAttribute('href')).filter(h => /^(https?:|mailto:|tel:)/i.test(h)))];
     box.replaceChildren(...hs.map(h => { const r = document.createElement('div'); r.style.cssText = 'display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px;align-items:center;margin-top:6px'; const o = document.createElement('code'); o.textContent = h; o.style.cssText = 'font-size:11px;direction:ltr;word-break:break-all;color:#475569'; const i = document.createElement('input'); i.type = 'url'; i.placeholder = 'رابط جديد'; i.value = lmState[h] || ''; i.style.cssText = 'border:1px solid #dce5f2;border-radius:8px;padding:7px 9px;direction:ltr;font:12px sans-serif'; i.addEventListener('input', () => { const v = i.value.trim(); if (v && v !== h) lmState[h] = v; else delete lmState[h]; mark(); }); const b = document.createElement('button'); b.type = 'button'; b.className = 'ctl-btn'; b.textContent = 'الأصل'; b.addEventListener('click', () => { i.value = ''; delete lmState[h]; mark(); }); r.append(o, i, b); return r; }));
     if (!hs.length) box.textContent = 'لا توجد روابط خارجية.'; } catch (e) { box.textContent = 'تعذر تحميل الروابط. افتح اللوحة عبر الموقع وليس file://.'; } })();
-  const get = () => ({ pricing: ext.pricing && JSON.stringify(ext.pricing) !== JSON.stringify(DEFP) ? ext.pricing : null, colors: ext.colors && JSON.stringify(ext.colors) !== JSON.stringify(DEFC) ? ext.colors : null, hideAllNotes: $('#ctlHideAll').checked, hiddenNotes: $$('#ctlNotes input:not(:checked)').map(i => i.dataset.id), hiddenSections: $$('#ctlSections input.ctl-vis:not(:checked)').map(i => i.dataset.id), detailsSections: $$('#ctlSections input.ctl-det:checked').map(i => i.dataset.id), skipSlides: $$('#ctlSections input.ctl-skip:checked').map(i => i.dataset.id), sectionOrder: (() => { const cur = $$('#ctlSections .ctl-item').map(r => $('.ctl-vis', r).dataset.id); return cur.join() === sections.map(s => s.id).join() ? null : cur; })(), onePagerOrder: opOrder(), linkMap: lmOut(), defaultLang: ($('#ctlLang') && $('#ctlLang').value === 'en') ? 'en' : null, animations: $('#ctlAnim').checked, floatingCta: $('#ctlCta').checked, presentButton: $('#ctlPres').checked });
+  const get = () => ({ pricing: ext.pricing && JSON.stringify(ext.pricing) !== JSON.stringify(DEFP) ? ext.pricing : null, colors: ext.colors && JSON.stringify(ext.colors) !== JSON.stringify(DEFC) ? ext.colors : null, hideAllNotes: $('#ctlHideAll').checked, hiddenNotes: $$('#ctlNotes input:not(:checked)').map(i => i.dataset.id), hiddenSections: $$('#ctlSections input.ctl-vis:not(:checked)').map(i => i.dataset.id), detailsSections: $$('#ctlSections input.ctl-det:checked').map(i => i.dataset.id), skipSlides: $$('#ctlSections input.ctl-skip:checked').map(i => i.dataset.id), sectionOrder: (() => { const cur = $$('#ctlSections .ctl-item').map(r => $('.ctl-vis', r).dataset.id); return cur.join() === sections.map(s => s.id).join() ? null : cur; })(), onePagerOrder: opOrder(), linkMap: lmOut(), defaultLang: ($('#ctlLang') && $('#ctlLang').value === 'en') ? 'en' : null, animations: $('#ctlAnim').checked, floatingCta: $('#ctlCta').checked, presentButton: $('#ctlPres').checked, deckQrEnabled: !!($('#ctlQrOn') && $('#ctlQrOn').checked), deckQrUrl: (($('#ctlQrUrl') && $('#ctlQrUrl').value) || '').trim() || null });
   window.__mfGetControls = () => (notes.length ? get() : { ...ctl });
   $('#saveControls').addEventListener('click', () => { ctl = get(); localStorage.setItem(KEY, JSON.stringify(ctl)); toast('تم حفظ المسودة. افتح الموقع للمعاينة، ثم انشر من تبويب النشر.'); const d = $('#ctlDirty'); d.textContent = 'تم حفظ المسودة في هذا المتصفح (لم تُنشر بعد)'; d.classList.remove('on'); });
   $('#ctlHideEvery').addEventListener('click', () => $$('#ctlNotes input').forEach(i => { i.checked = false; i.dispatchEvent(new Event('change')); }));
   ['ctlHideAll', 'ctlAnim', 'ctlCta', 'ctlPres'].forEach(id => $('#' + id).addEventListener('change', mark));
+  if ($('#ctlQrOn')) {
+    $('#ctlQrOn').addEventListener('change', () => { qrBadge(); mark(); });
+    $('#ctlQrUrl').addEventListener('input', () => { qrPreview(); mark(); });
+    $('#ctlQrDefault').addEventListener('click', () => { $('#ctlQrUrl').value = DEF_QR_URL; qrPreview(); mark(); });
+    $('#ctlQrTest').addEventListener('click', () => { const u = ($('#ctlQrUrl').value || '').trim(); if (u) window.open(u, '_blank', 'noopener'); });
+  }
   $('#ctlSearch').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(); $$('#ctlNotes .ctl-item').forEach(r => r.hidden = !!q && !r.dataset.q.includes(q)); $$('#ctlNotes .ctl-group').forEach(g => g.hidden = !$$('.ctl-item', g).some(r => !r.hidden)); });
   $('#ctlShowEvery').addEventListener('click', () => { $('#ctlHideAll').checked = false; $$('#ctlNotes input').forEach(i => { i.checked = true; i.dispatchEvent(new Event('change')); }); });
 
