@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 06:34 UTC",
+ "updated": "2026-12-31 19:55 UTC",
  "fx": {
   "rate": 53.44689,
   "date": "2026-12-31",
@@ -12,7 +12,7 @@
    "prov": "Mailchimp",
    "plan": "Standard · 500 contacts",
    "inc": 6000,
-   "price": 20,
+   "price": 28,
    "cur": "USD",
    "est": 1,
    "date": "2026-12-31",
@@ -24,7 +24,7 @@
    "prov": "Mailchimp",
    "plan": "Premium · 10,000 contacts",
    "inc": 120000,
-   "price": 350,
+   "price": 507,
    "cur": "USD",
    "est": 1,
    "date": "2026-12-31",
@@ -106,7 +106,7 @@
    "price": 29.95,
    "cur": "USD",
    "date": "2026-12-31",
-   "ok": true,
+   "ok": false,
    "url": "https://www.gmass.co/pricing"
   },
   {
@@ -117,7 +117,7 @@
    "price": 39.95,
    "cur": "USD",
    "date": "2026-12-31",
-   "ok": true,
+   "ok": false,
    "url": "https://www.gmass.co/pricing"
   },
   {
@@ -128,7 +128,7 @@
    "price": 59.95,
    "cur": "USD",
    "date": "2026-12-31",
-   "ok": true,
+   "ok": false,
    "url": "https://www.gmass.co/pricing"
   },
   {
